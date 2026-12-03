@@ -144,7 +144,7 @@ Transform:
   m_GameObject: {fileID: 8533731}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 14.4977, y: -1.84133, z: -8.37444}
+  m_LocalPosition: {x: 16.4977, y: -1.84133, z: -8.37444}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2274,6 +2274,39 @@ Transform:
   - {fileID: 692486165}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &70705104
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 70705105}
+  m_Layer: 0
+  m_Name: Level 1 Final
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &70705105
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 70705104}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.10438, y: 4.42559, z: -19.61771}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 561815825}
+  - {fileID: 1050029010}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &71713017
 GameObject:
   m_ObjectHideFlags: 0
@@ -2416,6 +2449,7 @@ GameObject:
   - component: {fileID: 75275410}
   - component: {fileID: 75275409}
   - component: {fileID: 75275412}
+  - component: {fileID: 75275414}
   m_Layer: 0
   m_Name: Yaroslava
   m_TagString: Untagged
@@ -2691,12 +2725,12 @@ MonoBehaviour:
       onChosen:
         m_PersistentCalls:
           m_Calls:
-          - m_Target: {fileID: 514267739}
+          - m_Target: {fileID: 0}
             m_TargetAssemblyTypeName: Grabbable, Assembly-CSharp
             m_MethodName: MoveTo
             m_Mode: 2
             m_Arguments:
-              m_ObjectArgument: {fileID: 1172608156}
+              m_ObjectArgument: {fileID: 0}
               m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
               m_IntArgument: 0
               m_FloatArgument: 0
@@ -3090,6 +3124,242 @@ MonoBehaviour:
     portraitExpression: {fileID: 0}
     timeLimit: 0
     timeoutNode: 
+  - id: distract
+    npcText: You look a little tired there, sonny. Investigation wearing you thin?
+    choices: []
+    thenNode: distract_2
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: distract_2
+    npcText: This is a delicate process, old lady.
+    choices: []
+    thenNode: distract_3
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: distract_3
+    npcText: The only thing delicate is your nonexistent mustache.
+    choices: []
+    thenNode: distract_4
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: distract_4
+    npcText: (sighs) What do you want, Yaroslava?
+    choices: []
+    thenNode: distract_5
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: distract_5
+    npcText: (looking shifty) Can you distract Murray for me? I'll make it worth your while.
+    choices: []
+    thenNode: distract_6
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: distract_6
+    npcText: What-?
+    choices:
+    - text: ...
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: The heck was that about?
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1299698502}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: UnlockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: distract
+              m_BoolArgument: 0
+            m_CallState: 2
+    thenNode: 
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: stolen
+    npcText: So what happened?
+    choices: []
+    thenNode: stolen_2
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: stolen_2
+    npcText: Nothing, sonny.
+    choices: []
+    thenNode: stolen_3
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: stolen_3
+    npcText: You took something from Murray.
+    choices: []
+    thenNode: stolen_4
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: stolen_4
+    npcText: No I didn't.
+    choices: []
+    thenNode: stolen_5
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: stolen_5
+    npcText: Yes you did.
+    choices: []
+    thenNode: stolen_6
+    speaker: Carmela
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: stolen_6
+    npcText: Quiet, you!
+    choices: []
+    thenNode: stolen_7
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: stolen_7
+    npcText: Give it to me.
+    choices: []
+    thenNode: stolen_8
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: stolen_8
+    npcText: What are you gonna do if I don't? Arrest me?
+    choices: []
+    thenNode: stolen_9
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: stolen_9
+    npcText: ...Yes.
+    choices: []
+    thenNode: stolen_10
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: stolen_10
+    npcText: (scowls) Just let me use it first...
+    choices: []
+    thenNode: stolen_11
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: stolen_11
+    npcText: Give it here!
+    choices: []
+    thenNode: stolen_12
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: stolen_12
+    npcText: Fine! But you did help, so I promised I'd make it worth your while...
+    choices: []
+    thenNode: stolen_13
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: stolen_13
+    npcText: Thanks?
+    choices: []
+    thenNode: stolen_14
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: stolen_14
+    npcText: Now get out of here!
+    choices:
+    - text: ...
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 75275410}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: SetStartNode
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: l1_start
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 183165696}
+            m_TargetAssemblyTypeName: Journal, Assembly-CSharp
+            m_MethodName: AddItem
+            m_Mode: 2
+            m_Arguments:
+              m_ObjectArgument: {fileID: 514267747}
+              m_ObjectArgumentAssemblyTypeName: Grabbable, Assembly-CSharp
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
   eventDialogue:
   - unlockId: 
     showInNode: 
@@ -3181,6 +3451,47 @@ MonoBehaviour:
     onChosen:
       m_PersistentCalls:
         m_Calls: []
+  - unlockId: call_fire
+    showInNode: 
+    text: Can you come over here for a second?
+    requiredItem: {fileID: 0}
+    npcReply: Sure.
+    choices: []
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: I had other questions.
+    greyAfterChosen: 1
+    nextNode: 
+    endConversation: 0
+    mainReaction: 0
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2033505349}
+          m_TargetAssemblyTypeName: GameCondition, Assembly-CSharp
+          m_MethodName: Done
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Yaroslava
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 75275412}
+          m_TargetAssemblyTypeName: NPCPatrol, Assembly-CSharp
+          m_MethodName: StopAtWaypoint
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 561815825}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!65 &75275411
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3221,7 +3532,7 @@ MonoBehaviour:
   randomWait: 0
   minRandomWait: 1
   maxRandomWait: 10
-  stopForPlayer: 1
+  stopForPlayer: 0
   stopRange: 2
   animator: {fileID: 0}
   walkingBool: IsWalking
@@ -3258,6 +3569,30 @@ NavMeshAgent:
   m_BaseOffset: -0.52
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &75275414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 75275407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1956a55aaa2aedb42aa95abe46c76581, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCFollowPlayer
+  style: 2
+  distance: 1.8
+  duration: 15
+  conversationNode: distract
+  walkSpeed: 0
+  startOnSceneStart: 0
+  onFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  patrol: {fileID: 0}
+  npc: {fileID: 0}
+  player: {fileID: 0}
 --- !u!1 &87436438
 GameObject:
   m_ObjectHideFlags: 0
@@ -3754,19 +4089,7 @@ MonoBehaviour:
         m_CallState: 2
   onHeldDried:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1658047868}
-        m_TargetAssemblyTypeName: GameComplete, Assembly-CSharp
-        m_MethodName: EndGame
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &123575703
 GameObject:
   m_ObjectHideFlags: 0
@@ -4515,90 +4838,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 710774864}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &176129525
-PrefabInstance:
+--- !u!1 &175284459
+GameObject:
   m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 175284460}
+  m_Layer: 0
+  m_Name: Murray_Escape_POS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &175284460
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 175284459}
   serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1078841860}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 3.125
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 3.7500002
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 3.11
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.603
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.052
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.081
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 03775ce66908e81449ca53a89a7f45a0, type: 2}
-    - target: {fileID: 919132149155446097, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_Name
-      value: Sqaure table
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1385931113}
-  m_SourcePrefab: {fileID: 100100000, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -9.5, y: 2.51, z: -16.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &182769457
 GameObject:
   m_ObjectHideFlags: 0
@@ -5496,6 +5766,35 @@ MonoBehaviour:
     onChosen:
       m_PersistentCalls:
         m_Calls: []
+  - unlockId: call_fire
+    showInNode: 
+    text: Can you come over here for a second?
+    requiredItem: {fileID: 0}
+    npcReply: It's too hot, and it stinks over there!
+    choices: []
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: I had other questions.
+    greyAfterChosen: 1
+    nextNode: 
+    endConversation: 0
+    mainReaction: 0
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2033505349}
+          m_TargetAssemblyTypeName: GameCondition, Assembly-CSharp
+          m_MethodName: Done
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Helena
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!65 &204179139
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10495,6 +10794,35 @@ MonoBehaviour:
     onChosen:
       m_PersistentCalls:
         m_Calls: []
+  - unlockId: call_fire
+    showInNode: 
+    text: Can you come over here for a second?
+    requiredItem: {fileID: 0}
+    npcReply: Ugh? Why do you think I ran here?
+    choices: []
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: I had other questions.
+    greyAfterChosen: 1
+    nextNode: 
+    endConversation: 0
+    mainReaction: 0
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2033505349}
+          m_TargetAssemblyTypeName: GameCondition, Assembly-CSharp
+          m_MethodName: Done
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Zain
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!65 &413268096
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11476,7 +11804,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 692486165}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       propertyPath: m_LocalScale.x
@@ -11492,15 +11820,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.04859066
+      value: -9.7821
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.2065198
+      value: 3.54785
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 23.86156
+      value: -10
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       propertyPath: m_LocalRotation.w
@@ -11544,38 +11872,72 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1172608156}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2079292873}
+    m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       insertIndex: -1
       addedObject: {fileID: 514267740}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 514267739}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 514267743}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 514267744}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 514267747}
   m_SourcePrefab: {fileID: 100100000, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
---- !u!4 &514267736 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-  m_PrefabInstance: {fileID: 514267735}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &514267737 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
   m_PrefabInstance: {fileID: 514267735}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &514267739
+--- !u!54 &514267740
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 514267737}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 1
+  m_Constraints: 0
+  m_CollisionDetection: 2
+--- !u!65 &514267744
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 514267737}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.00547783, y: 0.00701305, z: 0.01902265}
+  m_Center: {x: 0.0000001549488, y: -0.000011894968, z: 0.0000033350661}
+--- !u!114 &514267747
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -11592,26 +11954,26 @@ MonoBehaviour:
   highlight: 1
   glowUntilFound: 1
   inventoryItem: 1
-  itemName: 
-  itemDescription: 
+  itemName: Weird Contraption
+  itemDescription: A hand-cranked contraption with a big slit on top.
   itemPicture: {fileID: 0}
   combinations:
   - other: {fileID: 101083546}
-    result: {fileID: 1333084727}
-    salemThinks: 
+    result: {fileID: 1798094022}
+    salemThinks: Slot it in, turn the crank... it's grinding the scale into powder.
     onCombined:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1299698502}
-          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
-          m_MethodName: UnlockChoice
-          m_Mode: 5
+        - m_Target: {fileID: 183165696}
+          m_TargetAssemblyTypeName: Journal, Assembly-CSharp
+          m_MethodName: AddItem
+          m_Mode: 2
           m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_ObjectArgument: {fileID: 101083546}
+            m_ObjectArgumentAssemblyTypeName: Grabbable, Assembly-CSharp
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: AccuseMurray
+            m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
   weightFromMass: 1
@@ -11655,74 +12017,6 @@ MonoBehaviour:
   onReturned:
     m_PersistentCalls:
       m_Calls: []
---- !u!54 &514267740
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 514267737}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 1
-  m_Constraints: 0
-  m_CollisionDetection: 2
---- !u!114 &514267743
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 514267737}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dbba2a0be8c1334fa17d76b85791336, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Clue
-  thought: A device with a thin slit. One of *Geno's* inventions? Looks like the scale could fit in here...
-  noteTitle: 
-  noteText: 
-  addToJournal: 1
-  journalTitle: Geno's tool
-  onFound:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!65 &514267744
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 514267737}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.00547783, y: 0.00701305, z: 0.01902265}
-  m_Center: {x: 0.0000001549488, y: -0.000011894968, z: 0.0000033350661}
 --- !u!1 &528692164
 GameObject:
   m_ObjectHideFlags: 0
@@ -11807,7 +12101,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
   lights: []
-  thought: What the...? Where did the scale go?
+  thought: What are those two by the fire talking about?
   thoughtDelay: 1
   onlyOnce: 1
   stayDim: 0
@@ -11913,6 +12207,37 @@ Transform:
   - {fileID: 1019168681}
   - {fileID: 1480104060}
   m_Father: {fileID: 323021307}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &561815824
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 561815825}
+  m_Layer: 0
+  m_Name: Yaroslave_Fire_POS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &561815825
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 561815824}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.89562, y: -2.037, z: -6.88229}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 70705105}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &570844923
 GameObject:
@@ -18713,9 +19038,7 @@ Transform:
   m_Children:
   - {fileID: 1167772084}
   - {fileID: 1128950937}
-  - {fileID: 1333084724}
   - {fileID: 1012264496}
-  - {fileID: 514267736}
   m_Father: {fileID: 64407326}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &710774863
@@ -35982,7 +36305,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51bc857d02d9db14f9fac63f37939728, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Usable
-  thought: There's the breaker.
+  thought: I should go see what's up with James.
   sound: {fileID: 0}
   canPickUpAfter: 0
   reusable: 0
@@ -36533,7 +36856,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: d777609e2cdff4448b0bebd529263362, type: 2}
     - target: {fileID: 919132149155446097, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
       propertyPath: m_Name
-      value: Tin_Can
+      value: Sardine_Tin
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
       propertyPath: m_IsActive
@@ -37049,6 +37372,122 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1050029009
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1050029010}
+  - component: {fileID: 1050029011}
+  m_Layer: 0
+  m_Name: Behind_Murray_POS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1050029010
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050029009}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 10.075, y: -3.73, z: -4.288}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 70705105}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1050029011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050029009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7e8a4f69e8289b419bd77fe2fc19fe2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameTrigger
+  when: 6
+  distance: 1
+  who: {fileID: 75275408}
+  delay: 10
+  startArmed: 0
+  thought: 
+  lookAngle: 15
+  holdTime: 0.5
+  onlyOnce: 1
+  onTriggered:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1659396454}
+        m_TargetAssemblyTypeName: OverheardConversation, Assembly-CSharp
+        m_MethodName: Stop
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 75275412}
+        m_TargetAssemblyTypeName: NPCPatrol, Assembly-CSharp
+        m_MethodName: set_WalkSpeed
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 3
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 75275412}
+        m_TargetAssemblyTypeName: NPCPatrol, Assembly-CSharp
+        m_MethodName: StopAtWaypoint
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 2067647254}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 75275410}
+        m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+        m_MethodName: SetStartNode
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: stolen
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1299698502}
+        m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+        m_MethodName: TalkToPlayerAt
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: lecture_end
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!43 &1059101175
 Mesh:
   m_ObjectHideFlags: 0
@@ -39320,7 +39759,6 @@ Transform:
   m_Children:
   - {fileID: 1065055315}
   - {fileID: 123575709}
-  - {fileID: 1385931110}
   m_Father: {fileID: 323021307}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1090499490 stripped
@@ -39538,11 +39976,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 803221928}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1121678289 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-  m_PrefabInstance: {fileID: 176129525}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1128950932
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40101,37 +40534,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1966688899}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1172608155
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1172608156}
-  m_Layer: 0
-  m_Name: Genos_Tool_Spot
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1172608156
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1172608155}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.00000003774895, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.5234, y: 0.013050359, z: -0.322531}
-  m_LocalScale: {x: 0.033333335, y: 0.033333335, z: 0.033333335}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 514267736}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1176391418
 GameObject:
@@ -41790,6 +42192,7 @@ GameObject:
   - component: {fileID: 1299698503}
   - component: {fileID: 1299698504}
   - component: {fileID: 1299698505}
+  - component: {fileID: 1299698507}
   m_Layer: 0
   m_Name: Murray
   m_TagString: Untagged
@@ -42580,6 +42983,543 @@ MonoBehaviour:
     portraitExpression: {fileID: 0}
     timeLimit: 0
     timeoutNode: 
+  - id: quiz_1
+    npcText: Ask away.
+    choices:
+    - text: Why do you keep watching Zain?
+      nextNode: quiz_lose
+      endConversation: 0
+      greyAfterChosen: 0
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    - text: Are you sure you don't want to relax by the fire?
+      nextNode: quiz_lose
+      endConversation: 0
+      greyAfterChosen: 0
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    - text: What is your biggest selling product?
+      nextNode: quiz_2
+      endConversation: 0
+      greyAfterChosen: 0
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 8
+    timeoutNode: quiz_lose
+  - id: quiz_2
+    npcText: Why, packaged caviar! Customers love my unique branding.
+    choices:
+    - text: Packaged? That can't be that good.
+      nextNode: quiz_lose
+      endConversation: 0
+      greyAfterChosen: 0
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    - text: What about fish with unusual scales?
+      nextNode: quiz_lose
+      endConversation: 0
+      greyAfterChosen: 0
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    - text: Caviar? You must be by the waterfront a lot then.
+      nextNode: quiz_3
+      endConversation: 0
+      greyAfterChosen: 0
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 8
+    timeoutNode: quiz_lose
+  - id: quiz_3
+    npcText: Of course! We have a premium spot with the clearest waters and freshest fish.
+    choices:
+    - text: You work a lot with fish, huh?
+      nextNode: quiz_lose
+      endConversation: 0
+      greyAfterChosen: 0
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    - text: You ever put anything else in those packages?
+      nextNode: quiz_lose
+      endConversation: 0
+      greyAfterChosen: 0
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    - text: How do you package fish so that they remain fresh?
+      nextNode: quiz_win
+      endConversation: 0
+      greyAfterChosen: 0
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 8
+    timeoutNode: quiz_lose
+  - id: quiz_win
+    npcText: Oh, let me tell you...
+    choices:
+    - text: (Nod along)
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1659396454}
+            m_TargetAssemblyTypeName: OverheardConversation, Assembly-CSharp
+            m_MethodName: Play
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 75275412}
+            m_TargetAssemblyTypeName: NPCPatrol, Assembly-CSharp
+            m_MethodName: StopAtWaypoint
+            m_Mode: 2
+            m_Arguments:
+              m_ObjectArgument: {fileID: 1050029010}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 1050029011}
+            m_TargetAssemblyTypeName: GameTrigger, Assembly-CSharp
+            m_MethodName: Arm
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: quiz_lose
+    npcText: Hm. I'm afraid I have more pressing matters than idle chatter, detective.
+    choices:
+    - text: ...
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 0
+      appearAfter: 0
+      unlockId: 
+      salemThinks: That got me nowhere. Maybe if I get him talking about his business...
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: lecture_end
+    npcText: ...and that's why nobody opens a sardine tin they didn't pack themselves. Listen to me, talking your ear off.
+    choices: []
+    thenNode: lecture_leave
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: lecture_leave
+    npcText: I better get going.
+    choices:
+    - text: ...
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1299698502}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: LockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: distract
+              m_BoolArgument: 0
+            m_CallState: 2
+    thenNode: 
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: accuse_pockets
+    npcText: You need to watch your pockets. Why do you have this?
+    choices: []
+    thenNode: accuse_concern
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: accuse_concern
+    npcText: That's... I... well... That's none of your concern, detective!
+    choices: []
+    thenNode: accuse_see
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: accuse_see
+    npcText: We'll see about that.
+    choices:
+    - text: ...
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: Time to lay it all out. The sardine tin first.
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1299698502}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: LockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: same_powder
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 1299698502}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: UnlockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: accuse_1
+              m_BoolArgument: 0
+            m_CallState: 2
+    thenNode: 
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: accuse_watch
+    npcText: He was stealing my watch!
+    choices:
+    - text: ...
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: Now the contraption. Show him what it makes.
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1299698502}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: LockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: accuse_1
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 1299698502}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: UnlockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: accuse_2
+              m_BoolArgument: 0
+            m_CallState: 2
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: accuse_silent
+    npcText: ...
+    choices:
+    - text: ...
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: And the scale. Where it comes from is the whole point.
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1299698502}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: LockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: accuse_2
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 1299698502}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: LockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: scale_dried
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 1299698502}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: UnlockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: accuse_3
+              m_BoolArgument: 0
+            m_CallState: 2
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: accuse_merman
+    npcText: A merman?! P-Preposterous! You have no proof.
+    choices:
+    - text: Then stand near the fire!
+      nextNode: drag_stop
+      endConversation: 0
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: drag_stop
+    npcText: STOP! What are you doing?
+    choices: []
+    thenNode: drag_warm
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: drag_warm
+    npcText: Getting you to warm up!
+    choices:
+    - text: (Grab him)
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1299698502}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: LockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: accuse_3
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 1299698507}
+            m_TargetAssemblyTypeName: NPCDrag, Assembly-CSharp
+            m_MethodName: Begin
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    thenNode: 
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: arrest
+    npcText: You are under arrest!
+    choices: []
+    thenNode: arrest_2
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: arrest_2
+    npcText: Damn it, detective! I did not kill Geno! He was a great client of mine! He invented that tool and gave it to me in good business!
+    choices: []
+    thenNode: arrest_3
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: arrest_3
+    npcText: Good business can always fall through, fish man. Enough to chase after and kill your clients. Zain would know.
+    choices: []
+    thenNode: arrest_4
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: arrest_4
+    npcText: HMPF! Did you even see the body? Does it look like I can split someone in half? I have fins, detective. Fins!
+    choices: []
+    thenNode: arrest_5
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: arrest_5
+    npcText: So why does Geno's body have your scale?
+    choices: []
+    thenNode: arrest_6
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: arrest_6
+    npcText: (calming down) *Sigh* Okay, listen. Let me tell you what really happened tonight...
+    choices:
+    - text: ...
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1658047868}
+            m_TargetAssemblyTypeName: GameComplete, Assembly-CSharp
+            m_MethodName: EndGame
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
   eventDialogue:
   - unlockId: 
     showInNode: 
@@ -42648,6 +43588,150 @@ MonoBehaviour:
     nextNode: 
     endConversation: 0
     mainReaction: 0
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls: []
+  - unlockId: call_fire
+    showInNode: 
+    text: Can you come over here for a second?
+    requiredItem: {fileID: 0}
+    npcReply: Do you see this suit? It's practically boiling in here already. I'm not going over there.
+    choices: []
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: I had other questions.
+    greyAfterChosen: 1
+    nextNode: 
+    endConversation: 0
+    mainReaction: 0
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2033505349}
+          m_TargetAssemblyTypeName: GameCondition, Assembly-CSharp
+          m_MethodName: Done
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Murray
+            m_BoolArgument: 0
+          m_CallState: 2
+  - unlockId: distract
+    showInNode: 
+    text: Murray, I have a couple more questions for you.
+    requiredItem: {fileID: 0}
+    npcReply: 
+    choices: []
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: 
+    greyAfterChosen: 0
+    nextNode: quiz_1
+    endConversation: 0
+    mainReaction: 0
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls: []
+  - unlockId: same_powder
+    showInNode: 
+    text: Look familiar?
+    requiredItem: {fileID: 1798094022}
+    npcReply: H-How did you get that?
+    choices: []
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: 
+    greyAfterChosen: 1
+    nextNode: accuse_pockets
+    endConversation: 0
+    mainReaction: 1
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls: []
+  - unlockId: accuse_1
+    showInNode: 
+    text: Your greatest product is caviar and sardines and fish. It would make it easy for you to smuggle drugs into those tins.
+    requiredItem: {fileID: 1012264499}
+    npcReply: I don't know what you're talking about. No one in this hotel would know about such illicit activities.
+    choices:
+    - text: But Zain does. He has a huge debt to the mafia selling these drugs, and he seems afraid of you, in particular.
+      nextNode: accuse_watch
+      endConversation: 0
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: 
+    greyAfterChosen: 1
+    nextNode: 
+    endConversation: 0
+    mainReaction: 1
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls: []
+  - unlockId: accuse_2
+    showInNode: 
+    text: This tool, your tool, converts the weird scale into the powder. The same powder in one of the sardine tins.
+    requiredItem: {fileID: 1798094022}
+    npcReply: ...
+    choices:
+    - text: You have this tool because you are making drugs to sell, as it's your mafia's greatest asset.
+      nextNode: accuse_silent
+      endConversation: 0
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: 
+    greyAfterChosen: 1
+    nextNode: 
+    endConversation: 0
+    mainReaction: 1
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls: []
+  - unlockId: accuse_3
+    showInNode: 
+    text: To make the drugs, though, you need access to this particular fish scale. Where does it come from?
+    requiredItem: {fileID: 101083546}
+    npcReply: ...I don't know.
+    choices:
+    - text: I think you do. (Point to the Merman in the bestiary) This is a merman scale. It dries out near excessive heat. And you won't stand near the fire...
+      nextNode: accuse_merman
+      endConversation: 0
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: 
+    greyAfterChosen: 1
+    nextNode: 
+    endConversation: 0
+    mainReaction: 1
     salemThinks: 
     onChosen:
       m_PersistentCalls:
@@ -42749,6 +43833,104 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &1299698507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1299698499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a2e8a28dd9e5884d90f6e40d65ce3ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDrag
+  target: {fileID: 1690705978}
+  closeEnough: 1.5
+  holdTime: 0.75
+  startThought: If I grab him and pull, I can drag him over to the fire.
+  reach: 3
+  pullSpeed: 1.6
+  backAwaySpeed: 0.8
+  shake: 0.03
+  yells: {fileID: 0}
+  showGuide: 1
+  targetName: the fire
+  lookLine: Look at {name} and hold Left Click to grab
+  grabLine: Hold Left Click to grab {name}
+  pullLine: Keep holding and walk to {target}
+  holdLine: Hold {name} there...
+  escapeLine: '{name} is getting away! Hold Left Click to grab'
+  accentColor: {r: 1, g: 0.62, b: 0.2, a: 1}
+  onGrabbed:
+    m_PersistentCalls:
+      m_Calls: []
+  onReached:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1797135606}
+        m_TargetAssemblyTypeName: OverheardConversation, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1299698504}
+        m_TargetAssemblyTypeName: NPCSpriteSwap, Assembly-CSharp
+        m_MethodName: SetSprite
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 165242647914706678, guid: fc9a3b1440aa3784dba65de1d5815d49, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Sprite, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1299698505}
+        m_TargetAssemblyTypeName: NPCPatrol, Assembly-CSharp
+        m_MethodName: set_WalkSpeed
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 4
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1299698505}
+        m_TargetAssemblyTypeName: NPCPatrol, Assembly-CSharp
+        m_MethodName: StopAtWaypoint
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 175284460}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1299698502}
+        m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+        m_MethodName: SetStartNode
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: arrest
+          m_BoolArgument: 0
+        m_CallState: 2
+  patrol: {fileID: 0}
+  npc: {fileID: 0}
+  player: {fileID: 0}
 --- !u!1 &1305394965
 GameObject:
   m_ObjectHideFlags: 0
@@ -43019,31 +44201,31 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 692486165}
+    m_TransformParent: {fileID: 1798094019}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.3
+      value: 0.010000001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.3
+      value: 0.010000001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.3
+      value: 0.010000001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.09171581
+      value: 0.0014375051
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.15867
+      value: 0.00194
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 25.36156
+      value: 0.00595
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
       propertyPath: m_LocalRotation.w
@@ -43051,7 +44233,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.00000008146034
+      value: 0.00000011920929
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
       propertyPath: m_LocalRotation.y
@@ -43242,32 +44424,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 0.7613474, z: 1}
   m_Center: {x: 0, y: -0.18776768, z: -0.000007649263}
---- !u!4 &1385931110 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 46ed8b57a19d9d44a84210c7dfd179ee, type: 3}
-  m_PrefabInstance: {fileID: 176129525}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &1385931113
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1121678289}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.50786966, y: 0.50909066, z: 0.45511794}
-  m_Center: {x: 0.16414341, y: 0.004308463, z: -0.16902079}
 --- !u!1 &1396038491
 GameObject:
   m_ObjectHideFlags: 0
@@ -52558,6 +53714,90 @@ Transform:
   m_Children: []
   m_Father: {fileID: 609882616}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1659396452
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1659396453}
+  - component: {fileID: 1659396454}
+  m_Layer: 0
+  m_Name: Murray_Fish_Lecture
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1659396453
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1659396452}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.10438, y: 4.42559, z: -19.61771}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1659396454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1659396452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d099e361135bd94caaa7475faf1a9b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OverheardConversation
+  lines:
+  - text: First, you catch them at dawn, when the water's coldest.
+    speaker: {fileID: 1299698502}
+    seconds: 0
+    sound: {fileID: 0}
+  - text: Straight onto the ice. Never let the ice touch the skin directly, mind you.
+    speaker: {fileID: 1299698502}
+    seconds: 0
+    sound: {fileID: 0}
+  - text: The brine is a family recipe. Three kinds of salt and a pinch of sugar.
+    speaker: {fileID: 1299698502}
+    seconds: 0
+    sound: {fileID: 0}
+  - text: And the seal! A good seal is everything. Air is the enemy of freshness.
+    speaker: {fileID: 1299698502}
+    seconds: 0
+    sound: {fileID: 0}
+  startMode: 0
+  startDelay: 0
+  hearingRange: 10
+  quietDistance: 0
+  loop: 1
+  loopPause: 1
+  holdSpeakers: 1
+  hop: 0
+  hopHeight: 0.12
+  soundVolume: 1
+  eventsOnce: 0
+  needEveryLine: 0
+  onHeard:
+    m_PersistentCalls:
+      m_Calls: []
+  onMissed:
+    m_PersistentCalls:
+      m_Calls: []
+  textColor: {r: 0.95, g: 0.93, b: 0.88, a: 1}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.9}
+  textSize: 36
+  worldSize: 0.6
+  heightAboveHead: 0.6
 --- !u!1001 &1672847728
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55558,6 +56798,329 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1787804911}
   m_Mesh: {fileID: 4579454407841743219, guid: f0a7f04082bf05b48b20a32cecab925a, type: 3}
+--- !u!1 &1797135604
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1797135605}
+  - component: {fileID: 1797135606}
+  m_Layer: 0
+  m_Name: Murray_Screams
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1797135605
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1797135604}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.10438, y: 4.42559, z: -19.61771}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1797135606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1797135604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d099e361135bd94caaa7475faf1a9b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OverheardConversation
+  lines:
+  - text: AAH!
+    speaker: {fileID: 1299698502}
+    seconds: 1.5
+    sound: {fileID: 0}
+  startMode: 0
+  startDelay: 0
+  hearingRange: 30
+  quietDistance: 0
+  loop: 0
+  loopPause: 8
+  holdSpeakers: 1
+  hop: 0
+  hopHeight: 0.12
+  soundVolume: 1
+  eventsOnce: 0
+  needEveryLine: 0
+  onHeard:
+    m_PersistentCalls:
+      m_Calls: []
+  onMissed:
+    m_PersistentCalls:
+      m_Calls: []
+  textColor: {r: 0.95, g: 0.93, b: 0.88, a: 1}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.9}
+  textSize: 36
+  worldSize: 0.6
+  heightAboveHead: 0.6
+--- !u!1001 &1798094017
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9.7821
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.54785
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.00000003774895
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_Name
+      value: Genos_Tool_With_Powder
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1333084724}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1798094021}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1798094020}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1798094022}
+  m_SourcePrefab: {fileID: 100100000, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+--- !u!1 &1798094018 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+  m_PrefabInstance: {fileID: 1798094017}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1798094019 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+  m_PrefabInstance: {fileID: 1798094017}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1798094020
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1798094018}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.00547783, y: 0.00701305, z: 0.01902265}
+  m_Center: {x: 0.0000001549488, y: -0.000011894968, z: 0.0000033350661}
+--- !u!54 &1798094021
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1798094018}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 1
+  m_Constraints: 0
+  m_CollisionDetection: 2
+--- !u!114 &1798094022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1798094018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b32ba76b57938354a9463458081220e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Grabbable
+  canGrab: 1
+  canRotate: 1
+  highlight: 1
+  glowUntilFound: 1
+  inventoryItem: 1
+  itemName: Contraption With Powder
+  itemDescription: The fish scale, ground down into a fine white powder.
+  itemPicture: {fileID: 0}
+  combinations:
+  - other: {fileID: 1012264499}
+    result: {fileID: 0}
+    salemThinks: This is the same powder!
+    onCombined:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183165696}
+          m_TargetAssemblyTypeName: Journal, Assembly-CSharp
+          m_MethodName: AddItem
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 1798094022}
+            m_ObjectArgumentAssemblyTypeName: Grabbable, Assembly-CSharp
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 183165696}
+          m_TargetAssemblyTypeName: Journal, Assembly-CSharp
+          m_MethodName: AddItem
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 1012264499}
+            m_ObjectArgumentAssemblyTypeName: Grabbable, Assembly-CSharp
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1299698502}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: UnlockChoice
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: same_powder
+            m_BoolArgument: 0
+          m_CallState: 2
+  weightFromMass: 1
+  customWeight: 0
+  holdDistance: 0
+  useHoldRotation: 0
+  holdRotation: {x: 0, y: 0, z: 0}
+  returnOnDrop: 0
+  returnDelay: 0
+  returnDuration: 0.4
+  returnCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  onGrabbed:
+    m_PersistentCalls:
+      m_Calls: []
+  onDropped:
+    m_PersistentCalls:
+      m_Calls: []
+  onReturned:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1798521136
 GameObject:
   m_ObjectHideFlags: 0
@@ -58164,7 +59727,7 @@ Transform:
   m_GameObject: {fileID: 1901555281}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 15.9977, y: 0.06466985, z: -17.076439}
+  m_LocalPosition: {x: 19.4977, y: 0.06466985, z: -17.076439}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -60867,9 +62430,9 @@ Transform:
   m_GameObject: {fileID: 1983400525}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 7.6599903, y: -2.297, z: -3.0232086}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 7.6599903, y: -2.03, z: -3.0232086}
+  m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 765010911}
   m_Father: {fileID: 1928903803}
@@ -61671,8 +63234,39 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+          - m_Target: {fileID: 1983400528}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: SetStartNode
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: l1_start
+              m_BoolArgument: 0
+            m_CallState: 2
     thenNode: 
     speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: call_zain
+    npcText: Of course he says that...
+    choices:
+    - text: ...
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    thenNode: 
+    speaker: Zain
     expression: {fileID: 0}
     portraitExpression: {fileID: 0}
     timeLimit: 0
@@ -61773,6 +63367,35 @@ MonoBehaviour:
     onChosen:
       m_PersistentCalls:
         m_Calls: []
+  - unlockId: call_fire
+    showInNode: 
+    text: Can you come over here for a second?
+    requiredItem: {fileID: 0}
+    npcReply: I'm not hanging out with the riffraff. And it's too hot.
+    choices: []
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: 
+    greyAfterChosen: 1
+    nextNode: call_zain
+    endConversation: 0
+    mainReaction: 0
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2033505349}
+          m_TargetAssemblyTypeName: GameCondition, Assembly-CSharp
+          m_MethodName: Done
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: James
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!65 &1983400529
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -61870,8 +63493,8 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
+  m_Height: 4.14
+  m_BaseOffset: -0.08
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
 --- !u!43 &1992040570
@@ -62482,6 +64105,76 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2013533204}
   m_Mesh: {fileID: 4579454407841743219, guid: f0a7f04082bf05b48b20a32cecab925a, type: 3}
+--- !u!1 &2033505348
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2033505350}
+  - component: {fileID: 2033505349}
+  m_Layer: 0
+  m_Name: Called Everyone To The Fire
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2033505349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2033505348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23515136411ec44bb95019198c3af66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameCondition
+  steps:
+  - Helena
+  - James
+  - Carmela
+  - Zain
+  - Murray
+  - Yaroslava
+  fireWhenDone: 1
+  onAllDone:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 75275414}
+        m_TargetAssemblyTypeName: NPCFollowPlayer, Assembly-CSharp
+        m_MethodName: StartFollowing
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onNotDone:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!4 &2033505350
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2033505348}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2042171620
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -63287,7 +64980,19 @@ MonoBehaviour:
       salemThinks: So it reacts to fire, and the monster is still in here. Maybe...
       onChosen:
         m_PersistentCalls:
-          m_Calls: []
+          m_Calls:
+          - m_Target: {fileID: 2061500260}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: UnlockForEveryone
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: call_fire
+              m_BoolArgument: 0
+            m_CallState: 2
     thenNode: 
     speaker: Yaroslava
     expression: {fileID: 0}
@@ -63457,6 +65162,35 @@ MonoBehaviour:
     onChosen:
       m_PersistentCalls:
         m_Calls: []
+  - unlockId: call_fire
+    showInNode: 
+    text: Can you come over here for a second?
+    requiredItem: {fileID: 0}
+    npcReply: I'm already here.
+    choices: []
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: I had other questions.
+    greyAfterChosen: 1
+    nextNode: 
+    endConversation: 0
+    mainReaction: 0
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2033505349}
+          m_TargetAssemblyTypeName: GameCondition, Assembly-CSharp
+          m_MethodName: Done
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Carmela
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!65 &2061500261
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -63695,6 +65429,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &2067647253
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2067647254}
+  m_Layer: 0
+  m_Name: Yaroslava_Getaway_POS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2067647254
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2067647253}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 16.5, y: 2.45, z: -17.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2076738380
 GameObject:
   m_ObjectHideFlags: 0
@@ -63772,108 +65537,6 @@ MonoBehaviour:
           m_StringArgument: confront_missed
           m_BoolArgument: 0
         m_CallState: 2
---- !u!1 &2079292872
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2079292873}
-  - component: {fileID: 2079292874}
-  m_Layer: 0
-  m_Name: Tool_Slot
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2079292873
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2079292872}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0032, y: 0.0256, z: 0.0066}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 514267736}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2079292874
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2079292872}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 66b526a0b0c743e4a949f1a873960cf0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlacementZone
-  acceptedObject: {fileID: 101083546}
-  snapRadius: 1
-  matchRotation: 1
-  snapDuration: 0.25
-  lockWhenPlaced: 1
-  startPlaced: 0
-  showGhost: 0
-  highlightShader: {fileID: 0}
-  ghostColor: {r: 0.2, g: 1, b: 0.35, a: 0.6}
-  readyColor: {r: 0.45, g: 1, b: 0.55, a: 1}
-  ghostFill: 0.2
-  ghostRimSharpness: 2
-  ghostPulse: 0.35
-  scanlineDensity: 40
-  scanlineSpeed: 0.5
-  scanlineStrength: 0.25
-  onPlaced:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 101083543}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1333084725}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 1299698502}
-        m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
-        m_MethodName: UnlockChoice
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: AccuseMurray
-          m_BoolArgument: 0
-        m_CallState: 2
-  onRemoved:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &2085417618
 GameObject:
   m_ObjectHideFlags: 0
@@ -64309,3 +65972,11 @@ SceneRoots:
   - {fileID: 64407326}
   - {fileID: 240727327}
   - {fileID: 710774864}
+  - {fileID: 70705105}
+  - {fileID: 175284460}
+  - {fileID: 1659396453}
+  - {fileID: 2067647254}
+  - {fileID: 1797135605}
+  - {fileID: 514267735}
+  - {fileID: 1798094017}
+  - {fileID: 2033505350}

@@ -420,6 +420,12 @@ public class NPCDialogue : MonoBehaviour
         if (playerDialogue != null) playerDialogue.StartConversation(this, nodeId);
     }
 
+    // For UnityEvents, e.g. swapping in a monster's art once they've transformed
+    public Sprite IdleSprite { get => portrait; set => portrait = value; }
+    public Sprite TalkingSprite { get => talkingPortrait; set => talkingPortrait = value; }
+    public Sprite DialoguePortrait { get => dialoguePortrait; set => dialoguePortrait = value; }
+    public Sprite DialoguePortraitTalking { get => dialoguePortraitTalking; set => dialoguePortraitTalking = value; }
+
     public void SetStartNode(string nodeId)
     {
         if (string.IsNullOrEmpty(nodeId)) return;
@@ -622,6 +628,17 @@ public class NPCDialogue : MonoBehaviour
     {
         UnityEditor.Undo.RecordObject(this, "Add Carmela Medicine Confront");
         if (!FishScaleReturnLines.AddCarmelaConfront(this)) return;
+
+        nodeLookup = null;
+        Version++;
+        UnityEditor.EditorUtility.SetDirty(this);
+    }
+
+    [ContextMenu("Add Final Sequence Lines")]
+    private void AddFinalSequenceLines()
+    {
+        UnityEditor.Undo.RecordObject(this, "Add Final Sequence Lines");
+        if (!FinalSequenceLines.AddTo(this)) return;
 
         nodeLookup = null;
         Version++;

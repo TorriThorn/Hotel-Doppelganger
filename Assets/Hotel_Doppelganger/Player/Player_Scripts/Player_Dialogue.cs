@@ -584,8 +584,9 @@ public class PlayerDialogue : MonoBehaviour
 
         if (RaycastIgnoringPlayer(origin, direction, talkRange, out RaycastHit direct))
         {
+            // A switched-off NPC Dialogue can't be talked to, e.g. while they're being dragged
             NPCDialogue target = direct.collider.GetComponentInParent<NPCDialogue>();
-            if (target != null) return target;
+            if (target != null && target.enabled) return target;
         }
 
         if (talkRadius <= 0f) return null;
@@ -602,7 +603,7 @@ public class PlayerDialogue : MonoBehaviour
             if (IsOwnOrHeld(hit)) continue;
 
             NPCDialogue candidate = hit.collider.GetComponentInParent<NPCDialogue>();
-            if (candidate == null || candidate == best) continue;
+            if (candidate == null || !candidate.enabled || candidate == best) continue;
 
             // Colliders already inside the sphere report no hit point
             Vector3 point = hit.distance > 0f ? hit.point : ClosestPointOn(hit.collider, origin);
@@ -929,6 +930,17 @@ public class PlayerDialogue : MonoBehaviour
         }
 
         NPCDialogue.Node target = npc.GetNode(entry.nextNode);
+
+        // With both a reply and Go To Node, the reply plays first and Continue moves on
+        if (target != null && !string.IsNullOrWhiteSpace(entry.npcReply))
+        {
+            NPCDialogue.Node reply = BuildEventReply(entry, index);
+            reply.choices.Clear();
+            reply.thenNode = entry.nextNode;
+            ShowNode(reply, true);
+            return;
+        }
+
         ShowNode(target ?? BuildEventReply(entry, index), target == null);
     }
 

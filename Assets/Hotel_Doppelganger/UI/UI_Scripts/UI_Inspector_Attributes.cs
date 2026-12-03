@@ -345,6 +345,22 @@ public class ItemTheftEditor : FoldoutInspector { }
 [CustomEditor(typeof(GameCondition))]
 public class GameConditionEditor : FoldoutInspector { }
 
+[CanEditMultipleObjects]
+[CustomEditor(typeof(HeatReaction))]
+public class HeatReactionEditor : FoldoutInspector { }
+
+[CanEditMultipleObjects]
+[CustomEditor(typeof(ItemGlow))]
+public class ItemGlowEditor : FoldoutInspector { }
+
+[CanEditMultipleObjects]
+[CustomEditor(typeof(Usable))]
+public class UsableEditor : FoldoutInspector { }
+
+[CanEditMultipleObjects]
+[CustomEditor(typeof(NPCDrag))]
+public class NPCDragEditor : FoldoutInspector { }
+
 // Draws a dialogue node, choice or event entry under a short name, with [MoreOptions] fields in a closed section
 [CustomPropertyDrawer(typeof(NPCDialogue.Node))]
 [CustomPropertyDrawer(typeof(NPCDialogue.Choice))]

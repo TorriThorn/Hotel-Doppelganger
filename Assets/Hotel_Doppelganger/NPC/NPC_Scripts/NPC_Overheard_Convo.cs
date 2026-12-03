@@ -491,6 +491,36 @@ public class OverheardConversation : MonoBehaviour
         UnityEditor.EditorUtility.SetDirty(this);
     }
 
+    // Murray going on about fish packaging while Yaroslava sneaks up behind him
+    [ContextMenu("Add Murray Fish Lecture")]
+    private void AddMurrayFishLecture()
+    {
+        NPCDialogue murray = FindNpc("Murray");
+
+        UnityEditor.Undo.RecordObject(this, "Add Murray Fish Lecture");
+        lines.Add(new Line { speaker = murray, text = "First, you catch them at dawn, when the water's coldest." });
+        lines.Add(new Line { speaker = murray, text = "Straight onto the ice. Never let the ice touch the skin directly, mind you." });
+        lines.Add(new Line { speaker = murray, text = "The brine is a family recipe. Three kinds of salt and a pinch of sugar." });
+        lines.Add(new Line { speaker = murray, text = "And the seal! A good seal is everything. Air is the enemy of freshness." });
+
+        loop = true;
+        loopPause = 1f;
+        hop = false;
+        hearingRange = 10f;
+        UnityEditor.EditorUtility.SetDirty(this);
+    }
+
+    [ContextMenu("Add Murray Screams")]
+    private void AddMurrayScreams()
+    {
+        UnityEditor.Undo.RecordObject(this, "Add Murray Screams");
+        lines.Add(new Line { speaker = FindNpc("Murray"), text = "AAH!", seconds = 1.5f });
+
+        loop = false;
+        hearingRange = 30f;
+        UnityEditor.EditorUtility.SetDirty(this);
+    }
+
     private static NPCDialogue FindNpc(string npcName)
     {
         foreach (NPCDialogue npc in FindObjectsByType<NPCDialogue>(FindObjectsInactive.Include))
