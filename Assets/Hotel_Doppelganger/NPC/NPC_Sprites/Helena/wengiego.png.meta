@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2077f1575a03bec4380e4485ec0cb855
+guid: b877363b75c25174facca3e9c52d219c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3306696696178726697
-    second: Hand_Closed_0
+      213: 1863107240823908855
+    second: wengiego_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,23 +115,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Hand_Closed_0
+      name: wengiego_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 19
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 1080
+        height: 1920
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7d82f4cdfd04c12d0800000000000000
-      internalID: -3306696696178726697
+      spriteID: 7f964c31a261bd910800000000000000
+      internalID: 1863107240823908855
       vertices: []
       indices: 
       edges: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5d0b1ef6fd8d47745b547633ec7d8eb5
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Hand_Closed_0: -3306696696178726697
+      wengiego_0: 1863107240823908855
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

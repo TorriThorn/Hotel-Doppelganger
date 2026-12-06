@@ -144,11 +144,11 @@ Transform:
   m_GameObject: {fileID: 8533731}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 16.4977, y: -1.84133, z: -8.37444}
+  m_LocalPosition: {x: 18.22386, y: 0.15866995, z: -9.02795}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 240727327}
+  m_Father: {fileID: 1994166238}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &28092031
 PrefabInstance:
@@ -2241,39 +2241,6 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
---- !u!1 &64407325
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 64407326}
-  m_Layer: 0
-  m_Name: Quest_Assets
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &64407326
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 64407325}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.83069, y: 2.34133, z: -33.86156}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1161237527}
-  - {fileID: 692486165}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &70705104
 GameObject:
   m_ObjectHideFlags: 0
@@ -2284,7 +2251,7 @@ GameObject:
   m_Component:
   - component: {fileID: 70705105}
   m_Layer: 0
-  m_Name: Level 1 Final
+  m_Name: '4_Getting_The_Tool '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2303,8 +2270,11 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 561815825}
+  - {fileID: 156914550}
   - {fileID: 1050029010}
+  - {fileID: 1659396453}
+  - {fileID: 1797135605}
+  - {fileID: 2033505350}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &71713017
@@ -2318,7 +2288,7 @@ GameObject:
   - component: {fileID: 71713018}
   - component: {fileID: 71713019}
   m_Layer: 0
-  m_Name: Zain_Lobby_Blackout
+  m_Name: Zain_Blackout_Flicker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2333,11 +2303,11 @@ Transform:
   m_GameObject: {fileID: 71713017}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.3329902, y: 0, z: -18.236}
+  m_LocalPosition: {x: -7.6068306, y: 0, z: -18.889511}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 240727327}
+  m_Father: {fileID: 1735961741}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &71713019
 MonoBehaviour:
@@ -3492,6 +3462,33 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+  - unlockId: accuse_merman
+    showInNode: 
+    text: You are a merman, hiding in plain sight, and are under arrest for the murder of Geno Jones.
+    requiredItem: {fileID: 0}
+    npcReply: '*Snorts*'
+    choices:
+    - text: I need more proof.
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: 
+    greyAfterChosen: 1
+    nextNode: 
+    endConversation: 0
+    mainReaction: 0
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!65 &75275411
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3796,7 +3793,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 710774864}
+    m_TransformParent: {fileID: 692486165}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
       propertyPath: m_LocalScale.x
@@ -3812,7 +3809,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -19.163923
+      value: 0.06519699
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3820,7 +3817,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.6444817
+      value: -1.887001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4052,6 +4049,7 @@ MonoBehaviour:
   holdHint: It reacted to the fire. Let me hold it closer to the flames.
   showRing: 1
   ringColor: {r: 1, g: 0.55, b: 0.15, a: 0.6}
+  showBar: 1
   showSteam: 1
   steamColor: {r: 0.9, g: 0.9, b: 0.9, a: 0.5}
   driedThought: Ain't that nifty?
@@ -4497,11 +4495,11 @@ Transform:
   m_GameObject: {fileID: 129705093}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3, y: -0.3330202, z: -3}
+  m_LocalPosition: {x: -9.44351, y: -0.3330202, z: -8.9599495}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1966688899}
+  m_Father: {fileID: 1591532118}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &134421834
 GameObject:
@@ -4515,7 +4513,7 @@ GameObject:
   - component: {fileID: 134421837}
   - component: {fileID: 134421836}
   m_Layer: 0
-  m_Name: Level_0_Light_Flicker
+  m_Name: James_Drones_Light_Flicker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4530,11 +4528,11 @@ Transform:
   m_GameObject: {fileID: 134421834}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -7.6068306, y: 0, z: -18.889511}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1161237527}
+  m_Father: {fileID: 2035313245}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &134421836
 MonoBehaviour:
@@ -4715,6 +4713,115 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!1 &151105567
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 151105569}
+  - component: {fileID: 151105570}
+  m_Layer: 0
+  m_Name: Wrong Accusation Game Over
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &151105569
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 151105567}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &151105570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 151105567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07a095c0e8c496445b62745ada4c7e79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameOver
+  monsterPicture: {fileID: 1863107240823908855, guid: b877363b75c25174facca3e9c52d219c, type: 3}
+  monsterLine: You accused the wrong monster!
+  monsterFont: {fileID: 0}
+  monsterLineColor: {r: 0.85, g: 0.12, b: 0.1, a: 1}
+  monsterLineSize: 56
+  rushSound: {fileID: 0}
+  sliceSound: {fileID: 0}
+  title: Game Over
+  message: Accuse ONLY when you are certain.
+  tryAgainText: Try Again
+  showQuitButton: 1
+  quitText: Quit
+  lineTime: 1.6
+  rushTime: 0.45
+  silenceTime: 0.8
+  bloodTime: 1.5
+  onGameOver:
+    m_PersistentCalls:
+      m_Calls: []
+  font: {fileID: 0}
+  bloodColor: {r: 0.45, g: 0.02, b: 0.02, a: 1}
+  titleColor: {r: 0.85, g: 0.83, b: 0.78, a: 1}
+  textColor: {r: 0.6, g: 0.58, b: 0.54, a: 1}
+  buttonColor: {r: 0.6, g: 0.58, b: 0.54, a: 1}
+  selectedTextColor: {r: 0, g: 0, b: 0, a: 1}
+  selectedBackColor: {r: 0.85, g: 0.83, b: 0.78, a: 1}
+  boxColor: {r: 0, g: 0, b: 0, a: 0.92}
+  borderColor: {r: 0.85, g: 0.83, b: 0.78, a: 0.5}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.9}
+  player: {fileID: 0}
+  dialogue: {fileID: 0}
+--- !u!1 &156914549
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 156914550}
+  m_Layer: 0
+  m_Name: 4_NPC_POS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &156914550
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 156914549}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.32824, y: -2.08426, z: 4.6456604}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 561815825}
+  - {fileID: 2067647254}
+  - {fileID: 175284460}
+  m_Father: {fileID: 70705105}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &159210952
 GameObject:
   m_ObjectHideFlags: 0
@@ -4757,7 +4864,7 @@ GameObject:
   - component: {fileID: 172679917}
   - component: {fileID: 172679916}
   m_Layer: 0
-  m_Name: Murray_Chase_TImer
+  m_Name: Murray_Chase_Timer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4832,11 +4939,11 @@ Transform:
   m_GameObject: {fileID: 172679915}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.9796, y: 0, z: 13.60277}
+  m_LocalPosition: {x: 7.6426897, y: 0, z: -4.5292606}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 710774864}
+  m_Father: {fileID: 412463559}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &175284459
 GameObject:
@@ -4862,12 +4969,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 175284459}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.5, y: 2.51, z: -16.5}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -7.27614, y: 0.16866994, z: -1.5279503}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 156914550}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &182769457
 GameObject:
@@ -5005,61 +5112,62 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Journal
   openKey: 3
   pauseGame: 1
-  showHoldControls: 1
   itemsTitle: Items
-  peopleTitle: People
-  bestiaryTitle: Bestiary
+  showHoldControls: 1
   noItemsText: Nothing in your pockets yet. Quest items are added when you pick them up.
-  unknownCreatureText: Salem hasn't come across this one yet.
+  usedItemText: This item has been used. Showing it to someone now will only give additional information.
   combinedText: made by combining
   itemAddedText: added to inventory
   itemPutAwayText: put away
+  peopleTitle: People
   notesUpdatedText: 'Notes updated:'
-  bestiaryUpdatedText: Bestiary updated
   people:
   - name: Helena
-    role: "James's girlfriend  \xB7  Socialite"
-    description: Here with James on his business trip. Dramatic and tearful. Wants James to buy her a penthouse in the city.
+    role: "Socialite  \xB7  Age 29"
+    description: James's girlfriend. Here with James on a business trip. Dramatic and tearful.
     picture: {fileID: 0}
   - name: James
-    role: "Tech billionaire  \xB7  Helena's boyfriend"
-    description: In town for an important business meeting. Cold, logical and dismissive. Geno was one of his loudest critics.
+    role: "Tech billionaire  \xB7  Age 31"
+    description: In town for an important business meeting. Cold and dismissive.
     picture: {fileID: 0}
   - name: Carmela
-    role: "Certified witch  \xB7  Potion maker"
-    description: Called to the hotel to deliver a sobering tonic to a drunk guest. Paranoid and avoids confrontation.
+    role: "Travelling physician  \xB7  Age 40"
+    description: Called to the hotel to deliver medicine to a guest. Stand-offish and paranoid.
     picture: {fileID: 0}
   - name: Zain
-    role: Hotel guest
-    description: Drinking heavily. Lost his job at James's company and seems to be running from someone.
+    role: "Drunkard  \xB7  Age 30"
+    description: Only here for the bar, not a hotel room. Has been drinking all night.
     picture: {fileID: 0}
   - name: Murray
-    role: "Businessman  \xB7  Caviar distributor"
-    description: Ships expensive caviar in signature tins. Keeps a close eye on Zain.
+    role: "Businessman  \xB7  Age 53"
+    description: Runs a successful coastal restaurant chain. Friendly and agreeable.
     picture: {fileID: 0}
   - name: Yaroslava
-    role: Potion and amulet seller
-    description: Uncertified magic practitioner. Bitter toward certified witches, especially Carmela.
+    role: "Hotel guest?  \xB7  Age 61"
+    description: We're not sure why she's at the hotel. Shifty and suspicious.
     picture: {fileID: 0}
+  bestiaryTitle: Bestiary
+  unknownCreatureText: Salem hasn't come across this one yet.
+  bestiaryUpdatedText: Bestiary updated
   creatures:
-  - name: Werewolf
-    kind: Shapeshifter
-    description: 'Sample text. '
-    weakness: '*Silver*, and staying indoors on the full moon.'
+  - name: Siren
+    kind: "Aquatic  \xB7  Threat level 1 on land, 5 at sea"
+    description: Aquatic creatures of deadly beauty. They sing ghostly songs to lure sailors off their ships and feed on their corpses. Have the upper body of a woman and the lower body of a fish. Have silver scales. Can hear them singing both day and night.
+    weakness: Sound disruptions and freezing.
     picture: {fileID: 0}
     startsKnown: 1
-  - name: Vampire
-    kind: Undead
-    description: Sample text.
-    weakness: '*Sunlight*, garlic and a stake through the heart.'
+  - name: Merman
+    kind: "Aquatic  \xB7  Threat level 3 on land, 4 at sea"
+    description: Aquatic creatures that live near coastal cities. They sneak into people's homes and eat them alive. They appear human during the day and only reveal their true nature at night. Have the upper head/body of a fish and the lower body of a man. Like their siren cousins, they sing but only at night. Has greenish-blue scales.
+    weakness: Perfume, and drying out in extreme heat (fire dries out the best).
     picture: {fileID: 0}
     startsKnown: 1
-  - name: Fishman
-    kind: Aquatic
-    description: Sample text. Passes for human on land, but sheds *scales* and is never far from water.
-    weakness: Sample text. *Drying out*. Keep them away from water for long enough and they weaken.
+  - name: Marid
+    kind: "Water jinn  \xB7  Threat level 4.5 on land and at sea"
+    description: Water Jinn of rebellious nature. Love to cause disturbances, especially against authority figures. Can create storms of massive destruction, sometimes on the level of typhoons or hurricanes. Shapeshifts between humanoid, scaled serpent, and ghostly creature. Has greenish-blue scales. Awful singing voice. Always leave a water trail in their wake.
+    weakness: Strong binding magic and freezing.
     picture: {fileID: 0}
-    startsKnown: 0
+    startsKnown: 1
   matchDialogueBox: 1
   font: {fileID: 0}
   boxColor: {r: 0, g: 0, b: 0, a: 0.92}
@@ -5311,6 +5419,7 @@ GameObject:
   - component: {fileID: 204179137}
   - component: {fileID: 204179141}
   - component: {fileID: 204179140}
+  - component: {fileID: 204179143}
   m_Layer: 0
   m_Name: Helena
   m_TagString: Untagged
@@ -5795,6 +5904,57 @@ MonoBehaviour:
             m_StringArgument: Helena
             m_BoolArgument: 0
           m_CallState: 2
+  - unlockId: accuse_merman
+    showInNode: 
+    text: You are a merman, hiding in plain sight, and are under arrest for the murder of Geno Jones.
+    requiredItem: {fileID: 0}
+    npcReply: Detective, how could you be so wrong?
+    choices:
+    - text: ...
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 151105570}
+            m_TargetAssemblyTypeName: GameOver, Assembly-CSharp
+            m_MethodName: Play
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: 
+    greyAfterChosen: 1
+    nextNode: 
+    endConversation: 0
+    mainReaction: 0
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 204179143}
+          m_TargetAssemblyTypeName: NPCSpriteSwap, Assembly-CSharp
+          m_MethodName: SetSprite
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 1863107240823908855, guid: b877363b75c25174facca3e9c52d219c, type: 3}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Sprite, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!65 &204179139
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5910,50 +6070,24 @@ NavMeshAgent:
   m_BaseOffset: -0.38
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!1 &240727326
-GameObject:
+--- !u!114 &204179143
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 240727327}
-  m_Layer: 0
-  m_Name: Level 1 Part 2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &240727327
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 240727326}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.4977, y: 2.34133, z: -15.62556}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1901555282}
-  - {fileID: 933341416}
-  - {fileID: 826980100}
-  - {fileID: 2063145163}
-  - {fileID: 421549901}
-  - {fileID: 8533732}
-  - {fileID: 358763453}
-  - {fileID: 71713018}
-  - {fileID: 1158951369}
-  - {fileID: 459926237}
-  - {fileID: 2076738381}
-  - {fileID: 257660430}
-  - {fileID: 991917492}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_GameObject: {fileID: 204179135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9986f10bf4d9cad489216107b4b98e92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCSpriteSwap
+  zoomOutOnSwap: 1
+  disableAnimatorOnSwap: 1
+  popOnSwap: 1
+  popDuration: 0.25
+  popAmount: 0.15
+  spriteRenderer: {fileID: 0}
 --- !u!1 &257660429
 GameObject:
   m_ObjectHideFlags: 0
@@ -5964,7 +6098,7 @@ GameObject:
   m_Component:
   - component: {fileID: 257660430}
   m_Layer: 0
-  m_Name: Zain_Far_Enough
+  m_Name: Zain_Far_Enough_POS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5979,11 +6113,11 @@ Transform:
   m_GameObject: {fileID: 257660429}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -4.27384, y: 0, z: -0.6535101}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 240727327}
+  m_Father: {fileID: 1994166238}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &273939248
 GameObject:
@@ -5995,7 +6129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 273939249}
   m_Layer: 0
-  m_Name: Yaroslava_Fireplace_Convo_1_POS
+  m_Name: Yaroslava_Fireplace_Convo_POS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6010,11 +6144,11 @@ Transform:
   m_GameObject: {fileID: 273939248}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 14.16737, y: 0.06466985, z: -1.5680006}
+  m_LocalPosition: {x: 7.72386, y: 0.06466985, z: -7.5279503}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1966688899}
+  m_Father: {fileID: 1907130492}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &300689342
 GameObject:
@@ -6813,7 +6947,7 @@ GameObject:
   - component: {fileID: 358763453}
   - component: {fileID: 358763454}
   m_Layer: 0
-  m_Name: Zain_Lights_Go_Out
+  m_Name: Zain_Lights_Out_Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6828,11 +6962,11 @@ Transform:
   m_GameObject: {fileID: 358763452}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.3329902, y: 0, z: -18.236}
+  m_LocalPosition: {x: -7.6068306, y: 0, z: -18.889511}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 240727327}
+  m_Father: {fileID: 1735961741}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &358763454
 MonoBehaviour:
@@ -9970,6 +10104,41 @@ MonoBehaviour:
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: 589598e6ad9c9e94994408a817a09b6d, type: 2}
   m_BuildHeightMesh: 1
+--- !u!1 &412463558
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 412463559}
+  m_Layer: 0
+  m_Name: 3_Recover_Fish_Scale
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &412463559
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 412463558}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.22386, y: 2.34133, z: -14.97205}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1540978630}
+  - {fileID: 467496551}
+  - {fileID: 172679917}
+  - {fileID: 1258338362}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &413212619
 Mesh:
   m_ObjectHideFlags: 0
@@ -10823,6 +10992,33 @@ MonoBehaviour:
             m_StringArgument: Zain
             m_BoolArgument: 0
           m_CallState: 2
+  - unlockId: accuse_merman
+    showInNode: 
+    text: You are a merman, hiding in plain sight, and are under arrest for the murder of Geno Jones.
+    requiredItem: {fileID: 0}
+    npcReply: Huh???
+    choices:
+    - text: I need more proof.
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: 
+    greyAfterChosen: 1
+    nextNode: 
+    endConversation: 0
+    mainReaction: 0
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!65 &413268096
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11020,7 +11216,7 @@ GameObject:
   m_Component:
   - component: {fileID: 421549901}
   m_Layer: 0
-  m_Name: Zain_After_Run_Fireplace_POS
+  m_Name: Zain_Fireplace_After_Run_POS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11035,11 +11231,11 @@ Transform:
   m_GameObject: {fileID: 421549900}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 11.9977, y: 0.06466985, z: -13.87444}
+  m_LocalPosition: {x: 7.72386, y: 0.06466985, z: -14.52795}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 240727327}
+  m_Father: {fileID: 1994166238}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &421584548
 GameObject:
@@ -11163,6 +11359,7 @@ MonoBehaviour:
   startMode: 0
   pauseGame: 1
   canSkip: 1
+  skipToGame: 1
   startingBackground: {fileID: -3091458663278636600, guid: 4ab2054af7e63a544aa1385d4abc5599, type: 3}
   cast:
   - name: Police Chief
@@ -11178,134 +11375,190 @@ MonoBehaviour:
     portrait: {fileID: -5308522880529598166, guid: 9ffc0ee56d9c83349914af0f6d7a7fed, type: 3}
     talkingPortrait: {fileID: 0}
   lines:
-  - text: Hotel Eclipse. Late Thursday night.
+  - text: On a late Thursday night, at the infamous Hotel Eclipse, where strange folk gather for shady schemes, the local police chief waits nervously as a lone detective approaches.
     speaker: 
     expression: {fileID: 0}
     background: {fileID: 0}
     profile: 
     effect: 0
     waitHere: 0
-  - text: Salem. Good, you're here. We have another one.
+  - text: Salem. Thank god. You're here. Okay. This one's rough.
     speaker: Police Chief
     expression: {fileID: 0}
     background: {fileID: 0}
     profile: 
     effect: 0
     waitHere: 0
-  - text: The victim is *Geno Jones*. Found right here in this Hotel, nearly split in two.
-    speaker: Police Chief
-    expression: {fileID: 0}
-    background: {fileID: 0}
-    profile: 
-    effect: 1
-    waitHere: 0
-  - text: Geno was a *master inventor of supernatural tools*. Half the protective charms in this city came out of his workshop.
-    speaker: Police Chief
-    expression: {fileID: 0}
-    background: {fileID: 0}
-    profile: 
-    effect: 0
-    waitHere: 0
-  - text: Not exactly a saint, though. He sold to whoever paid and made plenty of enemies doing it.
-    speaker: Police Chief
-    expression: {fileID: 0}
-    background: {fileID: 0}
-    profile: 
-    effect: 0
-    waitHere: 0
-  - text: Time of death was *10:00 pm*. The wounds point to *large claws*. Whatever did this wasn't human.
-    speaker: Police Chief
-    expression: {fileID: 0}
-    background: {fileID: 0}
-    profile: 
-    effect: 0
-    waitHere: 0
-  - text: I pieced together what I could from *multiple staff accounts*. Nobody saw the attack itself.
-    speaker: Police Chief
-    expression: {fileID: 0}
-    background: {fileID: 0}
-    profile: 
-    effect: 0
-    waitHere: 0
-  - text: But they all agree on one thing. At 10:00, *six guests* were in this lounge.
-    speaker: Police Chief
-    expression: {fileID: 0}
-    background: {fileID: 0}
-    profile: 
-    effect: 0
-    waitHere: 0
-  - text: So whoever did this is still in the room.
+  - text: Who's the poor soul this time?
     speaker: Salem
     expression: {fileID: 0}
     background: {fileID: 0}
     profile: 
     effect: 0
     waitHere: 0
-  - text: Exactly. Six suspects. Here's what I have on each of them.
-    speaker: Police Chief
-    expression: {fileID: 0}
-    background: {fileID: 0}
-    profile: 
-    effect: 0
-    waitHere: 0
-  - text: '*James*. Tech billionaire, in town for a business meeting. Cold as ice, and not happy we''re keeping him here.'
-    speaker: Police Chief
-    expression: {fileID: 0}
-    background: {fileID: 0}
-    profile: James
-    effect: 0
-    waitHere: 0
-  - text: '*Helena*. James''s girlfriend. She hasn''t stopped crying since we got here.'
-    speaker: Police Chief
-    expression: {fileID: 0}
-    background: {fileID: 0}
-    profile: Helena
-    effect: 0
-    waitHere: 0
-  - text: '*Carmela*. A certified witch who brews healing potions. Says she was called here to deliver a sobering tonic.'
-    speaker: Police Chief
-    expression: {fileID: 0}
-    background: {fileID: 0}
-    profile: Carmela
-    effect: 0
-    waitHere: 0
-  - text: '*Zain*. Been drinking since before we arrived. Used to work for James''s company.'
-    speaker: Police Chief
-    expression: {fileID: 0}
-    background: {fileID: 0}
-    profile: Zain
-    effect: 0
-    waitHere: 0
-  - text: '*Murray*. Says he''s a businessman. Sells fancy caviar.'
-    speaker: Police Chief
-    expression: {fileID: 0}
-    background: {fileID: 0}
-    profile: Murray
-    effect: 0
-    waitHere: 0
-  - text: '*Yaroslava*. Sells potions and amulets. Not certified, and she''ll tell you what she thinks of witches who are.'
-    speaker: Police Chief
-    expression: {fileID: 0}
-    background: {fileID: 0}
-    profile: Yaroslava
-    effect: 0
-    waitHere: 0
-  - text: One more thing. Trust no one. And from the early reports, there may be *more than one monster*.
-    speaker: Police Chief
-    expression: {fileID: 0}
-    background: {fileID: 0}
-    profile: 
-    effect: 2
-    waitHere: 0
-  - text: Talk to them, find the evidence, and only accuse someone when you're sure. *One wrong guess*, and you'll end up like Geno.
+  - text: '*Geno Jones*. He was found in the elevator, nearly cleaved in two.'
     speaker: Police Chief
     expression: {fileID: 0}
     background: {fileID: 0}
     profile: 
     effect: 1
     waitHere: 0
-  - text: I'll be outside. Good luck, Detective.
+  - text: Jeez. I know him too. Master inventor. He built half the protective charms in this city.
+    speaker: Salem
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 0
+    waitHere: 0
+  - text: Yeah, well, looking at his record, he's not exactly a saint. Sold whatever he could to whoever paid the highest bid. Guess it caught up to him.
     speaker: Police Chief
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 0
+    waitHere: 0
+  - text: That doesn't sound like Geno. What are the details?
+    speaker: Salem
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 0
+    waitHere: 0
+  - text: Time of death - *10:00 pm*. The wounds point to *large claws*. There's also a sick smell in the air - It'll hit you the moment you step inside.
+    speaker: Police Chief
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 0
+    waitHere: 0
+  - text: 'I pieced together what I could from multiple staff accounts: The elevator was coming down from the 3rd floor when the *lights went out*.'
+    speaker: Police Chief
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 0
+    waitHere: 0
+  - text: The lights came back on when the elevator reached the lobby. When the doors opened in the lounge, there was the body.
+    speaker: Police Chief
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 0
+    waitHere: 0
+  - text: So nobody saw the killer itself.
+    speaker: Salem
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 0
+    waitHere: 0
+  - text: 'No. But all witnesses agree on one thing: At 10:00 pm, *six guests* were in the lounge. Those are our prime suspects.'
+    speaker: Police Chief
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 0
+    waitHere: 0
+  - text: And who are these people?
+    speaker: Salem
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 0
+    waitHere: 0
+  - text: '*James*'
+    speaker: 
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: James
+    effect: 0
+    waitHere: 0
+  - text: '*Helena*'
+    speaker: 
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: Helena
+    effect: 0
+    waitHere: 0
+  - text: '*Carmela*'
+    speaker: 
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: Carmela
+    effect: 0
+    waitHere: 0
+  - text: '*Murray*'
+    speaker: 
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: Murray
+    effect: 0
+    waitHere: 0
+  - text: '*Zain*'
+    speaker: 
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: Zain
+    effect: 0
+    waitHere: 0
+  - text: '*Yaroslava*'
+    speaker: 
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: Yaroslava
+    effect: 0
+    waitHere: 0
+  - text: All right. I'll get to the bottom of this.
+    speaker: Salem
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 0
+    waitHere: 0
+  - text: One more thing. From the early reports of strange activity, there might be *more than one monster* in that room.
+    speaker: Police Chief
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 2
+    waitHere: 0
+  - text: Find foolproof evidence. Accuse ONLY when you are certain.
+    speaker: Police Chief
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 0
+    waitHere: 0
+  - text: '*One wrong guess*, and you''ll end up like Geno.'
+    speaker: Police Chief
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 1
+    waitHere: 0
+  - text: Trust no one, Salem.
+    speaker: Police Chief
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 0
+    waitHere: 0
+  - text: I won't.
+    speaker: Salem
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 0
+    waitHere: 0
+  - text: I'll be outside. Good luck, detective.
+    speaker: Police Chief
+    expression: {fileID: 0}
+    background: {fileID: 0}
+    profile: 
+    effect: 0
+    waitHere: 0
+  - text: The police chief hustles out of the way, trying to create as much distance from the hotel as possible.
+    speaker: 
     expression: {fileID: 0}
     background: {fileID: 0}
     profile: 
@@ -11318,14 +11571,14 @@ MonoBehaviour:
     profile: 
     effect: 0
     waitHere: 0
-  - text: Before Salem can take a step into the lobby, a woman rushes up to him in tears.
+  - text: Salem walks into the hotel lobby. Before he can do anything, a woman rushes up to him in tears.
     speaker: 
     expression: {fileID: 0}
-    background: {fileID: 0}
+    background: {fileID: -8139016381716835008, guid: 5888fc8c46eb758478fb04b8b87d6125, type: 3}
     profile: 
     effect: 0
     waitHere: 0
-  - text: Detective! You must help me!
+  - text: (in tears) Detective! You must help me!
     speaker: Helena
     expression: {fileID: 0}
     background: {fileID: 0}
@@ -11339,14 +11592,14 @@ MonoBehaviour:
     profile: 
     effect: 0
     waitHere: 0
-  - text: My boyfriend doesn't want to buy me the new private island for sale! When it opened at 7 pm today, I made a fool of myself, screaming for joy at the bar. But now he won't get it!
+  - text: My boyfriend doesn't want to buy me the new private island for sale! When I checked my phone at the bar and saw the sale had opened at 7 pm, I made a fool of myself, screaming for joy. But now he won't get it!
     speaker: Helena
     expression: {fileID: 0}
     background: {fileID: 0}
     profile: 
     effect: 0
     waitHere: 0
-  - text: Helena, you're forgetting that my money can't be used right now. And I wasn't going to get it after all the pool guests heard your screaming. It was too embarrassing.
+  - text: Helena, you're forgetting that my money can't be used right now. And I wasn't going to get it after you screamed in the middle of a movie theater! It was too embarrassing.
     speaker: James
     expression: {fileID: 0}
     background: {fileID: 0}
@@ -11410,29 +11663,29 @@ MonoBehaviour:
     effect: 0
     waitHere: 0
   profiles:
-  - name: Helena
-    role: "James's girlfriend  \xB7  Socialite"
-    description: 'Here with James on his business trip. Dramatic and tearful. '
-    picture: {fileID: 3160117112878298474, guid: deb14f9535641334e961751fa801c045, type: 3}
   - name: James
-    role: "Tech billionaire  \xB7  Helena's boyfriend"
-    description: In town for an important business meeting. Cold, logical and dismissive.
+    role: "Tech billionaire  \xB7  Age 31"
+    description: In town for an important business meeting. Cold and dismissive.
     picture: {fileID: -8994794203564314929, guid: 027a2d6ddc26d5140ac1549d72e90922, type: 3}
+  - name: Helena
+    role: "Socialite  \xB7  Age 29"
+    description: James's girlfriend. Here with James on a business trip. Dramatic and tearful.
+    picture: {fileID: 5613535729135371899, guid: 069627b1a6391ee458caa2f4a5615b0a, type: 3}
   - name: Carmela
-    role: "Certified witch  \xB7  Potion maker"
-    description: Called to the hotel to deliver a sobering tonic to a drunk guest. Paranoid and avoids confrontation.
+    role: "Travelling physician  \xB7  Age 40"
+    description: Called to the hotel to deliver medicine to a guest. Stand-offish and paranoid.
     picture: {fileID: -2366672168162998563, guid: 444fbdd0a90e82240a0693405908efd4, type: 3}
-  - name: Zain
-    role: Hotel guest
-    description: Drinking heavily. Lost his job at James's company.
-    picture: {fileID: -5991773803308952700, guid: 6db7bf0271cd7fe4d8704660acc46524, type: 3}
   - name: Murray
-    role: "Businessman  \xB7  Caviar distributor"
-    description: Ships expensive caviar in signature tins.
+    role: "Businessman  \xB7  Age 53"
+    description: Runs a successful coastal restaurant chain. Friendly and agreeable.
     picture: {fileID: 7778993058420067397, guid: b853d6b764345d345b0415467a43cc61, type: 3}
+  - name: Zain
+    role: "Drunkard  \xB7  Age 30"
+    description: Only here for the bar, not a hotel room. Has been drinking all night.
+    picture: {fileID: -5991773803308952700, guid: 6db7bf0271cd7fe4d8704660acc46524, type: 3}
   - name: Yaroslava
-    role: Potion and amulet seller
-    description: Uncertified magic practitioner. Bitter toward certified witches.
+    role: "Hotel guest?  \xB7  Age 61"
+    description: We're not sure why she's at the hotel. Shifty and suspicious.
     picture: {fileID: 3753159925019793023, guid: 1638a536b12a3604fab873375da5f142, type: 3}
   lettersPerSecond: 40
   sentencePause: 0.3
@@ -11579,6 +11832,118 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 441571759}
   m_Mesh: {fileID: -462981019419857548, guid: f0a7f04082bf05b48b20a32cecab925a, type: 3}
+--- !u!1 &454934306
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 454934308}
+  - component: {fileID: 454934307}
+  m_Layer: 0
+  m_Name: Murray Fire Proof
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &454934307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454934306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39849309f07671d4ca9d6543a8418d29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Contradiction
+  left:
+    speaker: 'Monster Journal: Merman'
+    portrait: {fileID: 0}
+    text: Aquatic creatures that [live near coastal cities]. They [sneak into people's homes] and eat them alive. They [appear human during the day] and only reveal their true nature at night. Have the upper head/body of a fish and the lower body of a man. Like their siren cousins, they [sing but only at night]. Has [greenish-blue scales]. Susceptible to [perfume] and drying out in extreme heat ([fire dries out the best]).
+    answer: fire dries out the best
+  right:
+    speaker: Detective Notes
+    portrait: {fileID: 0}
+    text: "\u2022 [Zain knows about the drug powder]. Has a huge debt to the mafia selling these drugs\n\u2022 [Strange smell in room], especially on the fireplace side\n\u2022 [Murray's business is selling sardines] and other fish in tins\n\u2022 [Zain is scared of Murray] -> Possible shakedown?\n\u2022 [Helena, James, and Murray are avoiding the fireplace]\n\u2022 [Strange tool converts Merman fish scales to drug powder]\n\u2022 [Murray is avoiding the fireplace]"
+    answer: Murray is avoiding the fireplace
+  title: The dried fish scale gives him away
+  howTo: The scale dried out by the fire. Connect what the journal says to what Murray's been doing.
+  stampText: PROOF
+  realisation: Stand near the fire, old man!
+  doubts:
+  - (It needs to contradict.)
+  findClues: 0
+  clues: []
+  otherReply: (That's not relevant.)
+  journalHint: I should open my journal and compare the two monsters.
+  journalHintDelay: 4
+  journalHintRepeat: 30
+  onSolved:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1299698502}
+        m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+        m_MethodName: SetStartNode
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: drag_stop
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1299698502}
+        m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+        m_MethodName: TalkToPlayerAt
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: drag_stop
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrong:
+    m_PersistentCalls:
+      m_Calls: []
+  matchDialogueBox: 1
+  font: {fileID: 0}
+  boxColor: {r: 0, g: 0, b: 0, a: 0.92}
+  borderColor: {r: 0.85, g: 0.83, b: 0.78, a: 0.5}
+  nameColor: {r: 0.45, g: 0.44, b: 0.41, a: 1}
+  textColor: {r: 0.85, g: 0.83, b: 0.78, a: 1}
+  detailColor: {r: 0.82, g: 0.45, b: 0.32, a: 1}
+  pickedColor: {r: 1, g: 0.45, b: 0.35, a: 1}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.9}
+  hoverColor: {r: 0.45, g: 0.85, b: 1, a: 1}
+  shadeColor: {r: 0, g: 0, b: 0, a: 0.6}
+  stringColor: {r: 0.78, g: 0.1, b: 0.1, a: 1}
+  portraitHeight: 440
+  textSize: 26
+  player: {fileID: 0}
+  dialogue: {fileID: 0}
+--- !u!4 &454934308
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454934306}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &456937567
 GameObject:
   m_ObjectHideFlags: 0
@@ -11623,7 +11988,7 @@ GameObject:
   - component: {fileID: 459926237}
   - component: {fileID: 459926238}
   m_Layer: 0
-  m_Name: Zain_Yells
+  m_Name: Zain_Yells_Convo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11638,11 +12003,11 @@ Transform:
   m_GameObject: {fileID: 459926236}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -4.27384, y: 0, z: -0.6535101}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 240727327}
+  m_Father: {fileID: 1735961741}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &459926238
 MonoBehaviour:
@@ -11673,6 +12038,8 @@ MonoBehaviour:
   soundVolume: 1
   eventsOnce: 0
   needEveryLine: 0
+  showProgress: 1
+  progressColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   onHeard:
     m_PersistentCalls:
       m_Calls: []
@@ -11760,11 +12127,11 @@ Transform:
   m_GameObject: {fileID: 467496549}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -20.87826, y: 1.6691599, z: 7.6876106}
+  m_LocalPosition: {x: -9.25597, y: 1.6691599, z: -10.44442}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 710774864}
+  m_Father: {fileID: 412463559}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &504564837 stripped
 GameObject:
@@ -11804,7 +12171,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 692486165}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       propertyPath: m_LocalScale.x
@@ -11820,15 +12187,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.7821
+      value: 0.04859066
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.54785
+      value: 1.2065198
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10
+      value: 23.86156
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       propertyPath: m_LocalRotation.w
@@ -11884,6 +12251,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 514267747}
   m_SourcePrefab: {fileID: 100100000, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+--- !u!4 &514267736 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
+  m_PrefabInstance: {fileID: 514267735}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &514267737 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
@@ -12168,11 +12540,11 @@ Transform:
   m_GameObject: {fileID: 553005518}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.6491394, y: 1.6691599, z: 8.445091}
+  m_LocalPosition: {x: -9.25597, y: 1.6691599, z: -10.44442}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1161237527}
+  m_Father: {fileID: 1826661565}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &561486685
 GameObject:
@@ -12232,12 +12604,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 561815824}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.89562, y: -2.037, z: -6.88229}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 10.22386, y: 0.047260046, z: -11.52795}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 70705105}
+  m_Father: {fileID: 156914550}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &570844923
 GameObject:
@@ -19017,7 +19389,7 @@ GameObject:
   m_Component:
   - component: {fileID: 692486165}
   m_Layer: 0
-  m_Name: Quest_Items
+  m_Name: Quest_Props
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19031,53 +19403,18 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 692486164}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -9.83069, y: 2.34133, z: -33.86156}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1167772084}
   - {fileID: 1128950937}
   - {fileID: 1012264496}
-  m_Father: {fileID: 64407326}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &710774863
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 710774864}
-  m_Layer: 0
-  m_Name: Level 1 Part 3
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &710774864
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 710774863}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.39843, y: 2.34133, z: -33.10408}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1690705978}
-  - {fileID: 2118616252}
-  - {fileID: 724868180}
-  - {fileID: 2052665906}
-  - {fileID: 467496551}
+  - {fileID: 991917492}
   - {fileID: 101083542}
-  - {fileID: 172679917}
-  - {fileID: 1258338362}
+  - {fileID: 514267736}
+  - {fileID: 1798094019}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &722122627
@@ -19170,11 +19507,11 @@ Transform:
   m_GameObject: {fileID: 724868179}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.16843, y: 1.65867, z: 9.25408}
+  m_LocalPosition: {x: 7.4538603, y: 1.65867, z: -8.877951}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 710774864}
+  m_Father: {fileID: 1540978630}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &726130627 stripped
 GameObject:
@@ -19214,7 +19551,7 @@ GameObject:
   - component: {fileID: 739034827}
   - component: {fileID: 739034828}
   m_Layer: 0
-  m_Name: Carmela_Yaroslava_Fireplace_Conversation
+  m_Name: Carmela_Yaroslava_Fireplace_Convo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19229,11 +19566,11 @@ Transform:
   m_GameObject: {fileID: 739034826}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.6491394, y: 1.6691599, z: 8.445091}
+  m_LocalPosition: {x: -9.25597, y: 1.6691599, z: -10.44442}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1161237527}
+  m_Father: {fileID: 1826661565}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &739034828
 MonoBehaviour:
@@ -19292,6 +19629,8 @@ MonoBehaviour:
   soundVolume: 1
   eventsOnce: 1
   needEveryLine: 0
+  showProgress: 1
+  progressColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   onHeard:
     m_PersistentCalls:
       m_Calls:
@@ -20647,11 +20986,11 @@ Transform:
   m_GameObject: {fileID: 826980099}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.9977002, y: 0, z: 0.0025606155}
+  m_LocalPosition: {x: -3.27614, y: 0, z: -0.6509495}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 240727327}
+  m_Father: {fileID: 1994166238}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &839339325
 PrefabInstance:
@@ -21242,20 +21581,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96652076e008f10409b096c8e07eaf71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartupNotice
-  title: Work In Progress
-  message: 'This is not the final version of Hotel Doppelganger.
+  title: 'Warning '
+  message: 'This game contains flashing lights, depictions of death,
+
+    and references to drug and alcohol use.
 
 
-    All characters, art, writing and gameplay are a work in progress
-
-    and subject to change.'
+    Player discretion is advised.'
   showOnEveryLoad: 0
-  buildLabel: Playtest Build
+  buildLabel: 
   continueText: Press any key to continue
   minimumTime: 1.5
   font: {fileID: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 1}
-  titleColor: {r: 0.85, g: 0.83, b: 0.78, a: 1}
+  titleColor: {r: 1, g: 0, b: 0, a: 1}
   textColor: {r: 0.6, g: 0.58, b: 0.54, a: 1}
   shadowColor: {r: 0, g: 0, b: 0, a: 0.9}
   titleSize: 64
@@ -36196,11 +36535,11 @@ Transform:
   m_GameObject: {fileID: 933341415}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.9977002, y: 0, z: 0.0025606155}
+  m_LocalPosition: {x: -0.27613997, y: 0, z: -0.6509495}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 240727327}
+  m_Father: {fileID: 1994166238}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &991917487
 PrefabInstance:
@@ -36208,7 +36547,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 240727327}
+    m_TransformParent: {fileID: 692486165}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: d6f8573de8c478c4d8d6522b003c3d04, type: 3}
       propertyPath: m_LocalScale.x
@@ -36224,7 +36563,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d6f8573de8c478c4d8d6522b003c3d04, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 36.9977
+      value: 40.33069
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d6f8573de8c478c4d8d6522b003c3d04, type: 3}
       propertyPath: m_LocalPosition.y
@@ -36232,7 +36571,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d6f8573de8c478c4d8d6522b003c3d04, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -18.104439
+      value: 0.13156128
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d6f8573de8c478c4d8d6522b003c3d04, type: 3}
       propertyPath: m_LocalRotation.w
@@ -36268,7 +36607,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d6f8573de8c478c4d8d6522b003c3d04, type: 3}
       propertyPath: m_Name
-      value: LampButtonfbx
+      value: Blackout_Light_Switch
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d6f8573de8c478c4d8d6522b003c3d04, type: 3}
       propertyPath: m_IsActive
@@ -37383,7 +37722,7 @@ GameObject:
   - component: {fileID: 1050029010}
   - component: {fileID: 1050029011}
   m_Layer: 0
-  m_Name: Behind_Murray_POS
+  m_Name: Behind_Murray_Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39812,22 +40151,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Contradiction
   left:
     speaker: Helena
-    portrait: {fileID: 5613535729135371899, guid: 069627b1a6391ee458caa2f4a5615b0a, type: 3}
-    text: My boyfriend doesn't want to buy me the new private island for sale! When it opened at [7 pm today], I made a fool of myself, screaming for joy [at the bar]. But now [he won't get it]!
+    portrait: {fileID: 0}
+    text: My boyfriend doesn't want to buy me the new private island for sale! When I checked my phone [at the bar] and saw the sale had opened at [7 pm], I made a fool of myself, [screaming for joy]. But now [he won't get it]!
     answer: at the bar
   right:
     speaker: James
-    portrait: {fileID: -5308522880529598166, guid: 9ffc0ee56d9c83349914af0f6d7a7fed, type: 3}
-    text: Helena, you're forgetting that [my money can't be used right now]. And I wasn't going to get it after all the [pool guests] heard your screaming. It was [too embarrassing].
-    answer: pool guests
+    portrait: {fileID: 0}
+    text: Helena, you're forgetting that [my money can't be used right now]. And I wasn't going to get it after you screamed in the [middle of a movie theater]! It was [too embarrassing].
+    answer: middle of a movie theater
   title: Something doesn't add up
   howTo: Click a detail to pin the string to it, then click the detail in the other statement that can't also be true.
   stampText: CONTRADICTION
-  realisation: (She was screaming at the bar... so how did the guests at the pool hear her?)
+  realisation: (She says she was screaming at the bar... so how was it the middle of a movie theater?)
   doubts:
   - ("{0}"... and "{1}"? No. Both of those could be true.)
   - (That doesn't prove anything. Think, Salem.)
   - (No... those fit together fine. Something else doesn't.)
+  findClues: 0
+  clues: []
+  otherReply: (That's not relevant.)
+  journalHint: I should open my journal and compare the two monsters.
+  journalHintDelay: 4
+  journalHintRepeat: 30
   onSolved:
     m_PersistentCalls:
       m_Calls:
@@ -40309,6 +40654,8 @@ MonoBehaviour:
   soundVolume: 1
   eventsOnce: 1
   needEveryLine: 1
+  showProgress: 1
+  progressColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   onHeard:
     m_PersistentCalls:
       m_Calls:
@@ -40341,13 +40688,13 @@ Transform:
   m_GameObject: {fileID: 1158951367}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 36.487362, y: 8.27256, z: -18.12444}
+  m_LocalPosition: {x: 32.213524, y: 8.27256, z: -18.77795}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 240727327}
+  m_Father: {fileID: 1735961741}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1161237526
+--- !u!1 &1161437051
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -40355,32 +40702,109 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1161237527}
+  - component: {fileID: 1161437053}
+  - component: {fileID: 1161437052}
   m_Layer: 0
-  m_Name: Quest_Scripts
+  m_Name: Murray Supply Lie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1161237527
+--- !u!114 &1161437052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1161437051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39849309f07671d4ca9d6543a8418d29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Contradiction
+  left:
+    speaker: Murray
+    portrait: {fileID: 0}
+    text: Fine. The tool is mine, yes. I use it to [grind the supply to powder] and sell it to customers through [sardine tins]. I'm a [businessman], detective, not a saint. [I don't know what the supply actually is]. It comes [prepackaged]. I only grind and ship it. [From a distributor inland].
+    answer: I don't know what the supply actually is
+  right:
+    speaker: Detective Notes
+    portrait: {fileID: 0}
+    text: "\u2022 [Zain knows about the drug powder]. Has a huge debt to the mafia selling these drugs\n\u2022 [Strange smell in room], especially on the fireplace side\n\u2022 [Murray's business is selling sardines] and other fish in tins\n\u2022 [Zain is scared of Murray] -> Possible shakedown?\n\u2022 [Helena, James, and Murray are avoiding the fireplace]\n\u2022 [Strange tool converts Merman fish scales to drug powder]\n\u2022 [Murray is avoiding the fireplace]"
+    answer: Strange tool converts Merman fish scales to drug powder
+  title: He knows about the scales
+  howTo: First, I need to show that he knows about the Mermen scales.
+  stampText: CONTRADICTION
+  realisation: You said you don't know what the supply is. But this tool is yours and specifically made to grind these fish scales. There's no way you don't know that the supply is this fish scale.
+  doubts:
+  - (It needs to contradict.)
+  findClues: 0
+  clues: []
+  otherReply: (That's not relevant.)
+  journalHint: I should open my journal and compare the two monsters.
+  journalHintDelay: 4
+  journalHintRepeat: 30
+  onSolved:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1299698502}
+        m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+        m_MethodName: SetStartNode
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: lie_dot
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1299698502}
+        m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+        m_MethodName: TalkToPlayerAt
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: lie_dot
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrong:
+    m_PersistentCalls:
+      m_Calls: []
+  matchDialogueBox: 1
+  font: {fileID: 0}
+  boxColor: {r: 0, g: 0, b: 0, a: 0.92}
+  borderColor: {r: 0.85, g: 0.83, b: 0.78, a: 0.5}
+  nameColor: {r: 0.45, g: 0.44, b: 0.41, a: 1}
+  textColor: {r: 0.85, g: 0.83, b: 0.78, a: 1}
+  detailColor: {r: 0.82, g: 0.45, b: 0.32, a: 1}
+  pickedColor: {r: 1, g: 0.45, b: 0.35, a: 1}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.9}
+  hoverColor: {r: 0.45, g: 0.85, b: 1, a: 1}
+  shadeColor: {r: 0, g: 0, b: 0, a: 0.6}
+  stringColor: {r: 0.78, g: 0.1, b: 0.1, a: 1}
+  portraitHeight: 440
+  textSize: 26
+  player: {fileID: 0}
+  dialogue: {fileID: 0}
+--- !u!4 &1161437053
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1161237526}
+  m_GameObject: {fileID: 1161437051}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1315343922}
-  - {fileID: 134421835}
-  - {fileID: 739034827}
-  - {fileID: 553005520}
-  m_Father: {fileID: 64407326}
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1167772082
 GameObject:
@@ -40514,7 +40938,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1171082865}
   m_Layer: 0
-  m_Name: Carmela_Fireplace_Convo_1_POS
+  m_Name: Carmela_Fireplace_Convo_POS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -40529,11 +40953,11 @@ Transform:
   m_GameObject: {fileID: 1171082864}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.66737, y: 0.06466985, z: 0.9319992}
+  m_LocalPosition: {x: 7.22386, y: 0.06466985, z: -5.0279503}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1966688899}
+  m_Father: {fileID: 1907130492}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1176391418
 GameObject:
@@ -40968,6 +41392,12 @@ MonoBehaviour:
   - ("{0}"... and "{1}"? No. Both of those could be true.)
   - (That doesn't prove anything. Think, Salem.)
   - (No... those fit together fine. Something else doesn't.)
+  findClues: 0
+  clues: []
+  otherReply: (That's not relevant.)
+  journalHint: I should open my journal and compare the two monsters.
+  journalHintDelay: 4
+  journalHintRepeat: 30
   onSolved:
     m_PersistentCalls:
       m_Calls:
@@ -41023,11 +41453,11 @@ Transform:
   m_GameObject: {fileID: 1258338360}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.39843, y: -2.34133, z: 33.10408}
+  m_LocalPosition: {x: 2.22386, y: -2.34133, z: 14.97205}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 710774864}
+  m_Father: {fileID: 412463559}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1262286555
 GameObject:
@@ -41145,15 +41575,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1265505264}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 10, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 858540900}
   - {fileID: 159210953}
   - {fileID: 1526126732}
-  m_Father: {fileID: 1966688899}
+  m_Father: {fileID: 1299698500}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1284666222
 GameObject:
@@ -42154,7 +42584,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1292290381}
   m_Layer: 0
-  m_Name: Beta_Environment
+  m_Name: Playtest_Environment
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -42214,6 +42644,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1723081725}
+  - {fileID: 1265505265}
   m_Father: {fileID: 1928903803}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!65 &1299698501
@@ -43156,15 +43587,15 @@ MonoBehaviour:
     timeLimit: 0
     timeoutNode: 
   - id: quiz_lose
-    npcText: Hm. I'm afraid I have more pressing matters than idle chatter, detective.
+    npcText: Detective, don't you have better things to do than ask trivial questions?
     choices:
-    - text: ...
+    - text: Well, there goes that.
       nextNode: 
       endConversation: 1
       greyAfterChosen: 0
       appearAfter: 0
       unlockId: 
-      salemThinks: That got me nowhere. Maybe if I get him talking about his business...
+      salemThinks: Yaroslava looks even more grumpy now.
       onChosen:
         m_PersistentCalls:
           m_Calls: []
@@ -43192,7 +43623,7 @@ MonoBehaviour:
       greyAfterChosen: 1
       appearAfter: 0
       unlockId: 
-      salemThinks: 
+      salemThinks: Yaroslava looks pleased with herself.
       onChosen:
         m_PersistentCalls:
           m_Calls:
@@ -43225,159 +43656,9 @@ MonoBehaviour:
     timeoutNode: 
   - id: accuse_concern
     npcText: That's... I... well... That's none of your concern, detective!
-    choices: []
-    thenNode: accuse_see
-    speaker: 
-    expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
-    timeLimit: 0
-    timeoutNode: 
-  - id: accuse_see
-    npcText: We'll see about that.
     choices:
-    - text: ...
-      nextNode: 
-      endConversation: 1
-      greyAfterChosen: 1
-      appearAfter: 0
-      unlockId: 
-      salemThinks: Time to lay it all out. The sardine tin first.
-      onChosen:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 1299698502}
-            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
-            m_MethodName: LockChoice
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: 
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: same_powder
-              m_BoolArgument: 0
-            m_CallState: 2
-          - m_Target: {fileID: 1299698502}
-            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
-            m_MethodName: UnlockChoice
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: 
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: accuse_1
-              m_BoolArgument: 0
-            m_CallState: 2
-    thenNode: 
-    speaker: Salem
-    expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
-    timeLimit: 0
-    timeoutNode: 
-  - id: accuse_watch
-    npcText: He was stealing my watch!
-    choices:
-    - text: ...
-      nextNode: 
-      endConversation: 1
-      greyAfterChosen: 1
-      appearAfter: 0
-      unlockId: 
-      salemThinks: Now the contraption. Show him what it makes.
-      onChosen:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 1299698502}
-            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
-            m_MethodName: LockChoice
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: 
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: accuse_1
-              m_BoolArgument: 0
-            m_CallState: 2
-          - m_Target: {fileID: 1299698502}
-            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
-            m_MethodName: UnlockChoice
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: 
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: accuse_2
-              m_BoolArgument: 0
-            m_CallState: 2
-    thenNode: 
-    speaker: 
-    expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
-    timeLimit: 0
-    timeoutNode: 
-  - id: accuse_silent
-    npcText: ...
-    choices:
-    - text: ...
-      nextNode: 
-      endConversation: 1
-      greyAfterChosen: 1
-      appearAfter: 0
-      unlockId: 
-      salemThinks: And the scale. Where it comes from is the whole point.
-      onChosen:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 1299698502}
-            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
-            m_MethodName: LockChoice
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: 
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: accuse_2
-              m_BoolArgument: 0
-            m_CallState: 2
-          - m_Target: {fileID: 1299698502}
-            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
-            m_MethodName: LockChoice
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: 
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: scale_dried
-              m_BoolArgument: 0
-            m_CallState: 2
-          - m_Target: {fileID: 1299698502}
-            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
-            m_MethodName: UnlockChoice
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: 
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: accuse_3
-              m_BoolArgument: 0
-            m_CallState: 2
-    thenNode: 
-    speaker: 
-    expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
-    timeLimit: 0
-    timeoutNode: 
-  - id: accuse_merman
-    npcText: A merman?! P-Preposterous! You have no proof.
-    choices:
-    - text: Then stand near the fire!
-      nextNode: drag_stop
+    - text: Explain yourself.
+      nextNode: supply
       endConversation: 0
       greyAfterChosen: 1
       appearAfter: 0
@@ -43393,7 +43674,7 @@ MonoBehaviour:
     timeLimit: 0
     timeoutNode: 
   - id: drag_stop
-    npcText: STOP! What are you doing?
+    npcText: STOP! What are you doing, detective?!
     choices: []
     thenNode: drag_warm
     speaker: 
@@ -43509,6 +43790,264 @@ MonoBehaviour:
             m_Arguments:
               m_ObjectArgument: {fileID: 0}
               m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: supply
+    npcText: Fine. The tool is mine, yes. I use it to grind the supply to powder and sell it to customers through sardine tins. I'm a businessman, detective, not a saint.
+    choices:
+    - text: And what is the supply?
+      nextNode: supply_what
+      endConversation: 0
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    - text: Where do you get the supply?
+      nextNode: supply_where
+      endConversation: 0
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: supply_what
+    npcText: I-I don't know what the supply is. It comes prepackaged. I only grind and ship it.
+    choices:
+    - text: Where do you get the supply?
+      nextNode: supply_where_2
+      endConversation: 0
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: supply_where
+    npcText: From a distributor inland.
+    choices:
+    - text: And what is the supply?
+      nextNode: supply_what_2
+      endConversation: 0
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: supply_what_2
+    npcText: I-I don't know what the supply is. It comes prepackaged. I only grind and ship it.
+    choices:
+    - text: You are lying, con-man. I'll show you two contradictions to prove it.
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1299698502}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: LockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: same_powder
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 1299698502}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: LockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: accuse_merman
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 1161437052}
+            m_TargetAssemblyTypeName: Contradiction, Assembly-CSharp
+            m_MethodName: Open
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: supply_where_2
+    npcText: From a distributor inland.
+    choices:
+    - text: You are lying, con-man. I'll show you two contradictions to prove it.
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1299698502}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: LockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: same_powder
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 1299698502}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: LockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: accuse_merman
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 1161437052}
+            m_TargetAssemblyTypeName: Contradiction, Assembly-CSharp
+            m_MethodName: Open
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: lie_dot
+    npcText: ...
+    choices:
+    - text: ...
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1422465696}
+            m_TargetAssemblyTypeName: Contradiction, Assembly-CSharp
+            m_MethodName: Open
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: lie_say
+    npcText: What are you trying to say, detective?
+    choices:
+    - text: You are a merman, hiding in plain sight, and are under arrest for the murder of Geno Jones.
+      nextNode: reveal_proof
+      endConversation: 0
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: reveal_proof
+    npcText: A merman? P-Preposterous! You have no proof!
+    choices:
+    - text: The dried fish scale gives you away.
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 454934307}
+            m_TargetAssemblyTypeName: Contradiction, Assembly-CSharp
+            m_MethodName: Open
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
               m_IntArgument: 0
               m_FloatArgument: 0
               m_StringArgument: 
@@ -43655,15 +44194,15 @@ MonoBehaviour:
     onChosen:
       m_PersistentCalls:
         m_Calls: []
-  - unlockId: accuse_1
+  - unlockId: accuse_merman
     showInNode: 
-    text: Your greatest product is caviar and sardines and fish. It would make it easy for you to smuggle drugs into those tins.
-    requiredItem: {fileID: 1012264499}
-    npcReply: I don't know what you're talking about. No one in this hotel would know about such illicit activities.
+    text: You are a merman, hiding in plain sight, and are under arrest for the murder of Geno Jones.
+    requiredItem: {fileID: 0}
+    npcReply: Did you hit your head?
     choices:
-    - text: But Zain does. He has a huge debt to the mafia selling these drugs, and he seems afraid of you, in particular.
-      nextNode: accuse_watch
-      endConversation: 0
+    - text: I need more proof.
+      nextNode: 
+      endConversation: 1
       greyAfterChosen: 1
       appearAfter: 0
       unlockId: 
@@ -43677,61 +44216,7 @@ MonoBehaviour:
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
-    mainReaction: 1
-    salemThinks: 
-    onChosen:
-      m_PersistentCalls:
-        m_Calls: []
-  - unlockId: accuse_2
-    showInNode: 
-    text: This tool, your tool, converts the weird scale into the powder. The same powder in one of the sardine tins.
-    requiredItem: {fileID: 1798094022}
-    npcReply: ...
-    choices:
-    - text: You have this tool because you are making drugs to sell, as it's your mafia's greatest asset.
-      nextNode: accuse_silent
-      endConversation: 0
-      greyAfterChosen: 1
-      appearAfter: 0
-      unlockId: 
-      salemThinks: 
-      onChosen:
-        m_PersistentCalls:
-          m_Calls: []
-    expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
-    backText: 
-    greyAfterChosen: 1
-    nextNode: 
-    endConversation: 0
-    mainReaction: 1
-    salemThinks: 
-    onChosen:
-      m_PersistentCalls:
-        m_Calls: []
-  - unlockId: accuse_3
-    showInNode: 
-    text: To make the drugs, though, you need access to this particular fish scale. Where does it come from?
-    requiredItem: {fileID: 101083546}
-    npcReply: ...I don't know.
-    choices:
-    - text: I think you do. (Point to the Merman in the bestiary) This is a merman scale. It dries out near excessive heat. And you won't stand near the fire...
-      nextNode: accuse_merman
-      endConversation: 0
-      greyAfterChosen: 1
-      appearAfter: 0
-      unlockId: 
-      salemThinks: 
-      onChosen:
-        m_PersistentCalls:
-          m_Calls: []
-    expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
-    backText: 
-    greyAfterChosen: 1
-    nextNode: 
-    endConversation: 0
-    mainReaction: 1
+    mainReaction: 0
     salemThinks: 
     onChosen:
       m_PersistentCalls:
@@ -44189,11 +44674,11 @@ Transform:
   m_GameObject: {fileID: 1315343920}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.6491394, y: 1.6691599, z: 8.445091}
+  m_LocalPosition: {x: -9.25597, y: 1.6691599, z: -10.44442}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1161237527}
+  m_Father: {fileID: 1826661565}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1333084723
 PrefabInstance:
@@ -50444,6 +50929,118 @@ Transform:
   m_Children: []
   m_Father: {fileID: 323021307}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!1 &1422465695
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1422465697}
+  - component: {fileID: 1422465696}
+  m_Layer: 0
+  m_Name: Murray Coast Lie
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1422465696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422465695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39849309f07671d4ca9d6543a8418d29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Contradiction
+  left:
+    speaker: Murray
+    portrait: {fileID: 0}
+    text: Fine. The tool is mine, yes. I use it to [grind the supply to powder] and sell it to customers through [sardine tins]. I'm a [businessman], detective, not a saint. [I don't know what the supply actually is]. It comes [prepackaged]. I only grind and ship it. [From a distributor inland].
+    answer: From a distributor inland
+  right:
+    speaker: 'Monster Journal: Merman'
+    portrait: {fileID: 0}
+    text: Aquatic creatures that [live near coastal cities]. They [sneak into people's homes] and eat them alive. They [appear human during the day] and only reveal their true nature at night. Have the upper head/body of a fish and the lower body of a man. Like their siren cousins, they [sing but only at night]. Has [greenish-blue scales]. Susceptible to [perfume] and drying out in extreme heat ([fire dries out the best]).
+    answer: live near coastal cities
+  title: Where the scales come from
+  howTo: Now, I need to catch the lie that Murray doesn't know about Mermen and where they come from.
+  stampText: CONTRADICTION
+  realisation: You said your distributor is inland, but these scales come from a merman, who lives near water on coastlines. And your restaurant business is on the coast...
+  doubts:
+  - (It needs to contradict.)
+  findClues: 0
+  clues: []
+  otherReply: (That's not relevant.)
+  journalHint: I should open my journal and compare the two monsters.
+  journalHintDelay: 4
+  journalHintRepeat: 30
+  onSolved:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1299698502}
+        m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+        m_MethodName: SetStartNode
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: lie_say
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1299698502}
+        m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+        m_MethodName: TalkToPlayerAt
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: lie_say
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrong:
+    m_PersistentCalls:
+      m_Calls: []
+  matchDialogueBox: 1
+  font: {fileID: 0}
+  boxColor: {r: 0, g: 0, b: 0, a: 0.92}
+  borderColor: {r: 0.85, g: 0.83, b: 0.78, a: 0.5}
+  nameColor: {r: 0.45, g: 0.44, b: 0.41, a: 1}
+  textColor: {r: 0.85, g: 0.83, b: 0.78, a: 1}
+  detailColor: {r: 0.82, g: 0.45, b: 0.32, a: 1}
+  pickedColor: {r: 1, g: 0.45, b: 0.35, a: 1}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.9}
+  hoverColor: {r: 0.45, g: 0.85, b: 1, a: 1}
+  shadeColor: {r: 0, g: 0, b: 0, a: 0.6}
+  stringColor: {r: 0.78, g: 0.1, b: 0.1, a: 1}
+  portraitHeight: 440
+  textSize: 26
+  player: {fileID: 0}
+  dialogue: {fileID: 0}
+--- !u!4 &1422465697
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422465695}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1446377514
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -51067,6 +51664,41 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1265505265}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1540978629
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1540978630}
+  m_Layer: 0
+  m_Name: 3_NPC_POS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1540978630
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540978629}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1690705978}
+  - {fileID: 2118616252}
+  - {fileID: 724868180}
+  - {fileID: 2052665906}
+  m_Father: {fileID: 412463559}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1548458929
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -51269,6 +51901,180 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 18bce48f06df15a43a0d6c0fcbef6a10, type: 3}
   m_PrefabInstance: {fileID: 1549525173}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1562300742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1562300744}
+  - component: {fileID: 1562300743}
+  m_Layer: 0
+  m_Name: Which Monster Did Carmela See
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1562300743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1562300742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39849309f07671d4ca9d6543a8418d29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Contradiction
+  left:
+    speaker: 'Monster Journal: Marid'
+    portrait: {fileID: 0}
+    text: Water Jinn of rebellious nature. Can create [storms of massive destruction], sometimes on the level of typhoons or hurricanes. Shapeshifts between humanoid, scaled serpent, and ghostly creature. Has [greenish-blue scales]. Always leaves a [water trail] in their wake. [Awful singing voice] to annoy their victims. Susceptible to strong binding magic and freezing.
+    answer: 
+  right:
+    speaker: 'Monster Journal: Merman'
+    portrait: {fileID: 0}
+    text: Aquatic creatures that ravage [coastal towns] by sneaking into people's homes, stealing their food, and eating them alive. They [appear human during the day] and only reveal their true nature at night. Have the upper head/body of a fish and the lower body of a man. Like their siren cousins, they [sing but only at night]. Has [greenish-blue scales]. Susceptible to [perfume] and drying out in extreme heat.
+    answer: 
+  title: Which monster did Carmela see?
+  howTo: 'Carmela: "...singing all night. Its scales were greenish-blue like this one."   Click the details that match what she saw.'
+  stampText: MERMAN
+  realisation: '!!! Carmela saw a Merman! We''ve got a Merman in this room!'
+  doubts:
+  - ("{0}"... and "{1}"? No. Both of those could be true.)
+  - (That doesn't prove anything. Think, Salem.)
+  - (No... those fit together fine. Something else doesn't.)
+  findClues: 1
+  clues:
+  - detail: greenish-blue scales
+    reply: (The creature Carmela saw had greenish-blue scales, but so do other monsters.)
+    side: 1
+    needed: 0
+  - detail: Awful singing voice
+    reply: (Well, there goes that.)
+    side: 1
+    needed: 0
+  - detail: sing but only at night
+    reply: (Carmela did say she saw the creature singing all night, but sirens can do that too.)
+    side: 2
+    needed: 1
+  - detail: greenish-blue scales
+    reply: (The creature Carmela saw had greenish-blue scales, but so do other monsters.)
+    side: 2
+    needed: 1
+  otherReply: (That's not relevant.)
+  journalHint: I should open my journal and compare the two monsters.
+  journalHintDelay: 4
+  journalHintRepeat: 30
+  onSolved:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2061500260}
+        m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+        m_MethodName: UnlockForEveryone
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: accuse_merman
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2061500260}
+        m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+        m_MethodName: UnlockForEveryone
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: call_fire
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 419652942}
+        m_TargetAssemblyTypeName: DetectiveThoughts, Assembly-CSharp
+        m_MethodName: Say
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: I need to be careful of who I accuse.
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrong:
+    m_PersistentCalls:
+      m_Calls: []
+  matchDialogueBox: 1
+  font: {fileID: 0}
+  boxColor: {r: 0, g: 0, b: 0, a: 0.92}
+  borderColor: {r: 0.85, g: 0.83, b: 0.78, a: 0.5}
+  nameColor: {r: 0.45, g: 0.44, b: 0.41, a: 1}
+  textColor: {r: 0.85, g: 0.83, b: 0.78, a: 1}
+  detailColor: {r: 0.82, g: 0.45, b: 0.32, a: 1}
+  pickedColor: {r: 1, g: 0.45, b: 0.35, a: 1}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.9}
+  hoverColor: {r: 0.45, g: 0.85, b: 1, a: 1}
+  shadeColor: {r: 0, g: 0, b: 0, a: 0.6}
+  stringColor: {r: 0.78, g: 0.1, b: 0.1, a: 1}
+  portraitHeight: 440
+  textSize: 26
+  player: {fileID: 0}
+  dialogue: {fileID: 0}
+--- !u!4 &1562300744
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1562300742}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1591532117
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1591532118}
+  m_Layer: 0
+  m_Name: 0_NPC_POS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1591532118
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1591532117}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 129705094}
+  m_Father: {fileID: 2035313245}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1597054643
 GameObject:
   m_ObjectHideFlags: 0
@@ -51481,6 +52287,120 @@ Transform:
   - {fileID: 28092032}
   - {fileID: 840174858}
   m_Father: {fileID: 456937568}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1624568057
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1624568059}
+  - component: {fileID: 1624568058}
+  m_Layer: 0
+  m_Name: Carmela Siren Lie
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1624568058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1624568057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39849309f07671d4ca9d6543a8418d29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Contradiction
+  left:
+    speaker: Carmela
+    portrait: {fileID: 0}
+    text: ...Fine. I saw scales like that once, on the [sea coast]. They belong to a [Siren]. It was a strange sight, seeing a creature like that, [singing all night]. Its scales were [greenish-blue] like this one.
+    answer: greenish-blue
+  right:
+    speaker: 'Monster Journal: Siren'
+    portrait: {fileID: 0}
+    text: Aquatic creatures of deadly beauty. They sing ghostly songs to [lure sailors off their ships] and feed on their corpses. Have the upper body of a woman and the lower body of a fish. Have [silver scales]. Can hear them [singing both day and night]. Susceptible to sound disruptions and freezing.
+    answer: silver scales
+  title: Something doesn't add up
+  howTo: Click a detail to pin the string to it, then click the detail in the other statement that can't also be true.
+  stampText: CONTRADICTION
+  realisation: (Sirens have silver scales. The one she saw was greenish-blue...)
+  doubts:
+  - ("{0}"... and "{1}"? No. Both of those could be true.)
+  - (That doesn't prove anything. Think, Salem.)
+  - (No... those fit together fine. Something else doesn't.)
+  findClues: 0
+  clues: []
+  otherReply: (That's not relevant.)
+  journalHint: I should open my journal and compare the two monsters.
+  journalHintDelay: 4
+  journalHintRepeat: 30
+  onSolved:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2061500260}
+        m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+        m_MethodName: SetStartNode
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: siren_lie
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2061500260}
+        m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+        m_MethodName: TalkToPlayerAt
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: siren_lie
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrong:
+    m_PersistentCalls:
+      m_Calls: []
+  matchDialogueBox: 1
+  font: {fileID: 0}
+  boxColor: {r: 0, g: 0, b: 0, a: 0.92}
+  borderColor: {r: 0.85, g: 0.83, b: 0.78, a: 0.5}
+  nameColor: {r: 0.45, g: 0.44, b: 0.41, a: 1}
+  textColor: {r: 0.85, g: 0.83, b: 0.78, a: 1}
+  detailColor: {r: 0.82, g: 0.45, b: 0.32, a: 1}
+  pickedColor: {r: 1, g: 0.45, b: 0.35, a: 1}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.9}
+  hoverColor: {r: 0.45, g: 0.85, b: 1, a: 1}
+  shadeColor: {r: 0, g: 0, b: 0, a: 0.6}
+  stringColor: {r: 0.78, g: 0.1, b: 0.1, a: 1}
+  portraitHeight: 440
+  textSize: 26
+  player: {fileID: 0}
+  dialogue: {fileID: 0}
+--- !u!4 &1624568059
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1624568057}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1643741209
 GameObject:
@@ -53725,7 +54645,7 @@ GameObject:
   - component: {fileID: 1659396453}
   - component: {fileID: 1659396454}
   m_Layer: 0
-  m_Name: Murray_Fish_Lecture
+  m_Name: Murray_Fish_Lecture_Convo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -53739,12 +54659,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1659396452}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.10438, y: 4.42559, z: -19.61771}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 70705105}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1659396454
 MonoBehaviour:
@@ -53787,6 +54707,8 @@ MonoBehaviour:
   soundVolume: 1
   eventsOnce: 0
   needEveryLine: 0
+  showProgress: 1
+  progressColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   onHeard:
     m_PersistentCalls:
       m_Calls: []
@@ -53938,7 +54860,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1690705978}
   m_Layer: 0
-  m_Name: Fire_Place_Center
+  m_Name: Fire_Place_Center_Helper_POS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -53952,12 +54874,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1690705977}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.04, y: 0.779, z: 9.32}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 6.5822897, y: 0.77900004, z: -8.812031}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 710774864}
+  m_Father: {fileID: 1540978630}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1707837708
 GameObject:
@@ -54231,6 +55153,43 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1725763580}
   m_Mesh: {fileID: 4579454407841743219, guid: f0a7f04082bf05b48b20a32cecab925a, type: 3}
+--- !u!1 &1735961740
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1735961741}
+  m_Layer: 0
+  m_Name: 2_Sardine_Tin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1735961741
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735961740}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.22386, y: 2.34133, z: -14.97205}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1994166238}
+  - {fileID: 358763453}
+  - {fileID: 71713018}
+  - {fileID: 1158951369}
+  - {fileID: 459926237}
+  - {fileID: 2076738381}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1748095101
 GameObject:
   m_ObjectHideFlags: 0
@@ -56809,7 +57768,7 @@ GameObject:
   - component: {fileID: 1797135605}
   - component: {fileID: 1797135606}
   m_Layer: 0
-  m_Name: Murray_Screams
+  m_Name: Murray_Screams_Convo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -56823,12 +57782,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1797135604}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.10438, y: 4.42559, z: -19.61771}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 70705105}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1797135606
 MonoBehaviour:
@@ -56859,6 +57818,8 @@ MonoBehaviour:
   soundVolume: 1
   eventsOnce: 0
   needEveryLine: 0
+  showProgress: 1
+  progressColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   onHeard:
     m_PersistentCalls:
       m_Calls: []
@@ -56876,7 +57837,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 692486165}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       propertyPath: m_LocalScale.x
@@ -56892,15 +57853,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.7821
+      value: 0.04859066
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.54785
+      value: 1.2065198
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10
+      value: 23.86156
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
       propertyPath: m_LocalRotation.w
@@ -59195,6 +60156,287 @@ Transform:
   m_Children: []
   m_Father: {fileID: 204179136}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1818163084
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1818163086}
+  - component: {fileID: 1818163085}
+  m_Layer: 0
+  m_Name: Chapter_Skip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1818163085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1818163084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f5283579cd0e154eb8ee93c46e08f23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChapterSkip
+  chapters:
+  - name: Start Of Level 1 (after the intro)
+    playerSpot: {fileID: 0}
+    onReached:
+      m_PersistentCalls:
+        m_Calls: []
+  - name: Fish Scale Sequence
+    playerSpot: {fileID: 0}
+    onReached:
+      m_PersistentCalls:
+        m_Calls: []
+  - name: Sardine Tin Sequence
+    playerSpot: {fileID: 0}
+    onReached:
+      m_PersistentCalls:
+        m_Calls: []
+  - name: Blackout (Zain's panic)
+    playerSpot: {fileID: 0}
+    onReached:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183165696}
+          m_TargetAssemblyTypeName: Journal, Assembly-CSharp
+          m_MethodName: AddItem
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 1012264499}
+            m_ObjectArgumentAssemblyTypeName: Grabbable, Assembly-CSharp
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1012264497}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - name: Recover Fish Scale Sequence
+    playerSpot: {fileID: 0}
+    onReached:
+      m_PersistentCalls:
+        m_Calls: []
+  - name: Carmela's Accusation And The Merman
+    playerSpot: {fileID: 0}
+    onReached:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183165696}
+          m_TargetAssemblyTypeName: Journal, Assembly-CSharp
+          m_MethodName: AddItem
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 101083546}
+            m_ObjectArgumentAssemblyTypeName: Grabbable, Assembly-CSharp
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 101083543}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 101083548}
+          m_TargetAssemblyTypeName: HeatReaction, Assembly-CSharp
+          m_MethodName: Dry
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 2061500260}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: SetStartNode
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: l1_start
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 2061500260}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: UnlockChoice
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: accuse_carmela
+            m_BoolArgument: 0
+          m_CallState: 2
+  - name: Getting The Tool
+    playerSpot: {fileID: 0}
+    onReached:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2061500260}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: UnlockForEveryone
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: accuse_merman
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 2061500260}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: UnlockForEveryone
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: call_fire
+            m_BoolArgument: 0
+          m_CallState: 2
+  - name: Murray's Reveal
+    playerSpot: {fileID: 0}
+    onReached:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183165696}
+          m_TargetAssemblyTypeName: Journal, Assembly-CSharp
+          m_MethodName: AddItem
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 1798094022}
+            m_ObjectArgumentAssemblyTypeName: Grabbable, Assembly-CSharp
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1798094018}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1299698502}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: UnlockChoice
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: same_powder
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1299698502}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: LockChoice
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: distract
+            m_BoolArgument: 0
+          m_CallState: 2
+  editorOnly: 1
+  needShift: 0
+  menu: {fileID: 0}
+  intro: {fileID: 0}
+  player: {fileID: 0}
+--- !u!4 &1818163086
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1818163084}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.78683, y: 2.34133, z: -22.37498}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1826661564
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1826661565}
+  m_Layer: 0
+  m_Name: 1_Fish_Scale
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1826661565
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1826661564}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.22386, y: 2.34133, z: -14.97205}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1907130492}
+  - {fileID: 1315343922}
+  - {fileID: 739034827}
+  - {fileID: 553005520}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1837356109
 GameObject:
   m_ObjectHideFlags: 0
@@ -59678,7 +60920,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1899143043}
   m_Layer: 0
-  m_Name: Beta_Lighting
+  m_Name: Hotel_Playtest_Lighting
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59712,7 +60954,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1901555282}
   m_Layer: 0
-  m_Name: Yaroslava_Fireplace_Convo_After_POS
+  m_Name: Yaroslava_After_Fireplace_Convo_POS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59727,11 +60969,44 @@ Transform:
   m_GameObject: {fileID: 1901555281}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 19.4977, y: 0.06466985, z: -17.076439}
+  m_LocalPosition: {x: 15.22386, y: 0.06466985, z: -17.72995}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 240727327}
+  m_Father: {fileID: 1994166238}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1907130491
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1907130492}
+  m_Layer: 0
+  m_Name: 1_NPC_POS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1907130492
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1907130491}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1171082865}
+  - {fileID: 273939249}
+  m_Father: {fileID: 1826661565}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &1908676627
 Mesh:
@@ -60076,7 +61351,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1966688899}
   - {fileID: 1299698500}
   - {fileID: 75275408}
   - {fileID: 413268093}
@@ -62364,41 +63638,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 323021307}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1966688898
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1966688899}
-  m_Layer: 0
-  m_Name: NPC_Patrol_POS
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1966688899
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1966688898}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.007379532, y: -1.9639797, z: -0.023208618}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1265505265}
-  - {fileID: 129705094}
-  - {fileID: 1171082865}
-  - {fileID: 273939249}
-  m_Father: {fileID: 1928903803}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1983400525
 GameObject:
   m_ObjectHideFlags: 0
@@ -63396,6 +64635,33 @@ MonoBehaviour:
             m_StringArgument: James
             m_BoolArgument: 0
           m_CallState: 2
+  - unlockId: accuse_merman
+    showInNode: 
+    text: You are a merman, hiding in plain sight, and are under arrest for the murder of Geno Jones.
+    requiredItem: {fileID: 0}
+    npcReply: Are you mad?
+    choices:
+    - text: I need more proof.
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: 
+    greyAfterChosen: 1
+    nextNode: 
+    endConversation: 0
+    mainReaction: 0
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!65 &1983400529
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -63676,6 +64942,44 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1994166237
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1994166238}
+  m_Layer: 0
+  m_Name: 2_NPC_POS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1994166238
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1994166237}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1901555282}
+  - {fileID: 933341416}
+  - {fileID: 826980100}
+  - {fileID: 2063145163}
+  - {fileID: 421549901}
+  - {fileID: 8533732}
+  - {fileID: 257660430}
+  m_Father: {fileID: 1735961741}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1996322163
 GameObject:
   m_ObjectHideFlags: 0
@@ -64168,11 +65472,44 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2033505348}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.10438, y: -4.42559, z: 19.61771}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
+  m_Father: {fileID: 70705105}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2035313244
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2035313245}
+  m_Layer: 0
+  m_Name: 0_Intro
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2035313245
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035313244}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.22386, y: 2.34133, z: -14.97205}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1591532118}
+  - {fileID: 134421835}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2042171620
@@ -64291,7 +65628,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2052665906}
   m_Layer: 0
-  m_Name: Carmerla_Beside_Zain_Fireplace_POS
+  m_Name: Carmela_Beside_Zain_POS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -64306,11 +65643,11 @@ Transform:
   m_GameObject: {fileID: 2052665905}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.8984303, y: 0.06466985, z: 5.8085213}
+  m_LocalPosition: {x: 7.72386, y: 0.06466985, z: -12.323509}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 710774864}
+  m_Father: {fileID: 1540978630}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2058941688
 GameObject:
@@ -64941,64 +66278,6 @@ MonoBehaviour:
     portraitExpression: {fileID: 0}
     timeLimit: 0
     timeoutNode: 
-  - id: scale_knew
-    npcText: (hesitant) ...This scale is definitely not from an ordinary animal. Why Geno had it, I don't know. But I'm certain the owner is still around.
-    choices: []
-    thenNode: scale_mine
-    speaker: 
-    expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
-    timeLimit: 0
-    timeoutNode: 
-  - id: scale_mine
-    npcText: Can I have the scale now?
-    choices: []
-    thenNode: scale_no
-    speaker: Yaroslava
-    expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
-    timeLimit: 0
-    timeoutNode: 
-  - id: scale_no
-    npcText: NO
-    choices: []
-    thenNode: scale_huff
-    speaker: Salem & Carmela
-    expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
-    timeLimit: 0
-    timeoutNode: 
-  - id: scale_huff
-    npcText: '*Huffs*'
-    choices:
-    - text: ...
-      nextNode: 
-      endConversation: 1
-      greyAfterChosen: 1
-      appearAfter: 0
-      unlockId: 
-      salemThinks: So it reacts to fire, and the monster is still in here. Maybe...
-      onChosen:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 2061500260}
-            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
-            m_MethodName: UnlockForEveryone
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: 
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: call_fire
-              m_BoolArgument: 0
-            m_CallState: 2
-    thenNode: 
-    speaker: Yaroslava
-    expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
-    timeLimit: 0
-    timeoutNode: 
   - id: medicine
     npcText: What?
     choices:
@@ -65034,6 +66313,89 @@ MonoBehaviour:
           - m_Target: {fileID: 1258338361}
             m_TargetAssemblyTypeName: Contradiction, Assembly-CSharp
             m_MethodName: Open
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: scale_nothing
+    npcText: (hesitant) ...Nothing.
+    choices:
+    - text: ...
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: So it reacts to fire, and the monster is still in here. Maybe...
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 2061500260}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: UnlockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: accuse_carmela
+              m_BoolArgument: 0
+            m_CallState: 2
+    thenNode: 
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: siren_lie
+    npcText: Sirens have silver scales, so this one can't belong to them. Why are you lying?
+    choices: []
+    thenNode: siren_done
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    timeLimit: 0
+    timeoutNode: 
+  - id: siren_done
+    npcText: Ugh, fine! It's not a siren. But you don't want to deal with the monster it belongs to, detective. At least I certainly don't, so I'm done here.
+    choices:
+    - text: ...
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: If it's not a siren, then it should be... I need to look at the journal and figure this out, now.
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 2061500260}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: SetStartNode
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: l1_start
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 1562300743}
+            m_TargetAssemblyTypeName: Contradiction, Assembly-CSharp
+            m_MethodName: OpenWhenJournalOpens
             m_Mode: 1
             m_Arguments:
               m_ObjectArgument: {fileID: 0}
@@ -65139,10 +66501,10 @@ MonoBehaviour:
     showInNode: 
     text: Take a look at this.
     requiredItem: {fileID: 101083546}
-    npcReply: I knew it.
+    npcReply: (gasps) I knew it.
     choices:
     - text: Knew what?
-      nextNode: scale_knew
+      nextNode: scale_nothing
       endConversation: 0
       greyAfterChosen: 1
       appearAfter: 0
@@ -65191,6 +66553,84 @@ MonoBehaviour:
             m_StringArgument: Carmela
             m_BoolArgument: 0
           m_CallState: 2
+  - unlockId: accuse_merman
+    showInNode: 
+    text: You are a merman, hiding in plain sight, and are under arrest for the murder of Geno Jones.
+    requiredItem: {fileID: 0}
+    npcReply: I don't want anything to do with those creatures!
+    choices:
+    - text: I need more proof.
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls: []
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: 
+    greyAfterChosen: 1
+    nextNode: 
+    endConversation: 0
+    mainReaction: 0
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls: []
+  - unlockId: accuse_carmela
+    showInNode: 
+    text: You definitely know something about this scale, and the monster it comes from. Confess.
+    requiredItem: {fileID: 0}
+    npcReply: ...Fine. I saw scales like that once, on the sea coast. They belong to a Siren. It was a strange sight, seeing a creature like that, singing all night. Its scales were greenish-blue like this one.
+    choices:
+    - text: A siren, huh...? Let me look at my notes.
+      nextNode: 
+      endConversation: 1
+      greyAfterChosen: 1
+      appearAfter: 0
+      unlockId: 
+      salemThinks: 
+      onChosen:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 2061500260}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: LockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: accuse_carmela
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 1624568058}
+            m_TargetAssemblyTypeName: Contradiction, Assembly-CSharp
+            m_MethodName: Open
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 0}
+    backText: 
+    greyAfterChosen: 1
+    nextNode: 
+    endConversation: 0
+    mainReaction: 0
+    salemThinks: 
+    onChosen:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!65 &2061500261
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -65331,11 +66771,11 @@ Transform:
   m_GameObject: {fileID: 2063145162}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 5.4977, y: 0, z: -3.37444}
+  m_LocalPosition: {x: 1.22386, y: 0, z: -4.0279503}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 240727327}
+  m_Father: {fileID: 1994166238}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2063572669
 GameObject:
@@ -65454,11 +66894,11 @@ Transform:
   m_GameObject: {fileID: 2067647253}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 16.5, y: 2.45, z: -17.5}
+  m_LocalPosition: {x: 18.72386, y: 0.108669996, z: -2.5279503}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 156914550}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2076738380
 GameObject:
@@ -65486,11 +66926,11 @@ Transform:
   m_GameObject: {fileID: 2076738380}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -4.27384, y: 0, z: -0.6535101}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 240727327}
+  m_Father: {fileID: 1735961741}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2076738382
 MonoBehaviour:
@@ -65765,7 +67205,7 @@ GameObject:
   - component: {fileID: 2118616252}
   - component: {fileID: 2118616253}
   m_Layer: 0
-  m_Name: Fire_Pass_POS
+  m_Name: Carmela_Fire_Pass_POS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -65780,11 +67220,11 @@ Transform:
   m_GameObject: {fileID: 2118616251}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.8984299, y: -0.021330118, z: 7.10408}
+  m_LocalPosition: {x: 7.72386, y: -0.021330118, z: -11.02795}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 710774864}
+  m_Father: {fileID: 1540978630}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2118616253
 MonoBehaviour:
@@ -65967,16 +67407,18 @@ SceneRoots:
   - {fileID: 1899143043}
   - {fileID: 1292290381}
   - {fileID: 755174530}
-  - {fileID: 609882616}
   - {fileID: 1928903803}
-  - {fileID: 64407326}
-  - {fileID: 240727327}
-  - {fileID: 710774864}
+  - {fileID: 609882616}
+  - {fileID: 692486165}
+  - {fileID: 2035313245}
+  - {fileID: 1826661565}
+  - {fileID: 1735961741}
+  - {fileID: 412463559}
   - {fileID: 70705105}
-  - {fileID: 175284460}
-  - {fileID: 1659396453}
-  - {fileID: 2067647254}
-  - {fileID: 1797135605}
-  - {fileID: 514267735}
-  - {fileID: 1798094017}
-  - {fileID: 2033505350}
+  - {fileID: 1624568059}
+  - {fileID: 1562300744}
+  - {fileID: 1818163086}
+  - {fileID: 151105569}
+  - {fileID: 1161437053}
+  - {fileID: 1422465697}
+  - {fileID: 454934308}

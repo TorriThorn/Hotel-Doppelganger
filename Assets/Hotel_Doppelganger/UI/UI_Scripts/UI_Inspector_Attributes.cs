@@ -361,6 +361,18 @@ public class UsableEditor : FoldoutInspector { }
 [CustomEditor(typeof(NPCDrag))]
 public class NPCDragEditor : FoldoutInspector { }
 
+[CanEditMultipleObjects]
+[CustomEditor(typeof(FloatingBottle))]
+public class FloatingBottleEditor : FoldoutInspector { }
+
+[CanEditMultipleObjects]
+[CustomEditor(typeof(GameOver))]
+public class GameOverEditor : FoldoutInspector { }
+
+[CanEditMultipleObjects]
+[CustomEditor(typeof(ChapterSkip))]
+public class ChapterSkipEditor : FoldoutInspector { }
+
 // Draws a dialogue node, choice or event entry under a short name, with [MoreOptions] fields in a closed section
 [CustomPropertyDrawer(typeof(NPCDialogue.Node))]
 [CustomPropertyDrawer(typeof(NPCDialogue.Choice))]

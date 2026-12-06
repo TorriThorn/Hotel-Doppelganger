@@ -10,6 +10,7 @@ using UnityEngine.Events;
 public static class FishScaleReturnLines
 {
     public const string DriedId = "scale_dried";
+    public const string ConfessId = "accuse_carmela";
     private const string ShowLine = "Take a look at this.";
     private const string BackText = "I had other questions.";
     private const string Salem = "Salem";
@@ -71,15 +72,9 @@ public static class FishScaleReturnLines
         Then(npc, "medicine_4", "Can you give it to him now? As well as something to calm him down.", "medicine_5", Salem);
         Node(npc, "medicine_5", "I can do that.", "", End("Thank you."));
 
-        // Showing her the dried scale
-        Present(npc, scale, "I knew it.", "", "", Ask("Knew what?", "scale_knew"));
-        Then(npc, "scale_knew", "(hesitant) ...This scale is definitely not from an ordinary animal. Why Geno had it, I don't know. But I'm certain the owner is still around.", "scale_mine");
-        Then(npc, "scale_mine", "Can I have the scale now?", "scale_no", "Yaroslava");
-        Then(npc, "scale_no", "NO", "scale_huff", "Salem & Carmela");
-
-        NPCDialogue.Choice done = End("...");
-        done.salemThinks = "So it reacts to fire, and the monster is still in here. Maybe...";
-        Node(npc, "scale_huff", "*Huffs*", "Yaroslava", done);
+        // Showing her the dried scale. Her "...Nothing." opens the accusation (Add Accusation Lines)
+        Present(npc, scale, "(gasps) I knew it.", "", "", Ask("Knew what?", "scale_nothing"));
+        Node(npc, "scale_nothing", "(hesitant) ...Nothing.", "", NothingChoice(npc));
 
         // Zain's "I can't do this right now" is what sends the player to Carmela
         NPCDialogue zain = FindNpc("Zain");
@@ -88,7 +83,19 @@ public static class FishScaleReturnLines
 
         if (zainLast.onChosen == null) zainLast.onChosen = new UnityEvent();
         UnityEditor.Events.UnityEventTools.AddStringPersistentListener(zainLast.onChosen, npc.SetStartNode, "medicine");
+
+        // By now "Are you hiding something?" from Part 1 no longer makes sense
+        UnityEditor.Events.UnityEventTools.AddStringPersistentListener(zainLast.onChosen, npc.LockChoice, "l1_hiding");
         UnityEditor.EditorUtility.SetDirty(zain);
+    }
+
+    // The end of her reaction to the dried scale: Salem has a hunch, and can now press her on what she knows
+    public static NPCDialogue.Choice NothingChoice(NPCDialogue npc)
+    {
+        NPCDialogue.Choice done = End("...");
+        done.salemThinks = "So it reacts to fire, and the monster is still in here. Maybe...";
+        UnityEditor.Events.UnityEventTools.AddStringPersistentListener(done.onChosen, npc.UnlockChoice, ConfessId);
+        return done;
     }
 
     // For a Carmela who already has the plain medicine lines: swaps her opening for the Confront version

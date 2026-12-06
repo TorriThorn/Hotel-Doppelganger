@@ -1,11 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
+using Image = UnityEngine.UI.Image;
 using Random = UnityEngine.Random;
 
 // Sizzles and steams near a fire and slowly dries out: the closer it is, the louder, steamier and faster.
 // A glowing ring on the floor shows how close it needs to be, and Salem hints at what to do. Once fully dried
-// it shrinks and darkens, can rename itself in the inventory, and unlocks new lines for everyone
+// it shrinks and darkens, can rename itself in the inventory, and unlocks new lines for everyone. A small bar
+// under the crosshair shows how dried out it is while the player has it in hand or it's feeling the heat
 [AddComponentMenu("Game/Puzzle/Heat Reaction")]
 public class HeatReaction : MonoBehaviour
 {
@@ -32,6 +35,8 @@ public class HeatReaction : MonoBehaviour
     private const float RingFadeSpeed = 3f;
     private const float RingPulseSpeed = 2.5f;
     private const float FloorLift = 0.02f;
+    private const int BarSortingOrder = 80;
+    private const float BarWidth = 110f;
 
     [Header("Heat")]
     [DisplayAs("Fire")]
@@ -65,6 +70,9 @@ public class HeatReaction : MonoBehaviour
 
     [DisplayAs("Ring Color", ShowIf = nameof(showRing))]
     [SerializeField] private Color ringColor = new Color(1f, 0.55f, 0.15f, 0.6f);
+
+    [DisplayAs("Show Drying Bar")]
+    [SerializeField] private bool showBar = true;
 
     [DisplayAs("Show Steam")]
     [SerializeField] private bool showSteam = true;
@@ -117,6 +125,10 @@ public class HeatReaction : MonoBehaviour
     private bool sizzleHintDone;
     private bool holdHintDone;
     private bool heldDriedDone;
+    private PlayerDialogue dialogue;
+    private Canvas barCanvas;
+    private RectTransform barFill;
+    private Image barFillImage;
 
     public bool IsDried { get; private set; }
     public bool IsReacting { get; private set; }
@@ -152,6 +164,7 @@ public class HeatReaction : MonoBehaviour
     {
         FirstPersonController player = FindAnyObjectByType<FirstPersonController>();
         if (player != null) viewer = player.CameraTransform != null ? player.CameraTransform : player.transform;
+        dialogue = FindAnyObjectByType<PlayerDialogue>();
     }
 
     // Everything stops at once when it's put away
@@ -160,11 +173,13 @@ public class HeatReaction : MonoBehaviour
         if (sizzle != null) sizzle.Stop();
         ringShown = 0f;
         if (ring != null) ring.gameObject.SetActive(false);
+        if (barCanvas != null) barCanvas.gameObject.SetActive(false);
         foreach (Puff puff in puffs) Retire(puff);
     }
 
     private void OnDestroy()
     {
+        if (barCanvas != null) Destroy(barCanvas.gameObject);
         if (effects == null) return;
         if (ring != null && ring.sprite != null) Destroy(ring.sprite.texture);
         if (puffs.Count > 0 && puffs[0].Sprite.sprite != null) Destroy(puffs[0].Sprite.sprite.texture);
@@ -178,6 +193,7 @@ public class HeatReaction : MonoBehaviour
         UpdateRing();
         UpdateSteam(heat);
         UpdateHints(heat);
+        UpdateBar(heat);
         CheckHeldDried();
         if (heat <= 0f) return;
 
@@ -260,6 +276,44 @@ public class HeatReaction : MonoBehaviour
     }
 
     // Shows while the scale still needs drying and is in hand or near the fire
+    // Fills with how dried out it is, and glows brighter the hotter it is right now
+    private void UpdateBar(float heat)
+    {
+        bool held = grabbable != null && grabbable.IsHeld;
+        bool busy = (dialogue != null && dialogue.IsBusy) || Journal.Get().IsOpen || IntroCutscene.IsPlaying;
+        bool wanted = showBar && IsReacting && !IsDried && !busy && (held || heat > 0f);
+        if (!wanted)
+        {
+            if (barCanvas != null && barCanvas.gameObject.activeSelf) barCanvas.gameObject.SetActive(false);
+            return;
+        }
+
+        if (barCanvas == null) BuildBar();
+        if (!barCanvas.gameObject.activeSelf) barCanvas.gameObject.SetActive(true);
+
+        barFill.anchorMax = new Vector2(dryness, 1f);
+        Color cool = new Color(ringColor.r * 0.6f, ringColor.g * 0.6f, ringColor.b * 0.6f, 1f);
+        Color hot = new Color(ringColor.r, ringColor.g, ringColor.b, 1f);
+        float pulse = heat > 0f ? 0.5f + 0.5f * Mathf.Sin(Time.time * RingPulseSpeed * 2f) : 0f;
+        barFillImage.color = Color.Lerp(cool, Color.Lerp(hot, Color.white, 0.25f * pulse), heat);
+    }
+
+    private void BuildBar()
+    {
+        barCanvas = RuntimeUI.CreateCanvas(name + " Drying UI", BarSortingOrder);
+        // Just under the crosshair, where the player is already looking
+        RectTransform back = RuntimeUI.CreateImage("Bar", barCanvas.transform, new Color(0f, 0f, 0f, 0.45f)).rectTransform;
+        back.anchorMin = back.anchorMax = back.pivot = new Vector2(0.5f, 0.5f);
+        back.sizeDelta = new Vector2(BarWidth, 8f);
+        back.anchoredPosition = new Vector2(0f, -36f);
+
+        barFillImage = RuntimeUI.CreateImage("Fill", back, ringColor);
+        barFill = barFillImage.rectTransform;
+        barFill.anchorMin = Vector2.zero;
+        barFill.anchorMax = new Vector2(0f, 1f);
+        barFill.offsetMin = barFill.offsetMax = Vector2.zero;
+    }
+
     private void UpdateRing()
     {
         if (ring == null || fire == null) return;

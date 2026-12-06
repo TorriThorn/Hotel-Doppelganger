@@ -8,7 +8,9 @@ using Image = UnityEngine.UI.Image;
 using Text = UnityEngine.UI.Text;
 
 // Catching a lie: two statements side by side with clickable [bracketed] details. Pin a red string to one, then
-// click the detail in the other statement that can't also be true. The right pair fires On Solved
+// click the detail in the other statement that can't also be true. The right pair fires On Solved.
+// With Find Clues ticked it's a deduction instead: each detail gets its own reply from Salem, and finding every
+// needed one solves it. A line break in a statement starts a new line, e.g. for a list of notes
 [AddComponentMenu("Game/Puzzle/Contradiction")]
 public class Contradiction : MonoBehaviour
 {
@@ -35,6 +37,41 @@ public class Contradiction : MonoBehaviour
             this.speaker = speaker;
             this.text = text;
             this.answer = answer;
+        }
+    }
+
+    public enum ClueSide
+    {
+        Either,
+        [InspectorName("Left Statement")] Left,
+        [InspectorName("Right Statement")] Right
+    }
+
+    [Serializable]
+    public class Clue
+    {
+        // Must match one of the bracketed details; capitals don't matter
+        [DisplayAs("Detail")]
+        public string detail;
+
+        [DisplayAs("Salem Says", Lines = 2)]
+        public string reply;
+
+        // For words that are a detail in both statements but only count in one
+        [DisplayAs("In")]
+        public ClueSide side;
+
+        [DisplayAs("Needed To Solve It")]
+        public bool needed;
+
+        public Clue() { }
+
+        public Clue(string detail, string reply, ClueSide side = ClueSide.Either, bool needed = false)
+        {
+            this.detail = detail;
+            this.reply = reply;
+            this.side = side;
+            this.needed = needed;
         }
     }
 
@@ -106,6 +143,12 @@ public class Contradiction : MonoBehaviour
     private const float DriftY = 2.5f;
 
     private const float FeedbackTime = 4f;
+
+    public const string HelenaLie =
+        "My boyfriend doesn't want to buy me the new private island for sale! When I checked my phone [at the bar] and saw the sale had opened at [7 pm], I made a fool of myself, [screaming for joy]. But now [he won't get it]!";
+    public const string JamesLie =
+        "Helena, you're forgetting that [my money can't be used right now]. And I wasn't going to get it after you screamed in the [middle of a movie theater]! It was [too embarrassing].";
+    public const string HelenaRealisation = "(She says she was screaming at the bar... so how was it the middle of a movie theater?)";
     private const float ShakeTime = 0.35f;
     private const float WrongShake = 12f;
     private const float StampShake = 24f;
@@ -114,14 +157,10 @@ public class Contradiction : MonoBehaviour
 
     [Header("Statements")]
     [SerializeField]
-    private Statement left = new Statement("Helena",
-        "My boyfriend doesn't want to buy me the new private island for sale! When it opened at [7 pm today], I made a fool of myself, screaming for joy [at the bar]. But now [he won't get it]!",
-        "at the bar");
+    private Statement left = new Statement("Helena", HelenaLie, "at the bar");
 
     [SerializeField]
-    private Statement right = new Statement("James",
-        "Helena, you're forgetting that [my money can't be used right now]. And I wasn't going to get it after all the [pool guests] heard your screaming. It was [too embarrassing].",
-        "pool guests");
+    private Statement right = new Statement("James", JamesLie, "middle of a movie theater");
 
     [Foldout("Text")]
     [DisplayAs("Title")]
@@ -134,7 +173,7 @@ public class Contradiction : MonoBehaviour
     [SerializeField] private string stampText = "CONTRADICTION";
 
     [DisplayAs("Salem Realises", Lines = 2)]
-    [SerializeField] private string realisation = "(She was screaming at the bar... so how did the guests at the pool hear her?)";
+    [SerializeField] private string realisation = HelenaRealisation;
 
     // Used in turn after each wrong pair. {0} and {1} become the picked details
     [DisplayAs("Salem Doubts Himself")]
@@ -145,6 +184,27 @@ public class Contradiction : MonoBehaviour
         "(That doesn't prove anything. Think, Salem.)",
         "(No... those fit together fine. Something else doesn't.)"
     };
+
+    [Foldout("Find Clues")]
+    [DisplayAs("Find Clues Instead Of Pairing")]
+    [SerializeField] private bool findClues;
+
+    [DisplayAs("Clues", ShowIf = nameof(findClues))]
+    [SerializeField] private List<Clue> clues = new List<Clue>();
+
+    [DisplayAs("Salem Says For Any Other Detail", ShowIf = nameof(findClues))]
+    [SerializeField] private string otherReply = "(That's not relevant.)";
+
+    [Foldout("Waiting For The Journal")]
+    // Salem's nudge after OpenWhenJournalOpens, until the player opens it
+    [DisplayAs("Salem Thinks", Lines = 2)]
+    [SerializeField] private string journalHint = "I should open my journal and compare the two monsters.";
+
+    [DisplayAs("First Said After (seconds)", Min = 0f)]
+    [SerializeField] private float journalHintDelay = 4f;
+
+    [DisplayAs("Said Again Every (seconds, 0 = once)", Min = 0f)]
+    [SerializeField] private float journalHintRepeat = 30f;
 
     [Foldout("Events")]
     public UnityEvent onSolved;
@@ -251,6 +311,9 @@ public class Contradiction : MonoBehaviour
     private float feedbackLeft;
     private float shakeLeft;
     private float shakeStrength;
+    private bool waitingForJournal;
+    private float journalHintLeft;
+    private readonly List<KeyValuePair<Side, int>> found = new List<KeyValuePair<Side, int>>();
 
     public bool IsOpen { get; private set; }
 
@@ -276,7 +339,11 @@ public class Contradiction : MonoBehaviour
 
     private void Update()
     {
-        if (!IsOpen) return;
+        if (!IsOpen)
+        {
+            CheckJournal();
+            return;
+        }
 
         HoldGameplay();
         float dt = Time.unscaledDeltaTime;
@@ -307,6 +374,30 @@ public class Contradiction : MonoBehaviour
         realisation = realises;
     }
 
+    // For editor menus: the words around the puzzle and what Salem says to a wrong pair
+    public void SetUpText(string newTitle, string instructions, string stamp, params string[] wrongPair)
+    {
+        title = newTitle;
+        howTo = instructions;
+        stampText = stamp;
+        if (wrongPair != null && wrongPair.Length > 0) doubts = new List<string>(wrongPair);
+    }
+
+    // For editor menus that build a deduction
+    public void SetUpClues(string otherDetails, params Clue[] newClues)
+    {
+        findClues = true;
+        otherReply = otherDetails;
+        clues = new List<Clue>(newClues);
+    }
+
+    // Waits for the player to open the journal, then opens over it, e.g. once Salem says he should check his notes
+    public void OpenWhenJournalOpens()
+    {
+        waitingForJournal = true;
+        journalHintLeft = journalHintDelay;
+    }
+
     // Hook it to Intro Cutscene > On Waiting, or any other event
     public void Open()
     {
@@ -324,6 +415,8 @@ public class Contradiction : MonoBehaviour
         pinnedSide = hoverSide = targetSide = null;
         pinnedDetail = hoverDetail = targetDetail = -1;
         doubtIndex = 0;
+        found.Clear();
+        waitingForJournal = false;
         openTime = 0f;
         feedbackText.text = string.Empty;
         feedbackLeft = 0f;
@@ -352,6 +445,29 @@ public class Contradiction : MonoBehaviour
         if (IntroCutscene.IsPlaying) return;
         if (player != null) player.InputLocked = false;
         FirstPersonController.SetCursorLocked(true);
+    }
+
+    private void CheckJournal()
+    {
+        if (!waitingForJournal || (dialogue != null && dialogue.IsBusy)) return;
+
+        // Reminds the player where to look, counting only while they're free to open it
+        if (journalHintLeft >= 0f && !Journal.Get().IsOpen && !IntroCutscene.IsPlaying)
+        {
+            journalHintLeft -= Time.deltaTime;
+            if (journalHintLeft < 0f)
+            {
+                if (!string.IsNullOrWhiteSpace(journalHint)) DetectiveThoughts.Get().Say(journalHint);
+                journalHintLeft = journalHintRepeat > 0f ? journalHintRepeat : -1f;
+            }
+        }
+
+        Journal journal = Journal.Get();
+        if (journal == null || !journal.IsOpen) return;
+
+        // The journal steps aside the same way its own close does
+        journal.SendMessage("Close", SendMessageOptions.DontRequireReceiver);
+        Open();
     }
 
     private void Finish()
@@ -386,6 +502,12 @@ public class Contradiction : MonoBehaviour
     // Pins the string, lets go of it, or makes the guess when the other side is clicked
     private void Click(Side side, int detail)
     {
+        if (findClues)
+        {
+            CheckClue(side, detail);
+            return;
+        }
+
         if (side == null)
         {
             Unpin();
@@ -451,6 +573,65 @@ public class Contradiction : MonoBehaviour
         pinnedSide = null;
         pinnedDetail = -1;
         Recolor();
+    }
+
+    // Each detail gets Salem's reply, and finding the last needed one solves it, tied together with the string
+    private void CheckClue(Side side, int detail)
+    {
+        if (side == null || detail < 0) return;
+
+        Clue clue = FindClue(side, side.Details[detail]);
+        Say(clue != null ? clue.reply : otherReply);
+        if (clue == null || !clue.needed)
+        {
+            if (clue == null) Shake(WrongShake * 0.5f);
+            return;
+        }
+
+        var pick = new KeyValuePair<Side, int>(side, detail);
+        if (!found.Contains(pick)) found.Add(pick);
+        Recolor();
+
+        foreach (Clue other in clues)
+        {
+            if (other != null && other.needed && !WasFound(other)) return;
+        }
+
+        pinnedSide = found[0].Key;
+        pinnedDetail = found[0].Value;
+        targetSide = side;
+        targetDetail = detail;
+        solvedFrom = DetailPoint(pinnedSide, pinnedDetail);
+        solvedTo = DetailPoint(side, detail);
+        hoverSide = null;
+        hoverDetail = -1;
+        phase = Phase.Solved;
+        phaseTime = 0f;
+        stampLanded = false;
+        Recolor();
+    }
+
+    private Clue FindClue(Side side, string detail)
+    {
+        foreach (Clue clue in clues)
+        {
+            if (Matches(clue, side, detail)) return clue;
+        }
+        return null;
+    }
+
+    private bool Matches(Clue clue, Side side, string detail) =>
+        clue != null
+        && (clue.side == ClueSide.Either || (clue.side == ClueSide.Left) == (side == leftSide))
+        && string.Equals(clue.detail?.Trim(), detail.Trim(), StringComparison.OrdinalIgnoreCase);
+
+    private bool WasFound(Clue clue)
+    {
+        foreach (KeyValuePair<Side, int> pick in found)
+        {
+            if (Matches(clue, pick.Key, pick.Key.Details[pick.Value])) return true;
+        }
+        return false;
     }
 
     private void UpdateSolved()
@@ -620,6 +801,13 @@ public class Contradiction : MonoBehaviour
         {
             if (char.IsWhiteSpace(plain[start]))
             {
+                // A line break starts the next line
+                if (plain[start] == '\n')
+                {
+                    x = 0f;
+                    y += lineHeight;
+                    last = null;
+                }
                 start++;
                 continue;
             }
@@ -907,7 +1095,8 @@ public class Contradiction : MonoBehaviour
     }
 
     private bool IsLit(Side side, int detail) =>
-        (side == pinnedSide && detail == pinnedDetail)
+        found.Contains(new KeyValuePair<Side, int>(side, detail))
+        || (side == pinnedSide && detail == pinnedDetail)
         || (side == hoverSide && detail == hoverDetail)
         || (phase == Phase.Solved && side == targetSide && detail == targetDetail);
 

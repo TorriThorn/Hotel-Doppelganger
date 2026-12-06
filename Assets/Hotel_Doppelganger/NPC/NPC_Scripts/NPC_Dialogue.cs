@@ -470,6 +470,25 @@ public class NPCDialogue : MonoBehaviour
         ids.Add((entry.unlockId ?? string.Empty).Trim());
     }
 
+    // Done with, for now: every main reaction to it has been seen, and none it can get right now are left. A new
+    // stage of reactions (e.g. once the scale has dried) makes it useful again until those are seen too
+    public static bool IsUsedUp(Grabbable item)
+    {
+        if (item == null || !settledItems.ContainsKey(item)) return false;
+
+        foreach (NPCDialogue npc in FindObjectsByType<NPCDialogue>(FindObjectsInactive.Include))
+        {
+            foreach (EventDialogue entry in npc.eventDialogue)
+            {
+                if (entry == null || !entry.mainReaction || entry.requiredItem != item) continue;
+
+                bool available = string.IsNullOrWhiteSpace(entry.unlockId) || npc.unlockedIds.Contains(entry.unlockId.Trim());
+                if (available && !npc.visited.Contains(entry)) return false;
+            }
+        }
+        return true;
+    }
+
     // Every NPC's main reaction to this item (at this stage) has been shown
     private static bool AllMainReactionsSeen(EventDialogue shown)
     {
@@ -639,6 +658,17 @@ public class NPCDialogue : MonoBehaviour
     {
         UnityEditor.Undo.RecordObject(this, "Add Final Sequence Lines");
         if (!FinalSequenceLines.AddTo(this)) return;
+
+        nodeLookup = null;
+        Version++;
+        UnityEditor.EditorUtility.SetDirty(this);
+    }
+
+    [ContextMenu("Add Accusation Lines")]
+    private void AddAccusationLines()
+    {
+        UnityEditor.Undo.RecordObject(this, "Add Accusation Lines");
+        if (!AccusationLines.AddTo(this)) return;
 
         nodeLookup = null;
         Version++;

@@ -5,8 +5,9 @@ using UnityEngine;
 using UnityEngine.Events;
 
 // The Getting The Tool / Final Sequence's conversations, added by NPC Dialogue's "Add Final Sequence Lines" menu.
-// Calling everyone to the fire unlocks once Carmela has seen the dried scale; asking all six sends Yaroslava over
-// with her favour; distracting Murray is a timed conversation; and the accusation is three items presented in turn
+// Calling everyone to the fire unlocks once the Merman has been worked out (Add Accusation Lines); asking all six
+// sends Yaroslava over with her favour; distracting Murray is a timed conversation. Showing Murray the powder
+// starts his reveal, which Add Accusation Lines fills in
 public static class FinalSequenceLines
 {
     public const string CallId = "call_fire";
@@ -55,12 +56,6 @@ public static class FinalSequenceLines
     private static void Carmela(NPCDialogue npc)
     {
         CallOver(npc, "I'm already here.");
-
-        // Showing her the dried scale is the last step of the previous sequence, so it opens this one
-        NPCDialogue.Choice huff = FirstChoice(npc.GetNode("scale_huff"));
-        if (huff == null) return;
-        if (huff.onChosen == null) huff.onChosen = new UnityEvent();
-        UnityEditor.Events.UnityEventTools.AddStringPersistentListener(huff.onChosen, npc.UnlockForEveryone, CallId);
     }
 
     private static void James(NPCDialogue npc)
@@ -147,69 +142,51 @@ public static class FinalSequenceLines
         // Its On Chosen starts the lecture and Yaroslava's pickpocketing, wired by hand
         Node(npc, "quiz_win", "Oh, let me tell you...", "", End("(Nod along)"));
 
-        NPCDialogue.Choice giveUp = End("...");
+        NPCDialogue.Choice giveUp = End(GiveUpText);
         giveUp.greyAfterChosen = false;
-        giveUp.salemThinks = "That got me nowhere. Maybe if I get him talking about his business...";
-        Node(npc, "quiz_lose", "Hm. I'm afraid I have more pressing matters than idle chatter, detective.", "", giveUp);
+        giveUp.salemThinks = GiveUpThought;
+        Node(npc, "quiz_lose", LoseLine, "", giveUp);
 
         // Opened by Yaroslava's getaway, once she's lifted the contraption
         Then(npc, "lecture_end", "...and that's why nobody opens a sardine tin they didn't pack themselves. Listen to me, talking your ear off.", "lecture_leave");
         NPCDialogue.Choice leave = End("...");
+        leave.salemThinks = PleasedThought;
         UnityEditor.Events.UnityEventTools.AddStringPersistentListener(leave.onChosen, npc.LockChoice, DistractId);
         Node(npc, "lecture_leave", "I better get going.", Salem, leave);
     }
 
-    // Three items shown in turn, each unlocking the next, then the push toward the fire
+    private const string LoseLine = "Detective, don't you have better things to do than ask trivial questions?";
+    private const string GiveUpText = "Well, there goes that.";
+    private const string GiveUpThought = "Yaroslava looks even more grumpy now.";
+    private const string PleasedThought = "Yaroslava looks pleased with herself.";
+
+    // Brings an existing distraction up to the latest wording, keeping anything wired to it
+    public static void SyncDistraction(NPCDialogue npc)
+    {
+        NPCDialogue.Node lose = npc.GetNode("quiz_lose");
+        NPCDialogue.Choice giveUp = FirstChoice(lose);
+        if (lose != null) lose.npcText = LoseLine;
+        if (giveUp != null)
+        {
+            giveUp.text = GiveUpText;
+            giveUp.salemThinks = GiveUpThought;
+        }
+
+        NPCDialogue.Choice leave = FirstChoice(npc.GetNode("lecture_leave"));
+        if (leave != null) leave.salemThinks = PleasedThought;
+    }
+
+    // Showing him the powder starts the reveal. What follows his "none of your concern" comes from Add Accusation Lines
     private static void AddAccusation(NPCDialogue npc)
     {
-        Grabbable tin = FindItem("sardine");
         Grabbable powderTool = FindItem("powder");
-        Grabbable scale = FindItem("scale");
-
-        // Showing him the contraption after comparing the powders
-        NPCDialogue.Choice start = End("...");
-        start.salemThinks = "Time to lay it all out. The sardine tin first.";
-        Lock(start, npc, SamePowderId);
-        Unlock(start, npc, "accuse_1");
         Present(npc, powderTool, SamePowderId, "Look familiar?", "H-How did you get that?", "accuse_pockets");
         Then(npc, "accuse_pockets", "You need to watch your pockets. Why do you have this?", "accuse_concern", Salem);
-        Then(npc, "accuse_concern", "That's... I... well... That's none of your concern, detective!", "accuse_see");
-        Node(npc, "accuse_see", "We'll see about that.", Salem, start);
+        Node(npc, "accuse_concern", "That's... I... well... That's none of your concern, detective!", "");
 
-        // Evidence 1: the sardine tin and Zain
-        NPCDialogue.Choice watch = End("...");
-        watch.salemThinks = "Now the contraption. Show him what it makes.";
-        Lock(watch, npc, "accuse_1");
-        Unlock(watch, npc, "accuse_2");
-        Present(npc, tin, "accuse_1",
-            "Your greatest product is caviar and sardines and fish. It would make it easy for you to smuggle drugs into those tins.",
-            "I don't know what you're talking about. No one in this hotel would know about such illicit activities.", "",
-            Ask("But Zain does. He has a huge debt to the mafia selling these drugs, and he seems afraid of you, in particular.", "accuse_watch"));
-        Node(npc, "accuse_watch", "He was stealing my watch!", "", watch);
-
-        // Evidence 2: the contraption and the sardine tin. His reaction to the dried scale is set aside, so
-        // showing it next opens evidence 3
-        NPCDialogue.Choice silent = End("...");
-        silent.salemThinks = "And the scale. Where it comes from is the whole point.";
-        Lock(silent, npc, "accuse_2");
-        Lock(silent, npc, FishScaleReturnLines.DriedId);
-        Unlock(silent, npc, "accuse_3");
-        Present(npc, powderTool, "accuse_2",
-            "This tool, your tool, converts the weird scale into the powder. The same powder in one of the sardine tins.",
-            "...", "",
-            Ask("You have this tool because you are making drugs to sell, as it's your mafia's greatest asset.", "accuse_silent"));
-        Node(npc, "accuse_silent", "...", "", silent);
-
-        // Evidence 3: the fish scale and the fire. Its last choice starts dragging him over, wired by hand
+        // Its last choice starts dragging him over, wired by hand
         NPCDialogue.Choice grab = End("(Grab him)");
-        Lock(grab, npc, "accuse_3");
-        Present(npc, scale, "accuse_3",
-            "To make the drugs, though, you need access to this particular fish scale. Where does it come from?",
-            "...I don't know.", "",
-            Ask("I think you do. (Point to the Merman in the bestiary) This is a merman scale. It dries out near excessive heat. And you won't stand near the fire...", "accuse_merman"));
-        Node(npc, "accuse_merman", "A merman?! P-Preposterous! You have no proof.", "",
-            Ask("Then stand near the fire!", "drag_stop"));
-        Then(npc, "drag_stop", "STOP! What are you doing?", "drag_warm");
+        Then(npc, "drag_stop", "STOP! What are you doing, detective?!", "drag_warm");
         Node(npc, "drag_warm", "Getting you to warm up!", Salem, grab);
 
         // After he's changed and run from the fire. His start node is switched to "arrest" by hand

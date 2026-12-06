@@ -6,7 +6,7 @@ using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
 using Text = UnityEngine.UI.Text;
 
-// Colors, font and sizes shared by every row in a MenuList, filled in by the owning menu
+// Colors, font and sizes shared by every row in a MenuList. The owning menu fills this in from its Inspector values
 public sealed class MenuStyle
 {
     public Font Font;
@@ -20,7 +20,8 @@ public sealed class MenuStyle
     public Color Shadow = Color.black;
 }
 
-// A value a row can change: a stepped slider, an on/off switch, or a choice that cycles through names
+// A value a menu row can change: a slider that snaps to its step, an on/off switch,
+// or a choice that cycles through a list of named options
 public sealed class MenuSetting
 {
     public readonly string Label;
@@ -61,6 +62,7 @@ public sealed class MenuSetting
 
     public bool IsChoice => choices != null;
 
+    // Toggles and choices change in fixed steps, so they get no slider track
     public bool HasTrack => !IsToggle && !IsChoice;
 
     public float Value => get();
@@ -104,6 +106,9 @@ public sealed class MenuItem
     public Func<string> GetText;
     public Action OnPress;
 
+    // Greys the row out while it's not highlighted, e.g. an item that's already been used
+    public Func<bool> IsDimmed;
+
     public MenuSetting Setting;
     public RectTransform Track;
     public Image TrackImage;
@@ -116,8 +121,9 @@ public sealed class MenuItem
     public bool IsSlider => Setting != null && Setting.HasTrack;
 }
 
-// A mouse-only column of rows: hover to highlight, click to press. Sliders drag or scroll; toggles and choices
-// step forward on left click and back on right click. With selectOnClick, hovering doesn't select
+// A column of rows driven by the mouse alone: hover to highlight, click to press. Sliders drag or scroll,
+// and toggles and choices step forward on a left click and back on a right click. A list made with selectOnClick
+// ignores hovering and only changes selection on a click. Rows only redraw when something on them changes
 public sealed class MenuList
 {
     private const float MouseMoveThresholdSqr = 1f;
@@ -126,6 +132,7 @@ public sealed class MenuList
     private const float TrackHeight = 10f;
     private const float ValueWidth = 110f;
     private const float WideValueExtra = 140f;
+    private static readonly Color DimmedText = new Color(0.4f, 0.4f, 0.4f, 0.8f);
 
     private static RectOffset ButtonPadding => new RectOffset(12, 12, 8, 8);
     private static RectOffset SettingPadding => new RectOffset(12, 12, 6, 6);
@@ -174,7 +181,7 @@ public sealed class MenuList
         item.Label.text = setting.Label;
         RuntimeUI.FillWidth(item.Label);
 
-        // Rows without a track give its space to the value, so "1920 x 1080" fits
+        // Rows without a track hand some of its space to the value, so names like "1920 x 1080" fit on one line
         float valueWidth = setting.HasTrack ? ValueWidth : ValueWidth + WideValueExtra;
 
         if (!setting.HasTrack)
@@ -220,7 +227,7 @@ public sealed class MenuList
         selected = 0;
     }
 
-    // Call when the list appears, so a resting mouse doesn't count as a hover
+    // Call when the list comes on screen so a mouse that's already resting there doesn't count as a hover
     public void Reset(Vector2 mousePosition)
     {
         selected = 0;
@@ -263,7 +270,8 @@ public sealed class MenuList
             return;
         }
 
-        // Only an actual mouse move changes the selection
+        // Hover only moves the selection when the mouse actually moves, so a mouse resting on a row as the list opens
+        // doesn't steal the starting selection
         bool moved = (position - lastMousePosition).sqrMagnitude > MouseMoveThresholdSqr;
         if (moved) lastMousePosition = position;
 
@@ -317,7 +325,7 @@ public sealed class MenuList
     {
         for (int i = 0; i < items.Count; i++)
         {
-            // Hidden rows keep their old rectangle, so skip them
+            // A hidden row keeps its old rectangle, so it would otherwise still catch clicks
             if (items[i].Back.gameObject.activeInHierarchy && RuntimeUI.Contains(items[i].Rect, screenPoint)) return i;
         }
 
@@ -345,6 +353,7 @@ public sealed class MenuList
     private void Draw(MenuItem item, bool isSelected)
     {
         Color textColor = isSelected ? style.SelectedText : style.Text;
+        if (!isSelected && item.IsDimmed != null && item.IsDimmed()) textColor = DimmedText;
 
         item.Back.color = isSelected ? style.SelectedBack : Color.clear;
         item.Label.color = textColor;

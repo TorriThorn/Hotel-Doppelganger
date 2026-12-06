@@ -8,9 +8,10 @@ using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
 using Text = UnityEngine.UI.Text;
 
-// The visual-novel opening: background, talking portrait, typed text box and suspect profile cards.
-// *Asterisks* highlight words. Click, Space, E or Enter moves on, Tab skips. A Wait Here line holds the scene
-// until something (like a Contradiction) calls Continue
+// A 2D visual-novel scene that plays when the game starts: a full-screen background, a talking portrait,
+// a name plate and a typed text box, with suspect profile cards along the way.
+// Words wrapped in *asterisks* are highlighted. Click, Space, E or Enter moves on, and Tab skips.
+// A line can hold the scene until something else (like a Contradiction) calls Continue
 [AddComponentMenu("Game/UI/Intro Cutscene")]
 public class IntroCutscene : MonoBehaviour
 {
@@ -76,7 +77,7 @@ public class IntroCutscene : MonoBehaviour
         [DisplayAs("Effect")]
         public Effect effect;
 
-        // Stops after this line and fires On Waiting until Continue is called
+        // The scene stops after this line and fires On Waiting, then carries on when Continue is called
         [DisplayAs("Wait Here For An Event")]
         public bool waitHere;
 
@@ -142,6 +143,10 @@ public class IntroCutscene : MonoBehaviour
 
     [DisplayAs("Let Players Skip (Tab)")]
     [SerializeField] private bool canSkip = true;
+
+    // Off, skipping stops at the next Wait Here line, e.g. so the Contradiction tutorial still plays
+    [DisplayAs("Skip Goes Straight To The Game", ShowIf = nameof(canSkip))]
+    [SerializeField] private bool skipToGame = true;
 
     [Header("Script")]
     [DisplayAs("Starting Background (optional)")]
@@ -271,12 +276,13 @@ public class IntroCutscene : MonoBehaviour
     private float shakeLeft;
     private float flashLeft;
 
+    private bool skipWhenReady;
+
+    public static bool IsPlaying { get; private set; }
+
     private bool showingAside;
     private bool asideWaits;
     private Canvas boxLayer;
-
-    public static bool IsPlaying { get; private set; }
-    public bool AsideTyping => showingAside && IsTyping;
 
     private bool IsTyping => visibleLetters < typedLine.Length;
 
@@ -320,6 +326,15 @@ public class IntroCutscene : MonoBehaviour
         float dt = Time.unscaledDeltaTime;
         UpdateEffects(dt);
 
+        Keyboard keyboard = Keyboard.current;
+        bool skipPressed = canSkip && skipToGame && keyboard != null && keyboard.tabKey.wasPressedThisFrame;
+        if ((skipPressed || skipWhenReady) && (state == State.Reading || state == State.Waiting))
+        {
+            skipWhenReady = false;
+            SkipToGame();
+            return;
+        }
+
         if (state == State.Waiting && showingAside)
         {
             UpdateAside(dt);
@@ -327,7 +342,6 @@ public class IntroCutscene : MonoBehaviour
         }
         if (state != State.Reading) return;
 
-        Keyboard keyboard = Keyboard.current;
         Mouse mouse = Mouse.current;
         if (keyboard == null) return;
 
@@ -358,6 +372,17 @@ public class IntroCutscene : MonoBehaviour
 
     private IEnumerator PlayRoutine()
     {
+        // Skipped before it starts: nothing is shown, the game just begins
+        if (skipWhenReady)
+        {
+            skipWhenReady = false;
+            onFinished?.Invoke();
+            yield return null;
+            if (player != null) player.InputLocked = false;
+            FirstPersonController.SetCursorLocked(true);
+            yield break;
+        }
+
         state = State.FadingIn;
         IsPlaying = true;
         previousTimeScale = Time.timeScale;
@@ -396,6 +421,9 @@ public class IntroCutscene : MonoBehaviour
         FirstPersonController.SetCursorLocked(true);
     }
 
+    // Plays straight through to the game as soon as the scene is up, e.g. for Chapter Skip
+    public void SkipAll() => skipWhenReady = true;
+
     // Picks up after a Wait Here line, e.g. once a Contradiction has been solved
     public void Continue()
     {
@@ -409,8 +437,11 @@ public class IntroCutscene : MonoBehaviour
         else ShowLine(lines[lineIndex]);
     }
 
-    // Lets something shown over a waiting scene (like a Contradiction) use the text box for Salem's lines.
-    // A blank line hides the box; Waiting For Click shows the next arrow once it's typed
+    public bool AsideTyping => showingAside && IsTyping;
+
+    // While the scene waits, something shown over it (like a Contradiction) can use the text box for its own lines,
+    // e.g. Salem's thoughts. A blank line hides the box, so the line the scene stopped on doesn't sit underneath.
+    // Waiting For Click shows the next arrow and hint once it's typed, for whatever is waiting on a click
     public void ShowAside(string speakerName, string text, bool waitingForClick = false)
     {
         if (state != State.Waiting) return;
@@ -418,7 +449,7 @@ public class IntroCutscene : MonoBehaviour
         bool show = !string.IsNullOrWhiteSpace(text);
         showingAside = true;
 
-        // Above whatever covers the scene, so its shade doesn't darken the box
+        // Lifted above whatever is covering the scene, so its screen shade doesn't darken the box
         if (boxLayer == null) boxLayer = box.gameObject.AddComponent<Canvas>();
         boxLayer.overrideSorting = true;
         boxLayer.sortingOrder = AsideSortingOrder;
@@ -491,6 +522,21 @@ public class IntroCutscene : MonoBehaviour
         onWaiting?.Invoke();
     }
 
+    // Everything left is skipped, including anything open over a Wait Here line, like the Contradiction
+    private void SkipToGame()
+    {
+        if (state == State.Waiting)
+        {
+            for (int i = 0; i < onWaiting.GetPersistentEventCount(); i++)
+            {
+                if (onWaiting.GetPersistentTarget(i) is Contradiction lie) lie.Close();
+            }
+            EndAside();
+        }
+
+        state = State.Ending;
+    }
+
     // Skipping stops at the next Wait Here line, so nothing the story needs is skipped past
     private void SkipToWait()
     {
@@ -529,7 +575,7 @@ public class IntroCutscene : MonoBehaviour
         if (!narration) nameText.text = (speaker != null ? speaker.name : line.speaker.Trim()).ToUpper();
         lineText.color = narration ? narrationColor : activeTextColor;
 
-        // Narration clears the stage; a new speaker slides in
+        // Narration clears the stage; a speaker keeps their portrait between lines and slides in when they change
         idleSprite = line.expression != null ? line.expression : speaker != null ? speaker.portrait : null;
         talkingSprite = line.expression == null && speaker != null ? speaker.talkingPortrait : null;
         portrait.gameObject.SetActive(idleSprite != null && !narration);
@@ -700,7 +746,7 @@ public class IntroCutscene : MonoBehaviour
         background = RuntimeUI.CreateImage("Background", stage, backgroundColor);
         RuntimeUI.Stretch(background.rectTransform);
 
-        // Stands at the bottom so the text box covers the lower half, like a courtroom shot
+        // Stands at the bottom of the screen so the text box covers the lower half, like a courtroom shot
         portrait = RuntimeUI.CreateImage("Portrait", stage, Color.white);
         portrait.preserveAspect = true;
         RectTransform portraitRect = portrait.rectTransform;
@@ -765,7 +811,7 @@ public class IntroCutscene : MonoBehaviour
         card.gameObject.SetActive(false);
     }
 
-    // Built like the NPC dialogue box: bottom-centered, sized to its text, name above
+    // Built the same way as the NPC dialogue box: bottom-centered, sized to its text, name above the line
     private void BuildTextBox()
     {
         box = RuntimeUI.CreateBox("Text Box", stage, boxWidth, boxColor, borderColor, PlayerDialogue.NpcBoxPadding, PlayerDialogue.NpcBoxSpacing, borders);
@@ -795,7 +841,8 @@ public class IntroCutscene : MonoBehaviour
         return text;
     }
 
-    // Copies the Player Dialogue's box look when matching it, otherwise uses this component's values
+    // Pushes the look onto the built UI: the Player Dialogue's box when matching it, otherwise this component's own values.
+    // Runs after building, at the start of each play, and whenever a value is edited
     private void ApplyLook()
     {
         bool match = matchDialogueBox && dialogue != null;
@@ -839,27 +886,67 @@ public class IntroCutscene : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    // Appends Level 0's opening: Helena and James's argument, the pause to catch their lie, and Salem heading in
+    // Adds Level 0's opening after the existing lines: Helena and James's argument, the pause for catching
+    // their lie, and Salem heading in. Helena and James are added to the cast if they aren't there yet
     [ContextMenu("Add Level 0 Opening Lines")]
     private void AddLevelZeroOpening()
     {
         UnityEditor.Undo.RecordObject(this, "Add Level 0 Opening Lines");
-        foreach (string name in new[] { "Helena", "James", "Salem" })
-        {
-            if (FindCharacter(name) == null) cast.Add(new Character(name));
-        }
-
+        AddToCast("Helena", "James", "Salem");
         lines.AddRange(LevelZeroLines());
         UnityEditor.EditorUtility.SetDirty(this);
     }
 
+    // Swaps in the latest script: the police chief's briefing, the six profiles and Level 0's opening. Portraits
+    // and profile pictures are kept. The Contradiction that opens at the pause gets Helena and James's new lines
+    [ContextMenu("Use Updated Intro Script")]
+    private void UseUpdatedScript()
+    {
+        UnityEditor.Undo.RecordObject(this, "Use Updated Intro Script");
+        AddToCast("Police Chief", "Salem", "Helena", "James");
+
+        lines = DefaultLines();
+        lines.AddRange(LevelZeroLines());
+
+        var pictures = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
+        foreach (Profile old in profiles)
+        {
+            if (old != null && old.picture != null && !string.IsNullOrWhiteSpace(old.name)) pictures[old.name.Trim()] = old.picture;
+        }
+        profiles = DefaultProfiles();
+        foreach (Profile profile in profiles)
+        {
+            if (pictures.TryGetValue(profile.name, out Sprite picture)) profile.picture = picture;
+        }
+        UnityEditor.EditorUtility.SetDirty(this);
+
+        for (int i = 0; i < onWaiting.GetPersistentEventCount(); i++)
+        {
+            if (!(onWaiting.GetPersistentTarget(i) is Contradiction lie)) continue;
+
+            UnityEditor.Undo.RecordObject(lie, "Use Updated Intro Script");
+            lie.SetUp(new Contradiction.Statement("Helena", Contradiction.HelenaLie, "at the bar"),
+                new Contradiction.Statement("James", Contradiction.JamesLie, "middle of a movie theater"),
+                Contradiction.HelenaRealisation);
+            UnityEditor.EditorUtility.SetDirty(lie);
+        }
+    }
+
+    private void AddToCast(params string[] names)
+    {
+        foreach (string name in names)
+        {
+            if (FindCharacter(name) == null) cast.Add(new Character(name));
+        }
+    }
+
     private static List<Line> LevelZeroLines() => new List<Line>
     {
-        new Line("", "Before Salem can take a step into the lobby, a woman rushes up to him in tears."),
-        new Line("Helena", "Detective! You must help me!", null, Effect.Shake),
+        new Line("", "Salem walks into the hotel lobby. Before he can do anything, a woman rushes up to him in tears."),
+        new Line("Helena", "(in tears) Detective! You must help me!", null, Effect.Shake),
         new Line("Salem", "What's wrong?"),
-        new Line("Helena", "My boyfriend doesn't want to buy me the new private island for sale! When it opened at 7 pm today, I made a fool of myself, screaming for joy at the bar. But now he won't get it!"),
-        new Line("James", "Helena, you're forgetting that my money can't be used right now. And I wasn't going to get it after all the pool guests heard your screaming. It was too embarrassing."),
+        new Line("Helena", "My boyfriend doesn't want to buy me the new private island for sale! When I checked my phone at the bar and saw the sale had opened at 7 pm, I made a fool of myself, screaming for joy. But now he won't get it!"),
+        new Line("James", "Helena, you're forgetting that my money can't be used right now. And I wasn't going to get it after you screamed in the middle of a movie theater! It was too embarrassing."),
         new Line("Helena", "Do you see, Detective? He's so mean to me!"),
         new Line("James", "A private estate in the city's high suburbs should be fine!"),
         new Line("Salem", "(Wait a minute...)") { waitHere = true },
@@ -879,42 +966,49 @@ public class IntroCutscene : MonoBehaviour
 
     private static List<Line> DefaultLines() => new List<Line>
     {
-        new Line("", "Hotel Eclipse. Late Thursday night."),
-        new Line("Police Chief", "Salem. Good, you're here. We have another one."),
-        new Line("Police Chief", "The victim is *Geno Jones*. Found right here in the lounge, nearly split in two.", null, Effect.Shake),
-        new Line("Police Chief", "Geno was a *master inventor of supernatural tools*. Half the protective charms in this city came out of his workshop."),
-        new Line("Police Chief", "Not exactly a saint, though. He sold to whoever paid and made plenty of enemies doing it. *Morally grey*, let's say."),
-        new Line("Police Chief", "Time of death was *10:00 pm*. The wounds point to *large claws*. Whatever did this wasn't human."),
-        new Line("Police Chief", "As for witnesses... the staff are acting like zombies. Glassy eyes, flat voices. Half of them can barely remember their own names."),
-        new Line("Police Chief", "I pieced together what I could from *multiple staff accounts*. Nobody saw the attack itself."),
-        new Line("Police Chief", "But they all agree on one thing. At 10:00, *six guests* were in this lounge, and none of them were in that daze."),
-        new Line("Salem", "So whoever did this is still in the room."),
-        new Line("Police Chief", "Exactly. Six suspects. Here's what I have on each of them."),
-        new Line("Police Chief", "*Helena*. James's girlfriend. She hasn't stopped crying since we got here.", "Helena"),
-        new Line("Police Chief", "*James*. Tech billionaire, in town for a business meeting. Cold as ice, and not happy we're keeping him here.", "James"),
-        new Line("Police Chief", "*Carmela*. A certified witch who brews healing potions. Says she was called here to deliver a sobering tonic. Jumpy.", "Carmela"),
-        new Line("Police Chief", "*Zain*. Been drinking since before we arrived. Used to work for James's company, which is interesting.", "Zain"),
-        new Line("Police Chief", "*Murray*. Says he's a businessman. Sells fancy caviar. Seems very interested in where Zain is at all times.", "Murray"),
-        new Line("Police Chief", "*Yaroslava*. Sells potions and amulets. Not certified, and she'll tell you what she thinks of witches who are.", "Yaroslava"),
-        new Line("Police Chief", "One more thing. Every one of them is *lying* about something. And from the early reports, there may be *more than one monster*.", null, Effect.Flash),
-        new Line("Police Chief", "Talk to them, find the evidence, and only accuse someone when you're sure. *One wrong guess*, and you'll end up like Geno.", null, Effect.Shake),
-        new Line("Police Chief", "I'll be outside. Good luck, Detective."),
+        new Line("", "On a late Thursday night, at the infamous Hotel Eclipse, where strange folk gather for shady schemes, the local police chief waits nervously as a lone detective approaches."),
+        new Line("Police Chief", "Salem. Thank god. You're here. Okay. This one's rough."),
+        new Line("Salem", "Who's the poor soul this time?"),
+        new Line("Police Chief", "*Geno Jones*. He was found in the elevator, nearly cleaved in two.", null, Effect.Shake),
+        new Line("Salem", "Jeez. I know him too. Master inventor. He built half the protective charms in this city."),
+        new Line("Police Chief", "Yeah, well, looking at his record, he's not exactly a saint. Sold whatever he could to whoever paid the highest bid. Guess it caught up to him."),
+        new Line("Salem", "That doesn't sound like Geno. What are the details?"),
+        new Line("Police Chief", "Time of death - *10:00 pm*. The wounds point to *large claws*. There's also a sick smell in the air - It'll hit you the moment you step inside."),
+        new Line("Police Chief", "I pieced together what I could from multiple staff accounts: The elevator was coming down from the 3rd floor when the *lights went out*."),
+        new Line("Police Chief", "The lights came back on when the elevator reached the lobby. When the doors opened in the lounge, there was the body."),
+        new Line("Salem", "So nobody saw the killer itself."),
+        new Line("Police Chief", "No. But all witnesses agree on one thing: At 10:00 pm, *six guests* were in the lounge. Those are our prime suspects."),
+        new Line("Salem", "And who are these people?"),
+        new Line("", "*James*", "James"),
+        new Line("", "*Helena*", "Helena"),
+        new Line("", "*Carmela*", "Carmela"),
+        new Line("", "*Murray*", "Murray"),
+        new Line("", "*Zain*", "Zain"),
+        new Line("", "*Yaroslava*", "Yaroslava"),
+        new Line("Salem", "All right. I'll get to the bottom of this."),
+        new Line("Police Chief", "One more thing. From the early reports of strange activity, there might be *more than one monster* in that room.", null, Effect.Flash),
+        new Line("Police Chief", "Find foolproof evidence. Accuse ONLY when you are certain."),
+        new Line("Police Chief", "*One wrong guess*, and you'll end up like Geno.", null, Effect.Shake),
+        new Line("Police Chief", "Trust no one, Salem."),
+        new Line("Salem", "I won't."),
+        new Line("Police Chief", "I'll be outside. Good luck, detective."),
+        new Line("", "The police chief hustles out of the way, trying to create as much distance from the hotel as possible."),
         new Line("Salem", "Time to get to work.")
     };
 
     private static List<Profile> DefaultProfiles() => new List<Profile>
     {
-        new Profile("Helena", "James's girlfriend  ·  Socialite",
-            "Here with James on his business trip. Dramatic and tearful. Wants James to buy her a penthouse in the city."),
-        new Profile("James", "Tech billionaire  ·  Helena's boyfriend",
-            "In town for an important business meeting. Cold, logical and dismissive. Geno was one of his loudest critics."),
-        new Profile("Carmela", "Certified witch  ·  Potion maker",
-            "Called to the hotel to deliver a sobering tonic to a drunk guest. Paranoid and avoids confrontation."),
-        new Profile("Zain", "Hotel guest",
-            "Drinking heavily. Lost his job at James's company and seems to be running from someone."),
-        new Profile("Murray", "Businessman  ·  Caviar distributor",
-            "Ships expensive caviar in signature tins. Keeps a close eye on Zain."),
-        new Profile("Yaroslava", "Potion and amulet seller",
-            "Uncertified magic practitioner. Bitter toward certified witches, especially Carmela.")
+        new Profile("James", "Tech billionaire  \u00b7  Age 31",
+            "In town for an important business meeting. Cold and dismissive."),
+        new Profile("Helena", "Socialite  \u00b7  Age 29",
+            "James's girlfriend. Here with James on a business trip. Dramatic and tearful."),
+        new Profile("Carmela", "Travelling physician  \u00b7  Age 40",
+            "Called to the hotel to deliver medicine to a guest. Stand-offish and paranoid."),
+        new Profile("Murray", "Businessman  \u00b7  Age 53",
+            "Runs a successful coastal restaurant chain. Friendly and agreeable."),
+        new Profile("Zain", "Drunkard  \u00b7  Age 30",
+            "Only here for the bar, not a hotel room. Has been drinking all night."),
+        new Profile("Yaroslava", "Hotel guest?  \u00b7  Age 61",
+            "We're not sure why she's at the hotel. Shifty and suspicious.")
     };
 }

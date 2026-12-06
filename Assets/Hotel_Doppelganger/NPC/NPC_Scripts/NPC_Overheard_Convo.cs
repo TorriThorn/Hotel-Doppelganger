@@ -4,10 +4,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using Image = UnityEngine.UI.Image;
 using Text = UnityEngine.UI.Text;
 
 // NPCs talking among themselves, each line floating over the speaker. Out of earshot it only shows "...",
-// so the player has to get closer to catch it
+// so the player has to get closer to catch it. When hearing it sets something off, a thin bar under the crosshair
+// fills as the player listens, so they know how long to stay
 [AddComponentMenu("Game/NPC/Overheard Conversation")]
 public class OverheardConversation : MonoBehaviour
 {
@@ -40,8 +42,16 @@ public class OverheardConversation : MonoBehaviour
     private const float EyeDrop = 0.2f;
     private const string OutOfEarshot = "...";
     private const float HopSpeed = 9f;
+    private const float BarWidth = 110f;
+    private const float BarHeight = 8f;
+    private const float BarBelowCrosshair = 36f;
+    private const float BarSpacing = 16f;
+    private const float BarFillSpeed = 0.6f;
+    private const float BarShowRange = 2f;
+    private const int BarSortingOrder = 80;
 
     private static readonly List<OverheardConversation> Active = new List<OverheardConversation>();
+    private static readonly List<OverheardConversation> ShowingBars = new List<OverheardConversation>();
 
     [Header("Lines")]
     [SerializeField] private List<Line> lines = new List<Line>();
@@ -90,6 +100,13 @@ public class OverheardConversation : MonoBehaviour
     [DisplayAs("Player Must Hear Every Line")]
     [SerializeField] private bool needEveryLine;
 
+    // Only shows when On Finished, Player Heard It has something in it
+    [DisplayAs("Show Listening Bar")]
+    [SerializeField] private bool showProgress = true;
+
+    [DisplayAs("Listening Bar Color", ShowIf = nameof(showProgress))]
+    [SerializeField] private Color progressColor = new Color(0.45f, 0.85f, 1f);
+
     [DisplayAs("On Finished, Player Heard It")]
     public UnityEvent onHeard;
 
@@ -118,6 +135,16 @@ public class OverheardConversation : MonoBehaviour
     private Canvas bubble;
     private Text bubbleText;
     private Shadow bubbleShadow;
+    private Canvas barCanvas;
+    private RectTransform bar;
+    private RectTransform barFill;
+    private Image barFillImage;
+    private Image barBack;
+    private float barShown;
+    private int lineIndex;
+    private int lineCount;
+    private float waitElapsed;
+    private float waitLength;
     private Coroutine playing;
     private NPCDialogue currentSpeaker;
     private Renderer currentBody;
@@ -144,6 +171,8 @@ public class OverheardConversation : MonoBehaviour
     private void OnDisable()
     {
         Active.Remove(this);
+        ShowingBars.Remove(this);
+        if (barCanvas != null) barCanvas.gameObject.SetActive(false);
         Stop();
     }
 
@@ -163,6 +192,8 @@ public class OverheardConversation : MonoBehaviour
 
     private void OnDestroy()
     {
+        ShowingBars.Remove(this);
+        if (barCanvas != null) Destroy(barCanvas.gameObject);
         if (bubble != null) Destroy(bubble.gameObject);
     }
 
@@ -171,6 +202,8 @@ public class OverheardConversation : MonoBehaviour
         if (hopping != null) hopping.localPosition = hopRest + Vector3.up * (Mathf.Abs(Mathf.Sin(Time.time * HopSpeed)) * hopHeight);
 
         noticed = IsPlaying && PlayerNoticed();
+        UpdateBar();
+
         bool show = currentSpeaker != null && viewer != null && !noticed && (dialogue == null || !dialogue.IsTalking);
         if (bubble.gameObject.activeSelf != show) bubble.gameObject.SetActive(show);
         if (!show) return;
@@ -231,11 +264,14 @@ public class OverheardConversation : MonoBehaviour
         {
             heardAny = false;
             HoldSpeakers(true);
+            lineIndex = -1;
+            lineCount = lines.FindAll(IsSpoken).Count;
 
             foreach (Line line in lines)
             {
-                if (line == null || line.speaker == null || string.IsNullOrWhiteSpace(line.text)) continue;
+                if (!IsSpoken(line)) continue;
 
+                lineIndex++;
                 currentSpeaker = line.speaker;
                 currentEntry = line;
                 currentBody = FindBody(line.speaker);
@@ -267,11 +303,100 @@ public class OverheardConversation : MonoBehaviour
     // Stands still while the player is in a conversation of their own
     private IEnumerator Wait(float seconds)
     {
-        for (float time = 0f; time < seconds;)
+        waitLength = seconds;
+        for (waitElapsed = 0f; waitElapsed < seconds;)
         {
-            if (!noticed && (dialogue == null || !dialogue.IsTalking)) time += Time.deltaTime;
+            if (!noticed && (dialogue == null || !dialogue.IsTalking)) waitElapsed += Time.deltaTime;
             yield return null;
         }
+    }
+
+    private static bool IsSpoken(Line line) => line != null && line.speaker != null && !string.IsNullOrWhiteSpace(line.text);
+
+    // Stays up for as long as the conversation runs and the player is nearby, in one spot under the crosshair.
+    // It fills with how far through hearing it the player is: every line so far, or, when any line will do, this
+    // time through
+    private void UpdateBar()
+    {
+        bool near = viewer != null && lineCount > 0
+                    && (ListenPoint() - viewer.position).sqrMagnitude <= Square(hearingRange * BarShowRange);
+        bool busy = (dialogue != null && dialogue.IsTalking) || IntroCutscene.IsPlaying;
+        bool wanted = showProgress && IsPlaying && near && !busy && onHeard.GetPersistentEventCount() > 0 && !(eventsOnce && heardFired);
+        if (!wanted)
+        {
+            ShowingBars.Remove(this);
+            if (barCanvas != null && barCanvas.gameObject.activeSelf) barCanvas.gameObject.SetActive(false);
+            return;
+        }
+
+        if (barCanvas == null) BuildBar();
+        if (!ShowingBars.Contains(this)) ShowingBars.Add(this);
+        if (!barCanvas.gameObject.activeSelf) barCanvas.gameObject.SetActive(true);
+
+        // Faded while the player can't actually hear it
+        bool inEarshot = !noticed && currentSpeaker != null && (HeadPosition() - viewer.position).sqrMagnitude <= Square(hearingRange);
+        float alpha = inEarshot ? 1f : 0.35f;
+        barBack.color = new Color(0f, 0f, 0f, 0.45f * alpha);
+        barFillImage.color = new Color(progressColor.r, progressColor.g, progressColor.b, progressColor.a * alpha);
+        bar.anchoredPosition = new Vector2(0f, -BarBelowCrosshair - ShowingBars.IndexOf(this) * BarSpacing);
+
+        // Glides up rather than jumping a line at a time; only starting over snaps back
+        float target = Mathf.Clamp01(HeardSoFar());
+        barShown = target < barShown - 0.05f ? target : Mathf.MoveTowards(barShown, target, BarFillSpeed * Time.deltaTime);
+        barFill.anchorMax = new Vector2(barShown, 1f);
+    }
+
+    private float HeardSoFar()
+    {
+        float thisLine = currentSpeaker != null && waitLength > 0f ? Mathf.Clamp01(waitElapsed / waitLength) : 0f;
+        if (needEveryLine)
+        {
+            bool hearingNow = currentEntry != null && currentSpeaker != null && heardLines.Contains(currentEntry);
+            int before = heardLines.Count - (hearingNow ? 1 : 0);
+            return (before + (hearingNow ? thisLine : 0f)) / CountSpoken();
+        }
+
+        if (!heardAny) return 0f;
+        return currentSpeaker == null ? 1f : (lineIndex + thisLine) / lineCount;
+    }
+
+    // Whoever is talking, or between loops, whoever speaks first
+    private Vector3 ListenPoint()
+    {
+        if (currentSpeaker != null) return HeadPosition();
+
+        foreach (Line line in lines)
+        {
+            if (IsSpoken(line)) return line.speaker.transform.position;
+        }
+        return transform.position;
+    }
+
+    private static float Square(float value) => value * value;
+
+    private void BuildBar()
+    {
+        barCanvas = RuntimeUI.CreateCanvas(name + " Listening UI", BarSortingOrder);
+        barBack = RuntimeUI.CreateImage("Bar", barCanvas.transform, new Color(0f, 0f, 0f, 0.45f));
+        bar = barBack.rectTransform;
+        bar.anchorMin = bar.anchorMax = bar.pivot = new Vector2(0.5f, 0.5f);
+        bar.sizeDelta = new Vector2(BarWidth, BarHeight);
+
+        barFillImage = RuntimeUI.CreateImage("Fill", bar, progressColor);
+        barFill = barFillImage.rectTransform;
+        barFill.anchorMin = Vector2.zero;
+        barFill.anchorMax = new Vector2(0f, 1f);
+        barFill.offsetMin = barFill.offsetMax = Vector2.zero;
+    }
+
+    private int CountSpoken()
+    {
+        int count = 0;
+        foreach (Line line in lines)
+        {
+            if (IsSpoken(line)) count++;
+        }
+        return Mathf.Max(1, count);
     }
 
     private bool CountsAsHeard()
@@ -404,6 +529,7 @@ public class OverheardConversation : MonoBehaviour
         RuntimeUI.Stretch(bubbleText.rectTransform);
         bubbleText.verticalOverflow = VerticalWrapMode.Overflow;
 
+
         ApplyLook();
         bubble.gameObject.SetActive(false);
     }
@@ -414,6 +540,7 @@ public class OverheardConversation : MonoBehaviour
         bubbleText.color = textColor;
         bubbleText.fontSize = textSize;
         bubbleShadow.effectColor = shadowColor;
+        if (barFillImage != null) barFillImage.color = progressColor;
     }
 
     private void OnDrawGizmosSelected()
