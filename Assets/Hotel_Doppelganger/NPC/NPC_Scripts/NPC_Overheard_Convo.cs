@@ -7,8 +7,8 @@ using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
 using Text = UnityEngine.UI.Text;
 
-// NPCs talking among themselves, each line floating over the speaker. Out of earshot it only shows "...",
-// so the player has to get closer to catch it. When hearing it sets something off, a thin bar under the crosshair
+// NPCs talking among themselves, each line floating over the speaker. Out of earshot the words are jumbled and
+// faded, getting clearer as the player comes closer, so they can see there's something to catch. When hearing it sets something off, a thin bar under the crosshair
 // fills as the player listens, so they know how long to stay
 [AddComponentMenu("Game/NPC/Overheard Conversation")]
 public class OverheardConversation : MonoBehaviour
@@ -40,7 +40,7 @@ public class OverheardConversation : MonoBehaviour
     private const float AutoTimePerLetter = 0.06f;
     private const float FallbackHeight = 2f;
     private const float EyeDrop = 0.2f;
-    private const string OutOfEarshot = "...";
+    private const string Mumble = "aeiounmhrs";
     private const float HopSpeed = 9f;
     private const float BarWidth = 110f;
     private const float BarHeight = 8f;
@@ -65,6 +65,10 @@ public class OverheardConversation : MonoBehaviour
 
     [DisplayAs("Hearing Distance (meters)", Min = 0f)]
     [SerializeField] private float hearingRange = 6f;
+
+    // How far out the jumbled words can still be seen, as a multiple of the hearing distance
+    [DisplayAs("Jumbled Words Seen Out To (x hearing distance)", Min = 1f)]
+    [SerializeField] private float blurReach = 2.5f;
 
     // They stop talking while the player is this close and in plain sight. Hiding behind something, or the
     // lights being dim, lets the player creep closer
@@ -99,6 +103,18 @@ public class OverheardConversation : MonoBehaviour
     // Off, catching any line counts. On, the player has to have heard every line, over as many loops as it takes
     [DisplayAs("Player Must Hear Every Line")]
     [SerializeField] private bool needEveryLine;
+
+    // On, they pause mid-line whenever the player is further than the hearing distance
+    [DisplayAs("Only Talk While In Earshot")]
+    [SerializeField] private bool needNear;
+
+    // On, they pause mid-line whenever the player looks away, and a line only counts as heard while being watched
+    [DisplayAs("Only Talk While Watched")]
+    [SerializeField] private bool needWatching;
+
+    // How far from the middle of the view the speaker can be and still count as watched
+    [DisplayAs("Watched Within (degrees)", ShowIf = nameof(needWatching), Min = 5f, Max = 90f)]
+    [SerializeField] private float watchAngle = 40f;
 
     // Only shows when On Finished, Player Heard It has something in it
     [DisplayAs("Show Listening Bar")]
@@ -155,6 +171,7 @@ public class OverheardConversation : MonoBehaviour
     private Transform hopping;
     private Vector3 hopRest;
     private bool noticed;
+    private bool unwatched;
     private bool heardFired;
     private bool missedFired;
     private readonly RaycastHit[] sightHits = new RaycastHit[16];
@@ -202,6 +219,7 @@ public class OverheardConversation : MonoBehaviour
         if (hopping != null) hopping.localPosition = hopRest + Vector3.up * (Mathf.Abs(Mathf.Sin(Time.time * HopSpeed)) * hopHeight);
 
         noticed = IsPlaying && PlayerNoticed();
+        unwatched = IsPlaying && ((needWatching && !Watched()) || (needNear && !InEarshot()));
         UpdateBar();
 
         bool show = currentSpeaker != null && viewer != null && !noticed && (dialogue == null || !dialogue.IsTalking);
@@ -210,16 +228,56 @@ public class OverheardConversation : MonoBehaviour
 
         Vector3 top = HeadPosition();
         bool inEarshot = (top - viewer.position).sqrMagnitude <= hearingRange * hearingRange;
-        if (inEarshot)
+        if (inEarshot && !unwatched)
         {
             heardAny = true;
             if (currentEntry != null) heardLines.Add(currentEntry);
         }
 
-        string shown = inEarshot ? currentLine : OutOfEarshot;
-        if (bubbleText.text != shown) bubbleText.text = shown;
+        float distance = (top - viewer.position).magnitude;
+        float clarity = inEarshot ? 1f : 1f - Mathf.Clamp01((distance - hearingRange) / Mathf.Max(0.01f, hearingRange * (blurReach - 1f)));
+        ShowBlurred(currentLine, clarity);
 
         bubble.transform.SetPositionAndRotation(top + Vector3.up * heightAboveHead, viewer.rotation);
+    }
+
+    private bool InEarshot() =>
+        viewer != null && (ListenPoint() - viewer.position).sqrMagnitude <= hearingRange * hearingRange;
+
+    // Whoever is talking, or the first speaker between lines, close enough to the middle of the player's view
+    private bool Watched()
+    {
+        if (viewer == null) return false;
+        return Vector3.Angle(viewer.forward, ListenPoint() - viewer.position) <= watchAngle;
+    }
+
+    // Fully clear in earshot. Further out, more letters turn to mumble and the words fade a little
+    private void ShowBlurred(string line, float clarity)
+    {
+        string shown = clarity >= 1f ? line : Jumble(line, clarity);
+        if (bubbleText.text != shown) bubbleText.text = shown;
+
+        bubbleText.color = new Color(textColor.r, textColor.g, textColor.b, textColor.a * Mathf.Lerp(0.55f, 1f, clarity));
+        bubbleShadow.effectColor = new Color(shadowColor.r, shadowColor.g, shadowColor.b, shadowColor.a * Mathf.Lerp(0.55f, 1f, clarity));
+    }
+
+    // The same letters always turn to the same mumble, so the words don't flicker while the player walks
+    private static string Jumble(string line, float clarity)
+    {
+        if (string.IsNullOrEmpty(line)) return line;
+
+        var letters = line.ToCharArray();
+        for (int i = 0; i < letters.Length; i++)
+        {
+            if (!char.IsLetterOrDigit(letters[i])) continue;
+
+            float keep = Mathf.Abs(Mathf.Sin((i + 1) * 12.9898f + line.Length * 78.233f) * 43758.5453f) % 1f;
+            if (keep < clarity) continue;
+
+            char mumble = Mumble[(i * 7 + line.Length) % Mumble.Length];
+            letters[i] = char.IsUpper(letters[i]) ? char.ToUpperInvariant(mumble) : mumble;
+        }
+        return new string(letters);
     }
 
     // So the new dialogue marker can make way for the speech bubble
@@ -306,7 +364,7 @@ public class OverheardConversation : MonoBehaviour
         waitLength = seconds;
         for (waitElapsed = 0f; waitElapsed < seconds;)
         {
-            if (!noticed && (dialogue == null || !dialogue.IsTalking)) waitElapsed += Time.deltaTime;
+            if (!noticed && !unwatched && (dialogue == null || !dialogue.IsTalking)) waitElapsed += Time.deltaTime;
             yield return null;
         }
     }

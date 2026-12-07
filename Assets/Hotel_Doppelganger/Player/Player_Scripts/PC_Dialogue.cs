@@ -80,6 +80,8 @@ public class PlayerDialogue : MonoBehaviour
     private const float WrappedLineSpacing = 1.2f;
     private const float RevealWallPadding = 0.25f;
     private const float ScreenMargin = 32f;
+    private const float ShownItemSize = 110f;
+    private const float ShownItemFade = 6f;
     private const float PortraitBumpSize = 0.03f;
     private const float PortraitBumpFade = 6f;
     private const float PortraitBreathSpeed = 1.6f;
@@ -322,6 +324,11 @@ public class PlayerDialogue : MonoBehaviour
     private RectTransform portraitLayer;
     private Image portraitShadeImage;
     private Image portraitImage;
+    private CanvasGroup shownItemCard;
+    private Image shownItemPicture;
+    private RawImage shownItemModel;
+    private Text shownItemName;
+    private readonly ItemPreview shownItemPreview = new ItemPreview();
     private RectTransform boxes;
     private Image dialogueBox;
     private VerticalLayoutGroup boxLayout;
@@ -450,6 +457,7 @@ public class PlayerDialogue : MonoBehaviour
 
     private void OnDestroy()
     {
+        shownItemPreview.Hide();
         RestoreNpcSprite();
         RestoreFadedSprite();
         if (blurVolume != null) blurVolume.weight = 0f;
@@ -487,7 +495,38 @@ public class PlayerDialogue : MonoBehaviour
         UpdateCamera();
         if (IsTalking) UpdateNpcSprite();
         UpdatePortrait();
+        UpdateShownItem();
         UpdateMarkers();
+    }
+
+    // A small reminder of what was just shown, beside the dialogue box, for as long as the talk is about it
+    private void UpdateShownItem()
+    {
+        Grabbable item = IsTalking && npc != null ? npc.ShownItem : null;
+        bool show = item != null && node != null && node.id != npc.startNode;
+
+        // Its picture, or a slowly turning view of its model if it has none, or just its name
+        if (show)
+        {
+            bool hasPicture = item.itemPicture != null;
+            shownItemPicture.sprite = item.itemPicture;
+            shownItemPicture.gameObject.SetActive(hasPicture);
+
+            if (hasPicture) shownItemPreview.Hide();
+            else shownItemPreview.Show(item, boxColor);
+            shownItemModel.texture = shownItemPreview.Texture;
+            shownItemModel.gameObject.SetActive(!hasPicture && shownItemPreview.Texture != null);
+
+            shownItemName.text = item.DisplayName;
+            shownItemName.gameObject.SetActive(!hasPicture && shownItemPreview.Texture == null);
+        }
+        shownItemPreview.Update(Time.unscaledDeltaTime);
+
+        float target = show ? 1f : 0f;
+        shownItemCard.alpha = Mathf.MoveTowards(shownItemCard.alpha, target, ShownItemFade * Time.unscaledDeltaTime);
+        bool visible = shownItemCard.alpha > 0f;
+        if (shownItemCard.gameObject.activeSelf != visible) shownItemCard.gameObject.SetActive(visible);
+        if (!visible) shownItemPreview.Hide();
     }
 
     public void EndConversation()
@@ -1572,6 +1611,7 @@ public class PlayerDialogue : MonoBehaviour
         dialogueRoot = dialogueRect.gameObject;
 
         BuildBoxes(dialogueRect);
+        BuildShownItem(root);
 
         lineText = RuntimeUI.CreateText("Line", logColumn, font, lineSize, lineColor, TextAnchor.UpperLeft, shadowColor, out lineShadow);
         lineText.supportRichText = true;
@@ -1579,6 +1619,41 @@ public class PlayerDialogue : MonoBehaviour
 
         highlightTag = TypedLine.ColorTag(highlightColor);
         dialogueRoot.SetActive(false);
+    }
+
+    // A square in the top corner, just left of the dialogue box
+    private void BuildShownItem(Transform parent)
+    {
+        Image card = RuntimeUI.CreateImage("Shown Item", parent, boxColor);
+        RectTransform rect = card.rectTransform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one;
+        rect.sizeDelta = new Vector2(ShownItemSize, ShownItemSize);
+        rect.anchoredPosition = new Vector2(-(panelWidth + ScreenMargin * 1.5f), -ScreenMargin);
+        card.gameObject.AddComponent<Outline>().effectColor = borderColor;
+        shownItemCard = card.gameObject.AddComponent<CanvasGroup>();
+        shownItemCard.alpha = 0f;
+        shownItemCard.blocksRaycasts = false;
+
+        shownItemPicture = RuntimeUI.CreateImage("Picture", rect, Color.white);
+        shownItemPicture.preserveAspect = true;
+        Inset(shownItemPicture.rectTransform);
+
+        shownItemModel = RuntimeUI.CreateRect("Model", rect).gameObject.AddComponent<RawImage>();
+        shownItemModel.raycastTarget = false;
+        Inset(shownItemModel.rectTransform);
+
+        // Only when there's nothing to picture
+        shownItemName = RuntimeUI.CreateText("Name", rect, font, 18, lineColor, TextAnchor.MiddleCenter, shadowColor, out _);
+        Inset(shownItemName.rectTransform);
+
+        card.gameObject.SetActive(false);
+    }
+
+    private static void Inset(RectTransform rect)
+    {
+        RuntimeUI.Stretch(rect);
+        rect.offsetMin = new Vector2(6f, 6f);
+        rect.offsetMax = new Vector2(-6f, -6f);
     }
 
     private void BuildPortrait(Transform parent)

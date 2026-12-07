@@ -10362,8 +10362,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 28.49262, y: -2.297, z: 0.645}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2063572670}
   m_Father: {fileID: 1928903803}
@@ -12041,6 +12041,7 @@ MonoBehaviour:
   startMode: 0
   startDelay: 0
   hearingRange: 30
+  blurReach: 2.5
   quietDistance: 0
   loop: 0
   loopPause: 8
@@ -12050,6 +12051,9 @@ MonoBehaviour:
   soundVolume: 1
   eventsOnce: 0
   needEveryLine: 0
+  needNear: 0
+  needWatching: 0
+  watchAngle: 40
   showProgress: 1
   progressColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   onHeard:
@@ -19633,6 +19637,7 @@ MonoBehaviour:
   startMode: 0
   startDelay: 0
   hearingRange: 6
+  blurReach: 2.5
   quietDistance: 0
   loop: 1
   loopPause: 2
@@ -19641,7 +19646,10 @@ MonoBehaviour:
   hopHeight: 0.12
   soundVolume: 1
   eventsOnce: 1
-  needEveryLine: 0
+  needEveryLine: 1
+  needNear: 1
+  needWatching: 1
+  watchAngle: 40
   showProgress: 1
   progressColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   onHeard:
@@ -40658,6 +40666,7 @@ MonoBehaviour:
   startMode: 0
   startDelay: 0
   hearingRange: 6
+  blurReach: 2.5
   quietDistance: 6
   loop: 1
   loopPause: 2
@@ -40667,6 +40676,9 @@ MonoBehaviour:
   soundVolume: 1
   eventsOnce: 1
   needEveryLine: 1
+  needNear: 0
+  needWatching: 0
+  watchAngle: 40
   showProgress: 1
   progressColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   onHeard:
@@ -54711,6 +54723,7 @@ MonoBehaviour:
   startMode: 0
   startDelay: 0
   hearingRange: 10
+  blurReach: 2.5
   quietDistance: 0
   loop: 1
   loopPause: 1
@@ -54720,6 +54733,9 @@ MonoBehaviour:
   soundVolume: 1
   eventsOnce: 0
   needEveryLine: 0
+  needNear: 0
+  needWatching: 0
+  watchAngle: 40
   showProgress: 1
   progressColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   onHeard:
@@ -54916,11 +54932,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 31.330692
+      value: 28.83069
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.8386698
+      value: 0.153
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
       propertyPath: m_LocalPosition.z
@@ -54928,23 +54944,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -54999,7 +55015,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FloatingBottle
   route: []
   wanderRadius: 4
-  height: 1.1
+  height: 2
   speed: 1
   bob: 0.06
   sway: 12
@@ -57997,6 +58013,7 @@ MonoBehaviour:
   startMode: 0
   startDelay: 0
   hearingRange: 30
+  blurReach: 2.5
   quietDistance: 0
   loop: 0
   loopPause: 8
@@ -58006,6 +58023,9 @@ MonoBehaviour:
   soundVolume: 1
   eventsOnce: 0
   needEveryLine: 0
+  needNear: 0
+  needWatching: 0
+  watchAngle: 40
   showProgress: 1
   progressColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   onHeard:

@@ -1,12 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.Events;
 using Random = UnityEngine.Random;
 
 // Something carried around the room by an invisible hand, e.g. Carmela's floating wine bottle. Start it from any
 // UnityEvent and it rises and drifts about at about the height someone would carry it. The moment the player looks
 // straight at it, it drops. While the lights are out it keeps going, since nobody can see it properly. The player
-// can't pick it up: it's held still whenever it isn't floating or falling
+// can't pick it up: it's held still whenever it isn't floating or falling. It goes around furniture the way a
+// person carrying it would, following the NPCs' NavMesh
 [AddComponentMenu("Game/Objects/Floating Bottle")]
 [DisallowMultipleComponent]
 public class FloatingBottle : MonoBehaviour
@@ -24,6 +26,9 @@ public class FloatingBottle : MonoBehaviour
     private const float TurnSpeed = 2f;
     private const float SettleSpeed = 0.05f;
     private const float SettleTime = 0.5f;
+    private const float NavMeshReach = 2f;
+    private const float BumpRadius = 0.12f;
+    private const int MaxGoalTries = 8;
 
     [Header("Floating")]
     // Visited in order and looped. Leave empty to wander around where it starts
@@ -74,6 +79,9 @@ public class FloatingBottle : MonoBehaviour
     private PlayerDialogue dialogue;
     private Vector3 home;
     private Vector3 goal;
+    private readonly List<Vector3> corners = new List<Vector3>();
+    private int cornerIndex;
+    private NavMeshPath path;
     private float bobTime;
     private int routeIndex;
     private int drops;
@@ -90,6 +98,7 @@ public class FloatingBottle : MonoBehaviour
         if (player == null) player = FindAnyObjectByType<FirstPersonController>();
         dialogue = FindAnyObjectByType<PlayerDialogue>();
         home = transform.position;
+        path = new NavMeshPath();
         Hold();
     }
 
@@ -174,7 +183,7 @@ public class FloatingBottle : MonoBehaviour
         transform.position = Vector3.MoveTowards(transform.position, goal, RiseSpeed * Time.deltaTime);
         if (Vector3.Distance(transform.position, goal) > ArriveDistance) return;
 
-        goal = NextGoal();
+        PlanRoute();
         state = State.Drifting;
     }
 
@@ -183,6 +192,13 @@ public class FloatingBottle : MonoBehaviour
     {
         Vector3 position = transform.position;
         Vector3 step = Vector3.MoveTowards(new Vector3(position.x, goal.y, position.z), goal, speed * Time.deltaTime);
+
+        // Something in the way after all: turn and head somewhere else
+        if (Blocked(position, step))
+        {
+            PlanRoute();
+            return;
+        }
         step.y = goal.y + Mathf.Sin(bobTime * 2.2f) * bob;
         Vector3 moved = step - position;
         transform.position = step;
@@ -196,8 +212,36 @@ public class FloatingBottle : MonoBehaviour
         }
 
         Vector3 flat = new Vector3(step.x - goal.x, 0f, step.z - goal.z);
-        if (flat.magnitude <= ArriveDistance) goal = NextGoal();
+        if (flat.magnitude > ArriveDistance) return;
+
+        // Next bend in the path, or somewhere new once it's there
+        cornerIndex++;
+        if (cornerIndex < corners.Count) goal = corners[cornerIndex];
+        else PlanRoute();
     }
+
+    // Picks the next spot and a way there around the furniture, at carrying height
+    private void PlanRoute()
+    {
+        corners.Clear();
+        cornerIndex = 0;
+
+        for (int attempt = 0; attempt < MaxGoalTries && corners.Count == 0; attempt++)
+        {
+            Vector3 destination = NextGoal();
+            if (!NavMesh.SamplePosition(Floor(transform.position), out NavMeshHit from, NavMeshReach, NavMesh.AllAreas)) break;
+            if (!NavMesh.SamplePosition(Floor(destination), out NavMeshHit to, NavMeshReach, NavMesh.AllAreas)) continue;
+            if (!NavMesh.CalculatePath(from.position, to.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) continue;
+
+            foreach (Vector3 corner in path.corners) corners.Add(corner + Vector3.up * height);
+        }
+
+        // No NavMesh nearby: straight there, as before
+        if (corners.Count == 0) corners.Add(NextGoal());
+        goal = corners[0];
+    }
+
+    private Vector3 Floor(Vector3 point) => FloatPoint(point) - Vector3.up * height;
 
     private Vector3 NextGoal()
     {
@@ -225,6 +269,22 @@ public class FloatingBottle : MonoBehaviour
             break;
         }
         return new Vector3(spot.x, floor + height, spot.z);
+    }
+
+    private bool Blocked(Vector3 from, Vector3 to)
+    {
+        Vector3 move = to - from;
+        float distance = move.magnitude;
+        if (distance < 0.0001f) return false;
+
+        foreach (RaycastHit hit in Physics.SphereCastAll(from, BumpRadius, move / distance, distance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        {
+            if (hit.transform.IsChildOf(transform) || hit.distance <= 0f) continue;
+            if (player != null && hit.transform.IsChildOf(player.transform)) continue;
+            if (hit.collider.GetComponentInParent<NPCPatrol>() != null) continue;
+            return true;
+        }
+        return false;
     }
 
     private bool CanDrop()

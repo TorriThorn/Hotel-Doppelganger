@@ -97,7 +97,6 @@ public class Journal : MonoBehaviour
     private const string PresentAnywayText = "Present Anyway";
     private const string UsedSuffix = "  (used)";
     private const string TakeOutButtonText = "Take Out";
-    private const string InspectButtonText = "Inspect";
     private const string CombineButtonText = "Combine";
     private const string CancelText = "Cancel";
     private const float PictureHeight = 260f;
@@ -224,7 +223,6 @@ public class Journal : MonoBehaviour
     private MenuList bestiaryList;
     private MenuList actionList;
     private MenuItem actionButton;
-    private MenuItem inspectButton;
     private MenuItem combineButton;
     private MenuList combineList;
     private GameObject combineRoot;
@@ -232,8 +230,6 @@ public class Journal : MonoBehaviour
     private Text combineTitle;
     private RectTransform combineColumn;
     private readonly List<Grabbable> partners = new List<Grabbable>();
-    private ItemInspector inspector;
-    private bool selectedCanInspect;
     private ObjectGrabber grabber;
     private Rigidbody lastHeld;
     private Grabbable newestItem;
@@ -354,8 +350,6 @@ public class Journal : MonoBehaviour
         }
         if (isOpen) Time.timeScale = previousTimeScale;
         presentCallback = null;
-        // Only if it was open; when the scene unloads, its screen may already be gone
-        if (inspector != null && inspector.IsOpen) inspector.Close();
         if (canvas != null) Destroy(canvas.gameObject);
     }
 
@@ -507,14 +501,7 @@ public class Journal : MonoBehaviour
         // The click that opened it (e.g. on a dialogue choice) shouldn't also count as a click outside
         if (Time.frameCount == openedFrame) return;
 
-        // The inspect view sits over the journal and takes the input until it's closed
         Mouse mouse = Mouse.current;
-        if (inspector.IsOpen)
-        {
-            if (keyboard[openKey].wasPressedThisFrame) inspector.Close();
-            else inspector.Update(mouse);
-            return;
-        }
 
         // So does the combine menu: pick a partner, or click outside or press J to cancel
         if (combineRoot.activeSelf)
@@ -546,19 +533,17 @@ public class Journal : MonoBehaviour
         UpdateActionButtons(mouse);
     }
 
-    // The buttons under an item's page: Inspect for anything with a model, Combine when something in the
-    // inventory fits with it, then Take Out for something put away. While presenting, only Present shows
+    // The buttons under an item's page: Combine when something in the inventory fits with it, then Take Out for
+    // something put away. While presenting, only Present shows
     private void UpdateActionButtons(Mouse mouse)
     {
-        bool showInspect = tab == Tab.Items && !presenting && selectedCanInspect;
         bool showCombine = tab == Tab.Items && !presenting && partners.Count > 0;
         bool showAction = ActionLabel(SelectedItem) != null;
 
-        bool changed = SetShown(inspectButton, showInspect);
-        changed |= SetShown(combineButton, showCombine);
+        bool changed = SetShown(combineButton, showCombine);
         changed |= SetShown(actionButton, showAction);
         if (changed) actionList.MarkDirty();
-        if (!showInspect && !showCombine && !showAction) return;
+        if (!showCombine && !showAction) return;
 
         if (mouse != null) actionList.HandleInput(mouse);
         actionList.Refresh();
@@ -772,7 +757,6 @@ public class Journal : MonoBehaviour
     // Closes without touching the cursor or controls, since the conversation underneath still has them
     private void FinishPresenting(Grabbable picked)
     {
-        inspector.Close();
         CloseCombine();
         presenting = false;
         isOpen = false;
@@ -854,7 +838,6 @@ public class Journal : MonoBehaviour
 
     private void Close()
     {
-        inspector.Close();
         CloseCombine();
         isOpen = false;
         panel.SetActive(false);
@@ -880,7 +863,6 @@ public class Journal : MonoBehaviour
     {
         shownIndex = index;
         warnedItem = null;
-        selectedCanInspect = false;
         partners.Clear();
         pageScroll.Reset();
         actionList.MarkDirty();
@@ -917,7 +899,6 @@ public class Journal : MonoBehaviour
                 thought = string.IsNullOrWhiteSpace(thought) ? conclusion : thought + "\n\n" + conclusion;
         }
 
-        selectedCanInspect = ItemInspector.CanInspect(item);
         FindPartners(item);
         SetPage(item.DisplayName, body, ThoughtHeading, thought, item.itemPicture);
     }
@@ -1114,9 +1095,7 @@ public class Journal : MonoBehaviour
         usedWarning.fontStyle = FontStyle.Bold;
         usedWarning.gameObject.SetActive(false);
 
-        // Inspect, Combine, then Present or Take Out, under an item's page
-        inspectButton = actionList.AddButton(page, () => InspectButtonText, () => inspector.Open(SelectedItem));
-        inspectButton.Back.gameObject.SetActive(false);
+        // Combine, then Present or Take Out, under an item's page
         combineButton = actionList.AddButton(page, () => CombineButtonText, OpenCombine);
         combineButton.Back.gameObject.SetActive(false);
         actionButton = actionList.AddButton(page, () => ActionLabel(SelectedItem) ?? string.Empty, PressActionButton);
@@ -1142,9 +1121,6 @@ public class Journal : MonoBehaviour
         toastRect.sizeDelta = new Vector2(700f, 40f);
         toast = toastText.gameObject.AddComponent<CanvasGroup>();
         toast.alpha = 0f;
-
-        // Built last so it draws over everything else in the journal
-        inspector = new ItemInspector(canvas.transform, font);
 
         ApplyLook();
         panel.SetActive(false);
@@ -1223,8 +1199,6 @@ public class Journal : MonoBehaviour
 
         // The inspect view's backdrop is the box color, a touch lighter so dark items still stand out
         Color boxShade = match ? dialogue.BoxColor : boxColor;
-        Color inspectBackdrop = Color.Lerp(new Color(boxShade.r, boxShade.g, boxShade.b), Color.white, 0.07f);
-        inspector.ApplyLook(activeFont, line, label, style.Shadow, inspectBackdrop, highlightTag);
         foreach (Shadow shadow in shadows) shadow.effectColor = style.Shadow;
         foreach (Text text in new[] { itemsTabText, peopleTabText, bestiaryTabText, pageTitle, pageBody, thoughtLabel, pageThought, footerText, toastText, holdHint }) text.font = activeFont;
 
