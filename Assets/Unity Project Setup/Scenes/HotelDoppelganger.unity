@@ -2405,6 +2405,18 @@ MonoBehaviour:
           m_StringArgument: separate
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1695809192}
+        m_TargetAssemblyTypeName: FloatingBottle, Assembly-CSharp
+        m_MethodName: StartFloating
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &75275407
 GameObject:
   m_ObjectHideFlags: 0
@@ -4738,12 +4750,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 151105567}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -22.50395, y: -4.17917, z: 21.94394}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2051500949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &151105570
 MonoBehaviour:
@@ -11937,12 +11949,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 454934306}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -22.50395, y: -4.17917, z: 21.94394}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2051500949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &456937567
 GameObject:
@@ -19409,6 +19421,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1167772084}
+  - {fileID: 1695809197}
   - {fileID: 1128950937}
   - {fileID: 1012264496}
   - {fileID: 991917492}
@@ -40799,12 +40812,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1161437051}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -22.50395, y: -4.17917, z: 21.94394}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2051500949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1167772082
 GameObject:
@@ -51034,12 +51047,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1422465695}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -22.50395, y: -4.17917, z: 21.94394}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2051500949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1446377514
 PrefabInstance:
@@ -52036,12 +52049,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1562300742}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -22.50395, y: -4.17917, z: 21.94394}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2051500949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1591532117
 GameObject:
@@ -52395,12 +52408,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1624568057}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -22.50395, y: -4.17917, z: 21.94394}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2051500949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1643741209
 GameObject:
@@ -54881,6 +54894,181 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1540978630}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1695809190
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 692486165}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5000001
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5000001
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5000001
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 31.330692
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.8386698
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 6.7315617
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 260c2ae37931c59449c3121e4f7da342, type: 2}
+    - target: {fileID: 919132149155446097, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      propertyPath: m_Name
+      value: Floating_Wine_Bottle
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1695809194}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1695809193}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1695809192}
+  m_SourcePrefab: {fileID: 100100000, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+--- !u!1 &1695809191 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+  m_PrefabInstance: {fileID: 1695809190}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1695809192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695809191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdf3269150649b64386f35226bc3c73d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloatingBottle
+  route: []
+  wanderRadius: 4
+  height: 1.1
+  speed: 1
+  bob: 0.06
+  sway: 12
+  lookAngle: 4
+  lookDistance: 15
+  dropsInTheDark: 0
+  dropThoughts:
+  - What the?
+  - Again?
+  onStartedFloating:
+    m_PersistentCalls:
+      m_Calls: []
+  onDropped:
+    m_PersistentCalls:
+      m_Calls: []
+  player: {fileID: 0}
+--- !u!54 &1695809193
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695809191}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!65 &1695809194
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695809191}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.09412259, y: 0.34768036, z: 0.091762796}
+  m_Center: {x: -0.0000000018626451, y: 0.17384018, z: -0.000000020489097}
+--- !u!4 &1695809197 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+  m_PrefabInstance: {fileID: 1695809190}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1707837708
 GameObject:
   m_ObjectHideFlags: 0
@@ -60182,7 +60370,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1818163084}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1f5283579cd0e154eb8ee93c46e08f23, type: 3}
+  m_Script: {fileID: 11500000, guid: 27f03034f68ed0045a21fc5ba35e7391, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChapterSkip
   chapters:
@@ -60191,14 +60379,131 @@ MonoBehaviour:
     onReached:
       m_PersistentCalls:
         m_Calls: []
+    onSettled:
+      m_PersistentCalls:
+        m_Calls: []
   - name: Fish Scale Sequence
     playerSpot: {fileID: 0}
     onReached:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1299698502}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: SetStartNode
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: l1_start
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 204179138}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: SetStartNode
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: l1_start
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 413268095}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: SetStartNode
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: l1_start
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 75275410}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: SetStartNode
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: l1_start
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 2061500260}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: SetStartNode
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: l1_start
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1983400528}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: SetStartNode
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: l1_start
+            m_BoolArgument: 0
+          m_CallState: 2
+    onSettled:
       m_PersistentCalls:
         m_Calls: []
   - name: Sardine Tin Sequence
     playerSpot: {fileID: 0}
     onReached:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2061500263}
+          m_TargetAssemblyTypeName: NPCPatrol, Assembly-CSharp
+          m_MethodName: WarpTo
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 1171082865}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 75275412}
+          m_TargetAssemblyTypeName: NPCPatrol, Assembly-CSharp
+          m_MethodName: WarpTo
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 273939249}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 467496550}
+          m_TargetAssemblyTypeName: ItemTheft, Assembly-CSharp
+          m_MethodName: Steal
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    onSettled:
       m_PersistentCalls:
         m_Calls: []
   - name: Blackout (Zain's panic)
@@ -60224,7 +60529,34 @@ MonoBehaviour:
           m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 75275412}
+          m_TargetAssemblyTypeName: NPCPatrol, Assembly-CSharp
+          m_MethodName: WarpTo
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 1901555282}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    onSettled:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1012264501}
+          m_TargetAssemblyTypeName: Clue, Assembly-CSharp
+          m_MethodName: MarkFound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
@@ -60234,12 +60566,111 @@ MonoBehaviour:
     playerSpot: {fileID: 0}
     onReached:
       m_PersistentCalls:
-        m_Calls: []
+        m_Calls:
+        - m_Target: {fileID: 413268097}
+          m_TargetAssemblyTypeName: NPCPatrol, Assembly-CSharp
+          m_MethodName: WarpTo
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 421549901}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1299698505}
+          m_TargetAssemblyTypeName: NPCPatrol, Assembly-CSharp
+          m_MethodName: WarpTo
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 8533732}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 413268095}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: SetStartNode
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: after_chase
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1299698502}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: SetStartNode
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: after_chase
+            m_BoolArgument: 0
+          m_CallState: 2
+    onSettled:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 71713019}
+          m_TargetAssemblyTypeName: LightFlicker, Assembly-CSharp
+          m_MethodName: Restore
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1158951368}
+          m_TargetAssemblyTypeName: OverheardConversation, Assembly-CSharp
+          m_MethodName: Stop
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 459926238}
+          m_TargetAssemblyTypeName: OverheardConversation, Assembly-CSharp
+          m_MethodName: Stop
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
   - name: Carmela's Accusation And The Merman
     playerSpot: {fileID: 0}
     onReached:
       m_PersistentCalls:
         m_Calls:
+        - m_Target: {fileID: 467496550}
+          m_TargetAssemblyTypeName: ItemTheft, Assembly-CSharp
+          m_MethodName: DropAt
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 1690705978}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
         - m_Target: {fileID: 183165696}
           m_TargetAssemblyTypeName: Journal, Assembly-CSharp
           m_MethodName: AddItem
@@ -60258,7 +60689,7 @@ MonoBehaviour:
           m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
@@ -60270,7 +60701,7 @@ MonoBehaviour:
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
@@ -60282,7 +60713,7 @@ MonoBehaviour:
           m_Mode: 5
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: l1_start
@@ -60294,12 +60725,51 @@ MonoBehaviour:
           m_Mode: 5
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: accuse_carmela
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 2061500263}
+          m_TargetAssemblyTypeName: NPCPatrol, Assembly-CSharp
+          m_MethodName: WarpTo
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 2052665906}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 413268095}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: SetStartNode
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: l1_start
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1299698502}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: SetStartNode
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: l1_start
+            m_BoolArgument: 0
+          m_CallState: 2
+    onSettled:
+      m_PersistentCalls:
+        m_Calls: []
   - name: Getting The Tool
     playerSpot: {fileID: 0}
     onReached:
@@ -60311,7 +60781,7 @@ MonoBehaviour:
           m_Mode: 5
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: accuse_merman
@@ -60323,12 +60793,15 @@ MonoBehaviour:
           m_Mode: 5
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: call_fire
             m_BoolArgument: 0
           m_CallState: 2
+    onSettled:
+      m_PersistentCalls:
+        m_Calls: []
   - name: Murray's Reveal
     playerSpot: {fileID: 0}
     onReached:
@@ -60346,25 +60819,13 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-        - m_Target: {fileID: 1798094018}
-          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_MethodName: SetActive
-          m_Mode: 6
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
         - m_Target: {fileID: 1299698502}
           m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
           m_MethodName: UnlockChoice
           m_Mode: 5
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: same_powder
@@ -60376,14 +60837,54 @@ MonoBehaviour:
           m_Mode: 5
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: distract
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 75275412}
+          m_TargetAssemblyTypeName: NPCPatrol, Assembly-CSharp
+          m_MethodName: WarpTo
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 2067647254}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 75275410}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: SetStartNode
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: l1_start
+            m_BoolArgument: 0
+          m_CallState: 2
+    onSettled:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1659396454}
+          m_TargetAssemblyTypeName: OverheardConversation, Assembly-CSharp
+          m_MethodName: Stop
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
   editorOnly: 1
   needShift: 0
+  settleTime: 0.5
   menu: {fileID: 0}
   intro: {fileID: 0}
   player: {fileID: 0}
@@ -60395,8 +60896,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1818163084}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15.78683, y: 2.34133, z: -22.37498}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 15.786829, y: 2.34133, z: -22.374985}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -65618,6 +66119,43 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.022976115, y: 0.028579582, z: 0.020177893}
   m_Center: {x: -0.0004414787, y: 0.01529845, z: 0.00007012407}
+--- !u!1 &2051500948
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2051500949}
+  m_Layer: 0
+  m_Name: 5_Accusations
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2051500949
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2051500948}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 22.50395, y: 4.17917, z: -21.94394}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1624568059}
+  - {fileID: 1562300744}
+  - {fileID: 151105569}
+  - {fileID: 1161437053}
+  - {fileID: 1422465697}
+  - {fileID: 454934308}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2052665905
 GameObject:
   m_ObjectHideFlags: 0
@@ -66488,6 +67026,18 @@ MonoBehaviour:
         - m_Target: {fileID: 739034828}
           m_TargetAssemblyTypeName: OverheardConversation, Assembly-CSharp
           m_MethodName: Stop
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1695809192}
+          m_TargetAssemblyTypeName: FloatingBottle, Assembly-CSharp
+          m_MethodName: StartFloating
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -67415,10 +67965,5 @@ SceneRoots:
   - {fileID: 1735961741}
   - {fileID: 412463559}
   - {fileID: 70705105}
-  - {fileID: 1624568059}
-  - {fileID: 1562300744}
+  - {fileID: 2051500949}
   - {fileID: 1818163086}
-  - {fileID: 151105569}
-  - {fileID: 1161437053}
-  - {fileID: 1422465697}
-  - {fileID: 454934308}

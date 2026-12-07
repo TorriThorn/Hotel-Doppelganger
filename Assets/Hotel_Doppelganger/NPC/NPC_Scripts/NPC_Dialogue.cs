@@ -470,6 +470,25 @@ public class NPCDialogue : MonoBehaviour
         ids.Add((entry.unlockId ?? string.Empty).Trim());
     }
 
+    // Does whatever picking a choice does, without the conversation, e.g. for Chapter Skip to set off a sequence.
+    // "tin_panic" runs that node's first choice; "tin_panic:2" its second
+    public void RunChoiceEvents(string nodeAndChoice)
+    {
+        if (string.IsNullOrWhiteSpace(nodeAndChoice)) return;
+
+        string[] parts = nodeAndChoice.Split(':');
+        Node node = GetNode(parts[0]);
+        if (node == null || node.choices.Count == 0) return;
+
+        int index = 0;
+        if (parts.Length > 1 && int.TryParse(parts[1].Trim(), out int number)) index = Mathf.Clamp(number - 1, 0, node.choices.Count - 1);
+
+        Choice choice = node.choices[index];
+        MarkVisited(choice);
+        if (choice.greyAfterChosen) MarkChosen(choice);
+        choice.onChosen?.Invoke();
+    }
+
     // Done with, for now: every main reaction to it has been seen, and none it can get right now are left. A new
     // stage of reactions (e.g. once the scale has dried) makes it useful again until those are seen too
     public static bool IsUsedUp(Grabbable item)

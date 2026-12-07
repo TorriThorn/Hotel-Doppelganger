@@ -5,7 +5,8 @@ using Random = UnityEngine.Random;
 
 // Something carried around the room by an invisible hand, e.g. Carmela's floating wine bottle. Start it from any
 // UnityEvent and it rises and drifts about at about the height someone would carry it. The moment the player looks
-// straight at it, it drops. While the lights are out it keeps going, since nobody can see it properly
+// straight at it, it drops. While the lights are out it keeps going, since nobody can see it properly. The player
+// can't pick it up: it's held still whenever it isn't floating or falling
 [AddComponentMenu("Game/Objects/Floating Bottle")]
 [DisallowMultipleComponent]
 public class FloatingBottle : MonoBehaviour
@@ -21,6 +22,8 @@ public class FloatingBottle : MonoBehaviour
     private const float ArriveDistance = 0.15f;
     private const float FloorProbe = 3f;
     private const float TurnSpeed = 2f;
+    private const float SettleSpeed = 0.05f;
+    private const float SettleTime = 0.5f;
 
     [Header("Floating")]
     // Visited in order and looped. Leave empty to wander around where it starts
@@ -74,6 +77,8 @@ public class FloatingBottle : MonoBehaviour
     private float bobTime;
     private int routeIndex;
     private int drops;
+    private bool falling;
+    private float stillFor;
     private State state;
 
     public bool IsFloating => state != State.Resting;
@@ -85,11 +90,16 @@ public class FloatingBottle : MonoBehaviour
         if (player == null) player = FindAnyObjectByType<FirstPersonController>();
         dialogue = FindAnyObjectByType<PlayerDialogue>();
         home = transform.position;
+        Hold();
     }
 
     private void Update()
     {
-        if (state == State.Resting) return;
+        if (state == State.Resting)
+        {
+            if (falling) Settle();
+            return;
+        }
 
         bobTime += Time.deltaTime;
         if (state == State.Rising) Rise();
@@ -103,12 +113,7 @@ public class FloatingBottle : MonoBehaviour
     {
         if (state != State.Resting) return;
 
-        if (body != null)
-        {
-            body.isKinematic = true;
-            body.useGravity = false;
-        }
-
+        Hold();
         routeIndex = 0;
         goal = FloatPoint(transform.position);
         state = State.Rising;
@@ -143,6 +148,25 @@ public class FloatingBottle : MonoBehaviour
         body.isKinematic = false;
         body.useGravity = true;
         body.linearVelocity = Vector3.down * 0.5f;
+        falling = true;
+        stillFor = 0f;
+    }
+
+    // Once it's come to rest it's held there again, so the player can't carry it off
+    private void Settle()
+    {
+        stillFor = body.linearVelocity.magnitude < SettleSpeed ? stillFor + Time.deltaTime : 0f;
+        if (stillFor >= SettleTime) Hold();
+    }
+
+    // Kinematic bodies can't be grabbed
+    private void Hold()
+    {
+        falling = false;
+        if (body == null) return;
+
+        body.useGravity = false;
+        body.isKinematic = true;
     }
 
     private void Rise()

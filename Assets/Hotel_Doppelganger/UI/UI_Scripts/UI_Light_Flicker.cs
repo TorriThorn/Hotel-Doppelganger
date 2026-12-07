@@ -86,6 +86,9 @@ public class LightFlicker : MonoBehaviour
     // For things that behave differently in the dark, like eavesdropping
     public static bool AnyDim => dimCount > 0;
 
+    // Mid-flicker, before On Finished has run
+    public bool IsRunning => running;
+
     public bool IsDim { get; private set; }
 
     private void Awake()

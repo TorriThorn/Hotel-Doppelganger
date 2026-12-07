@@ -301,6 +301,15 @@ public class NPCPatrol : MonoBehaviour
         StopAtWaypoint(point);
     }
 
+    // Skips the rest of a walk to a stopping spot, e.g. when testing jumps straight to a chapter
+    public void ArriveNow()
+    {
+        if (target == null || isStopped || !stopOnArrival) return;
+
+        Vector3 spot = target.cached || target.point == null ? target.position : target.point.position;
+        Teleport(UsingAgent ? spot : Flatten(spot));
+    }
+
     // Walks toward a spot that can keep moving, e.g. near the player, and stands there on arrival.
     // Small changes are ignored so the NPC isn't constantly re-planning
     public void WalkTowards(Vector3 position)

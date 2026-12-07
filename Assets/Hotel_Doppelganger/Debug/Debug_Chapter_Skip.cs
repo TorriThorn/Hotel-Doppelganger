@@ -29,6 +29,11 @@ public class ChapterSkip : MonoBehaviour
         [DisplayAs("Set Up Since The Last Chapter")]
         public UnityEvent onReached = new UnityEvent();
 
+        // Runs once anything the rows above set going has played out, e.g. stopping a conversation that a light
+        // flicker starts when it ends
+        [DisplayAs("Then, Once Things Settle")]
+        public UnityEvent onSettled = new UnityEvent();
+
         public Chapter() { }
 
         public Chapter(string name) => this.name = name;
@@ -42,6 +47,7 @@ public class ChapterSkip : MonoBehaviour
     // Above everything, including the startup notice
     private const int SortingOrder = 500;
     private const float FadeTime = 0.4f;
+    private const float MaxSettleWait = 6f;
 
     private static RectOffset BoxPadding => new RectOffset(32, 32, 26, 22);
 
@@ -75,6 +81,10 @@ public class ChapterSkip : MonoBehaviour
     // On, the number keys only jump while Shift is held, in case a number key is used for something else
     [DisplayAs("Hold Shift")]
     [SerializeField] private bool needShift;
+
+    // Extra time with the screen black before Then, Once Things Settle runs. Light flickers are always waited for
+    [DisplayAs("Extra Settle Time (seconds)", Min = 0f)]
+    [SerializeField] private float settleTime = 0.5f;
 
     [Foldout("References (filled in automatically)")]
     [DisplayAs("Main Menu (optional)")]
@@ -244,17 +254,33 @@ public class ChapterSkip : MonoBehaviour
 
         if (intro != null)
         {
-            while (IntroCutscene.IsPlaying) yield return null;
+            for (float waited = 0f; IntroCutscene.IsPlaying && waited < MaxSettleWait; waited += Time.unscaledDeltaTime) yield return null;
             yield return null;
         }
 
+        // Nothing should still be paused by the menu or the intro
+        Time.timeScale = 1f;
+
+        // A row that breaks shouldn't leave the screen black, so its error waits until the fade back in
+        Exception failed = null;
         for (int i = 0; i <= target; i++)
         {
-            chapters[i].onReached?.Invoke();
+            failed = Run(chapters[i].onReached) ?? failed;
             if (chapters[i].playerSpot != null) MovePlayer(chapters[i].playerSpot);
         }
 
-        // A moment for NPCs sent to their spots to settle before the screen comes back
+        // Light flickers set off above finish first, since their On Finished often starts things, like a conversation
+        yield return new WaitForSecondsRealtime(settleTime);
+        for (float waited = 0f; AnyFlickerRunning() && waited < MaxSettleWait; waited += Time.unscaledDeltaTime) yield return null;
+        yield return null;
+        for (int i = 0; i <= target; i++) failed = Run(chapters[i].onSettled) ?? failed;
+
+        // Anyone sent walking somewhere is put straight there, a couple of times over in case one move leads to another
+        for (int pass = 0; pass < 3; pass++)
+        {
+            foreach (NPCPatrol walker in FindObjectsByType<NPCPatrol>(FindObjectsInactive.Exclude)) walker.ArriveNow();
+            yield return null;
+        }
         yield return new WaitForSecondsRealtime(0.2f);
         for (float time = 0f; time < FadeTime; time += Time.unscaledDeltaTime)
         {
@@ -263,6 +289,30 @@ public class ChapterSkip : MonoBehaviour
         }
         SetFade(0f);
         IsSkipping = false;
+
+        if (failed != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failed).Throw();
+    }
+
+    private static Exception Run(UnityEvent rows)
+    {
+        try
+        {
+            rows?.Invoke();
+            return null;
+        }
+        catch (Exception error)
+        {
+            return error;
+        }
+    }
+
+    private static bool AnyFlickerRunning()
+    {
+        foreach (LightFlicker flicker in FindObjectsByType<LightFlicker>(FindObjectsInactive.Exclude))
+        {
+            if (flicker.IsRunning) return true;
+        }
+        return false;
     }
 
     private static void SetFade(float amount)
@@ -320,8 +370,9 @@ public class ChapterSkip : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    // Fills in the rows that only need items and dialogue ids: chapters 4, 6, 7 and 8. Chapters already holding rows
-    // are left alone. The rest depend on how the scene's own events are wired, so they're added by hand
+    // Fills in the rows that only need items and dialogue ids. Chapter 2 gets everyone onto their Level 1 lines,
+    // added to whatever is there already. Chapters 4, 6, 7 and 8 are only filled while still empty. The rest depend
+    // on how the scene's own events are wired, so they're added by hand
     [ContextMenu("Fill In Level 1 Rows")]
     private void FillInRows()
     {
@@ -332,6 +383,17 @@ public class ChapterSkip : MonoBehaviour
         Grabbable tin = FindItem("sardine");
         Grabbable scale = FindItem("scale");
         Grabbable powder = FindItem("powder");
+
+        // Level 0's lines give way to Level 1's once the investigation starts
+        if (chapters.Count > 1)
+        {
+            if (chapters[1].onReached == null) chapters[1].onReached = new UnityEvent();
+            foreach (NPCDialogue npc in FindObjectsByType<NPCDialogue>(FindObjectsInactive.Include))
+            {
+                if (!HasRow(chapters[1].onReached, npc, nameof(NPCDialogue.SetStartNode)))
+                    UnityEditor.Events.UnityEventTools.AddStringPersistentListener(chapters[1].onReached, npc.SetStartNode, LevelOneLines.StartNode);
+            }
+        }
 
         UnityEvent blackout = EmptyChapter(3);
         if (blackout != null) GiveItem(blackout, journal, tin);
@@ -368,6 +430,15 @@ public class ChapterSkip : MonoBehaviour
         }
 
         UnityEditor.EditorUtility.SetDirty(this);
+    }
+
+    private static bool HasRow(UnityEvent rows, UnityEngine.Object target, string method)
+    {
+        for (int i = 0; i < rows.GetPersistentEventCount(); i++)
+        {
+            if (rows.GetPersistentTarget(i) == target && rows.GetPersistentMethodName(i) == method) return true;
+        }
+        return false;
     }
 
     private UnityEvent EmptyChapter(int index)
