@@ -151,7 +151,9 @@ MonoBehaviour:
   menuMusic: {fileID: 8300000, guid: 8dd4a2d78a05d1c41b44dee22e8e55f2, type: 3}
   gameMusic: {fileID: 8300000, guid: dc7519c9136f6f64188d4d0bb7bc0b97, type: 3}
   volume: 0.3
-  fadeTime: 1
+  gameStartSound: {fileID: 8300000, guid: d76e862f8f714ea4b9d24a31c48d239a, type: 3}
+  gameStartVolume: 0.702
+  fadeTime: 0.5
 --- !u!4 &6805163
 Transform:
   m_ObjectHideFlags: 0
@@ -4014,6 +4016,7 @@ MonoBehaviour:
   canRotate: 1
   highlight: 1
   glowUntilFound: 1
+  pickUpSound: {fileID: 0}
   inventoryItem: 0
   itemName: 
   itemDescription: 
@@ -4572,6 +4575,7 @@ GameObject:
   - component: {fileID: 134421835}
   - component: {fileID: 134421837}
   - component: {fileID: 134421836}
+  - component: {fileID: 134421838}
   m_Layer: 0
   m_Name: James_Drones_Light_Flicker
   m_TagString: Untagged
@@ -4773,6 +4777,26 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &134421838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 134421834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 934ae6f0ac93b8449be0183feeba677c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlickerSound
+  sound: {fileID: 8300000, guid: b8986d13e88b6ab44ae534bde0937774, type: 3}
+  volume: 0.961
+  delay: 0
+  powerOffSound: {fileID: 8300000, guid: 12ca250a9c949094e8a33c9ec291ce42, type: 3}
+  powerOffVolume: 0.936
+  stopAtPowerOff: 1
+  powerOnSound: {fileID: 0}
+  powerOnVolume: 1
 --- !u!1 &151105567
 GameObject:
   m_ObjectHideFlags: 0
@@ -11453,7 +11477,7 @@ MonoBehaviour:
     profile: 
     effect: 0
     sound: {fileID: 8300000, guid: a721bdaf54bd8a048af1479d88e24c67, type: 3}
-    soundTurnDown: 0.95
+    soundTurnDown: 0.975
     loopSound: {fileID: 0}
     waitHere: 0
   - text: Who's the poor soul this time?
@@ -11663,7 +11687,7 @@ MonoBehaviour:
     profile: 
     effect: 1
     sound: {fileID: 8300000, guid: a721bdaf54bd8a048af1479d88e24c67, type: 3}
-    soundTurnDown: 0.95
+    soundTurnDown: 0.755
     loopSound: {fileID: 0}
     waitHere: 0
   - text: Trust no one, Salem.
@@ -12517,6 +12541,7 @@ MonoBehaviour:
   canRotate: 1
   highlight: 1
   glowUntilFound: 1
+  pickUpSound: {fileID: 0}
   inventoryItem: 1
   itemName: Weird Contraption
   itemDescription: A hand-cranked contraption with a big slit on top.
@@ -20160,6 +20185,9 @@ MonoBehaviour:
   reach: 5
   maxMass: 20
   toggleHold: 1
+  pickUpSound: {fileID: 8300000, guid: 73deceff41256fa4d83eb410c6d65910, type: 3}
+  dropSound: {fileID: 8300000, guid: a36705938b16206499e00a3fe752ef27, type: 3}
+  grabVolume: 0.7
   grabLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -20206,6 +20234,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   talkRange: 3
   showKeyPrompt: 1
+  choiceSound: {fileID: 8300000, guid: 68209dfd9660f8b4db7e01cc4cb51a2e, type: 3}
+  choiceVolume: 0.6
   presentOptionText: Show them something...
   presentLogText: (Shows {0}.)
   zoomToFace: 1
@@ -37462,6 +37492,7 @@ MonoBehaviour:
   canRotate: 1
   highlight: 1
   glowUntilFound: 1
+  pickUpSound: {fileID: 0}
   inventoryItem: 1
   itemName: Sardine Tin
   itemDescription: A sardine tin from the bar. No fish, just white powder.
@@ -40651,6 +40682,7 @@ MonoBehaviour:
   canRotate: 1
   highlight: 1
   glowUntilFound: 1
+  pickUpSound: {fileID: 0}
   inventoryItem: 0
   itemName: 
   itemDescription: 
@@ -45002,6 +45034,7 @@ MonoBehaviour:
   canRotate: 1
   highlight: 1
   glowUntilFound: 1
+  pickUpSound: {fileID: 0}
   inventoryItem: 0
   itemName: Scale Dust
   itemDescription: 
@@ -58460,6 +58493,7 @@ MonoBehaviour:
   canRotate: 1
   highlight: 1
   glowUntilFound: 1
+  pickUpSound: {fileID: 0}
   inventoryItem: 1
   itemName: Contraption With Powder
   itemDescription: The fish scale, ground down into a fine white powder.

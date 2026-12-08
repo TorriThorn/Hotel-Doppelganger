@@ -1,48 +1,84 @@
 using System.Collections;
 using UnityEngine;
 
-// Plays a sound when the Light Flicker on the same object starts flickering.
-// Add it next to a Light Flicker, drag in the sound, and set Wait Before Playing to the same number as the
-// Light Flicker's "Wait Before Flickering", so the sound and the lights start together.
+// Sounds for the Light Flicker on the same object:
+//   Flicker Sound plays when the lights start flickering
+//   Power Off Sound plays the moment every light goes out
+//   Power On Sound (optional) plays when the lights come back
+// Set Wait Before Playing to the same number as the Light Flicker's "Wait Before Flickering", so the
+// flicker sound and the lights start together.
 // It doesn't change the Light Flicker script itself, so it can't clash with anyone else's work on it
 [AddComponentMenu("Game/Audio/Light Flicker Sound")]
 [RequireComponent(typeof(LightFlicker))]
 public class LightFlickerSound : MonoBehaviour
 {
-    [DisplayAs("Sound")]
+    [Header("Flickering")]
+    [DisplayAs("Flicker Sound")]
     [SerializeField] private AudioClip sound;
 
-    [DisplayAs("Volume", Min = 0f, Max = 1f)]
+    [DisplayAs("Flicker Volume", Min = 0f, Max = 1f)]
     [SerializeField] private float volume = 1f;
 
     // Match the Light Flicker's "Wait Before Flickering"
     [DisplayAs("Wait Before Playing (seconds)", Min = 0f)]
     [SerializeField] private float delay;
 
-    // On, the sound cuts off when the lights come back. Off, it plays to the end
-    [DisplayAs("Stop When Flicker Ends")]
-    [SerializeField] private bool stopWhenDone;
+    [Header("Lights Out")]
+    [DisplayAs("Power Off Sound (optional)")]
+    [SerializeField] private AudioClip powerOffSound;
+
+    [DisplayAs("Power Off Volume", Min = 0f, Max = 1f)]
+    [SerializeField] private float powerOffVolume = 1f;
+
+    // On, the buzzing stops the moment the power cuts, which sounds more like a real outage
+    [DisplayAs("Stop Flicker Sound When Power Goes Off")]
+    [SerializeField] private bool stopAtPowerOff = true;
+
+    [Header("Lights Back On")]
+    [DisplayAs("Power On Sound (optional)")]
+    [SerializeField] private AudioClip powerOnSound;
+
+    [DisplayAs("Power On Volume", Min = 0f, Max = 1f)]
+    [SerializeField] private float powerOnVolume = 1f;
 
     private LightFlicker flicker;
-    private AudioSource source;
+    private AudioSource flickerAudio;
+    private AudioSource powerAudio;
     private bool wasRunning;
 
     private void Awake()
     {
         flicker = GetComponent<LightFlicker>();
 
-        source = gameObject.AddComponent<AudioSource>();
-        source.playOnAwake = false;
-        source.spatialBlend = 0f; // 2D, the whole room flickers so it's heard everywhere
+        // 2D, the whole room flickers so it's heard everywhere
+        flickerAudio = gameObject.AddComponent<AudioSource>();
+        flickerAudio.playOnAwake = false;
+        flickerAudio.spatialBlend = 0f;
+
+        powerAudio = gameObject.AddComponent<AudioSource>();
+        powerAudio.playOnAwake = false;
+        powerAudio.spatialBlend = 0f;
+    }
+
+    // Listens to the Light Flicker's own events, so the sounds land exactly when the lights change
+    private void OnEnable()
+    {
+        flicker.onDark.AddListener(PowerOff);
+        flicker.onFinished.AddListener(Finished);
+        flicker.onRestored.AddListener(PowerOn);
+    }
+
+    private void OnDisable()
+    {
+        flicker.onDark.RemoveListener(PowerOff);
+        flicker.onFinished.RemoveListener(Finished);
+        flicker.onRestored.RemoveListener(PowerOn);
     }
 
     private void Update()
     {
         bool running = flicker.IsRunning;
-
         if (running && !wasRunning && sound != null) StartCoroutine(PlayAfterDelay());
-        if (!running && wasRunning && stopWhenDone) source.Stop();
-
         wasRunning = running;
     }
 
@@ -51,8 +87,25 @@ public class LightFlickerSound : MonoBehaviour
         if (delay > 0f) yield return new WaitForSeconds(delay);
         if (!flicker.IsRunning) yield break;
 
-        source.clip = sound;
-        source.volume = volume;
-        source.Play();
+        flickerAudio.clip = sound;
+        flickerAudio.volume = volume;
+        flickerAudio.Play();
+    }
+
+    private void PowerOff()
+    {
+        if (stopAtPowerOff) flickerAudio.Stop();
+        if (powerOffSound != null) powerAudio.PlayOneShot(powerOffSound, powerOffVolume);
+    }
+
+    // When the flicker ends the lights are either back on, or stay dim until something restores them
+    private void Finished()
+    {
+        if (!flicker.IsDim) PowerOn();
+    }
+
+    private void PowerOn()
+    {
+        if (powerOnSound != null) powerAudio.PlayOneShot(powerOnSound, powerOnVolume);
     }
 }

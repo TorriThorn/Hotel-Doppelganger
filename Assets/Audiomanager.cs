@@ -18,11 +18,20 @@ public class Audiomanager : MonoBehaviour
     [DisplayAs("Volume", Min = 0f, Max = 1f)]
     [SerializeField] private float volume = 0.4f;
 
+    // Plays once as the intro ends and the player takes control, e.g. a door creak or a low hit
+    [Header("Game Start")]
+    [DisplayAs("Game Start Sound (optional)")]
+    [SerializeField] private AudioClip gameStartSound;
+
+    [DisplayAs("Game Start Sound Volume", Min = 0f, Max = 1f)]
+    [SerializeField] private float gameStartVolume = 1f;
+
     // How long the music takes to fade in or out, so it never starts or stops with a jolt
     [DisplayAs("Fade Time (seconds)", Min = 0f)]
     [SerializeField] private float fadeTime = 2f;
 
     private AudioSource source;
+    private AudioSource effects;
     private Coroutine fading;
     private bool introWasPlaying;
 
@@ -38,6 +47,10 @@ public class Audiomanager : MonoBehaviour
         source.loop = true;
         source.spatialBlend = 0f; // 2D, so it sounds the same wherever the player is
         source.volume = 0f;
+
+        effects = gameObject.AddComponent<AudioSource>();
+        effects.playOnAwake = false;
+        effects.spatialBlend = 0f;
     }
 
     private void Start()
@@ -50,7 +63,11 @@ public class Audiomanager : MonoBehaviour
     private void Update()
     {
         bool introPlaying = IntroCutscene.IsPlaying;
-        if (introWasPlaying && !introPlaying) PlayGameMusic();
+        if (introWasPlaying && !introPlaying)
+        {
+            PlayGameMusic();
+            if (gameStartSound != null) effects.PlayOneShot(gameStartSound, gameStartVolume);
+        }
         introWasPlaying = introPlaying;
     }
 

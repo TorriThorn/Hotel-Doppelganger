@@ -101,6 +101,15 @@ public class PlayerDialogue : MonoBehaviour
     [DisplayAs("Show \"Talk To\" Prompt")]
     [SerializeField] private bool showKeyPrompt = true;
 
+    // Plays whenever the player picks a reply, e.g. a soft click
+    [DisplayAs("Choice Click Sound (optional)")]
+    [SerializeField] private AudioClip choiceSound;
+
+    [DisplayAs("Choice Click Volume", Min = 0f, Max = 1f)]
+    [SerializeField] private float choiceVolume = 0.6f;
+
+    private AudioSource choiceAudio;
+
     [Foldout("Presenting Items")]
     [DisplayAs("Present Option Text")]
     [SerializeField] private string presentOptionText = "Show them something...";
@@ -913,8 +922,23 @@ public class PlayerDialogue : MonoBehaviour
         if (npc.addGoodbye) options.Add(new Option(OptionKind.Goodbye, -1, false));
     }
 
+    // 2D, so it sounds the same wherever the player is standing
+    private void PlayChoiceSound()
+    {
+        if (choiceSound == null) return;
+        if (choiceAudio == null)
+        {
+            choiceAudio = gameObject.AddComponent<AudioSource>();
+            choiceAudio.playOnAwake = false;
+            choiceAudio.spatialBlend = 0f;
+        }
+        choiceAudio.PlayOneShot(choiceSound, choiceVolume);
+    }
+
     private void Choose(Option option)
     {
+        PlayChoiceSound();
+
         if (option.Kind == OptionKind.Present)
         {
             Journal.Get().OpenToPresent(Present);
