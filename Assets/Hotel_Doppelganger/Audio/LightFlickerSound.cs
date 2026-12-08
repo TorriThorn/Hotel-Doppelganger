@@ -5,6 +5,7 @@ using UnityEngine;
 //   Flicker Sound plays when the lights start flickering
 //   Power Off Sound plays the moment every light goes out
 //   Power On Sound (optional) plays when the lights come back
+//   Voice-Over (optional) plays as Salem's thought appears afterwards
 // Set Wait Before Playing to the same number as the Light Flicker's "Wait Before Flickering", so the
 // flicker sound and the lights start together.
 // It doesn't change the Light Flicker script itself, so it can't clash with anyone else's work on it
@@ -40,6 +41,18 @@ public class LightFlickerSound : MonoBehaviour
 
     [DisplayAs("Power On Volume", Min = 0f, Max = 1f)]
     [SerializeField] private float powerOnVolume = 1f;
+
+    // Salem saying his thought out loud, e.g. "It's going to be an interesting night."
+    [Header("Salem's Voice-Over")]
+    [DisplayAs("Voice-Over (optional)")]
+    [SerializeField] private AudioClip voiceOver;
+
+    [DisplayAs("Voice-Over Volume", Min = 0f, Max = 1f)]
+    [SerializeField] private float voiceVolume = 1f;
+
+    // Match the Light Flicker's "Wait Before Salem Thinks", so the voice starts as the words appear
+    [DisplayAs("Wait Before Voice-Over (seconds)", Min = 0f)]
+    [SerializeField] private float voiceDelay = 1f;
 
     private LightFlicker flicker;
     private AudioSource flickerAudio;
@@ -102,6 +115,13 @@ public class LightFlickerSound : MonoBehaviour
     private void Finished()
     {
         if (!flicker.IsDim) PowerOn();
+        if (voiceOver != null) StartCoroutine(VoiceAfterDelay());
+    }
+
+    private IEnumerator VoiceAfterDelay()
+    {
+        if (voiceDelay > 0f) yield return new WaitForSeconds(voiceDelay);
+        powerAudio.PlayOneShot(voiceOver, voiceVolume);
     }
 
     private void PowerOn()

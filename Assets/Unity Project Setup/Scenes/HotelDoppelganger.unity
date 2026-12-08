@@ -4795,8 +4795,11 @@ MonoBehaviour:
   powerOffSound: {fileID: 8300000, guid: 12ca250a9c949094e8a33c9ec291ce42, type: 3}
   powerOffVolume: 0.936
   stopAtPowerOff: 1
-  powerOnSound: {fileID: 0}
+  powerOnSound: {fileID: 8300000, guid: d5c0ca92ad23dfa44aa02bc02b841b3d, type: 3}
   powerOnVolume: 1
+  voiceOver: {fileID: 8300000, guid: 7ed5677b900e0ab419ea41d97d2f409f, type: 3}
+  voiceVolume: 1
+  voiceDelay: 1
 --- !u!1 &151105567
 GameObject:
   m_ObjectHideFlags: 0
@@ -12670,6 +12673,7 @@ GameObject:
   m_Component:
   - component: {fileID: 553005520}
   - component: {fileID: 553005519}
+  - component: {fileID: 553005521}
   m_Layer: 0
   m_Name: Carmela_Yaroslava_Light_Flicker
   m_TagString: Untagged
@@ -12763,6 +12767,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1826661565}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &553005521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 553005518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 934ae6f0ac93b8449be0183feeba677c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlickerSound
+  sound: {fileID: 8300000, guid: b8986d13e88b6ab44ae534bde0937774, type: 3}
+  volume: 0.958
+  delay: 0
+  powerOffSound: {fileID: 8300000, guid: 12ca250a9c949094e8a33c9ec291ce42, type: 3}
+  powerOffVolume: 0.971
+  stopAtPowerOff: 1
+  powerOnSound: {fileID: 0}
+  powerOnVolume: 1
+  voiceOver: {fileID: 0}
+  voiceVolume: 1
+  voiceDelay: 1
 --- !u!1 &561486685
 GameObject:
   m_ObjectHideFlags: 0
@@ -41230,6 +41257,8 @@ MonoBehaviour:
   pauseWhileOpen: 1
   showPlaytestButton: 1
   allowInGamePlaytest: 1
+  clickSound: {fileID: 8300000, guid: 2a51eb655c307a54ca51650f75216d0b, type: 3}
+  clickVolume: 0.6
   startText: Start
   tutorialButtonText: Controls
   playtestButtonText: Playtest
