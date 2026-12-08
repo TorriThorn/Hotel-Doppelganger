@@ -6,8 +6,8 @@ using Image = UnityEngine.UI.Image;
 using Text = UnityEngine.UI.Text;
 
 // Lets the player haul an NPC somewhere like an object: aim at them, hold the left mouse button and walk.
-// They resist, moving slower than the player and edging back when let go, and On Reached fires once they've
-// been kept close enough to the target for a moment. Talking to them is off while it runs
+// They resist, moving slower than the player and edging back when let go. Near the target a bar fills,
+// draining again if they get away, and On Reached fires once it's full. Talking to them is off while it runs
 [AddComponentMenu("Game/NPC/NPC Drag")]
 [DisallowMultipleComponent]
 public class NPCDrag : MonoBehaviour
@@ -21,6 +21,9 @@ public class NPCDrag : MonoBehaviour
     private const float MarkerSize = 26f;
     private const float EdgeMargin = 60f;
     private const float PulseSpeed = 6f;
+    private const float BarWidth = 110f;
+    private const float BarHeight = 8f;
+    private const float HeatShake = 2f;
 
     [Header("Dragging")]
     [DisplayAs("Drag Them To")]
@@ -29,8 +32,13 @@ public class NPCDrag : MonoBehaviour
     [DisplayAs("Close Enough (meters)", Min = 0.1f)]
     [SerializeField] private float closeEnough = 1.5f;
 
-    [DisplayAs("Seconds There Before It Counts", Min = 0f)]
+    // How long they need near the target, e.g. drying out by the fire
+    [DisplayAs("Seconds At Target To Finish", Min = 0f)]
     [SerializeField] private float holdTime = 0.75f;
+
+    // How quickly the bar empties again while they're away from the target, 1 = as fast as it filled
+    [DisplayAs("Bar Drains When Away (speed)", Min = 0f)]
+    [SerializeField] private float drainSpeed = 0.5f;
 
     [DisplayAs("Salem Thinks When It Starts", Lines = 2)]
     [SerializeField] private string startThought = "If I grab him and pull, I can drag him over to the fire.";
@@ -117,6 +125,7 @@ public class NPCDrag : MonoBehaviour
 
     public bool IsActive { get; private set; }
     public bool IsHeld { get; private set; }
+    public float Progress => holdTime > 0f ? Mathf.Clamp01(timeThere / holdTime) : 0f;
 
     private void Awake()
     {
@@ -234,23 +243,51 @@ public class NPCDrag : MonoBehaviour
         patrol.WalkTowards(transform.position + away.normalized * BackAwayStep);
     }
 
+    // Struggles while held, and trembles harder the fuller the bar gets
     private void Struggle()
     {
-        if (body == null || !IsHeld || shake <= 0f) return;
+        if (body == null) return;
+
+        float amount = (IsHeld ? shake : 0f) + shake * HeatShake * Progress;
+        if (amount <= 0f)
+        {
+            body.localPosition = bodyRest;
+            return;
+        }
 
         float t = Time.time * StruggleSpeed;
-        body.localPosition = bodyRest + new Vector3(Mathf.Sin(t) * shake, Mathf.Abs(Mathf.Sin(t * 1.3f)) * shake * 0.5f, 0f);
+        body.localPosition = bodyRest + new Vector3(Mathf.Sin(t) * amount, Mathf.Abs(Mathf.Sin(t * 1.3f)) * amount * 0.5f, 0f);
     }
 
     private void CheckReached()
     {
         if (target == null) return;
 
-        timeThere = FlatDistance(target.position) <= closeEnough ? timeThere + Time.deltaTime : 0f;
+        bool there = FlatDistance(target.position) <= closeEnough;
+        timeThere = there ? timeThere + Time.deltaTime : Mathf.Max(0f, timeThere - Time.deltaTime * drainSpeed);
         if (timeThere < holdTime) return;
 
+        Finish();
+    }
+
+    // Skips the dragging, e.g. from the Monster Change's test menu
+    public void FinishNow()
+    {
+        if (!IsActive) Begin();
+        Finish();
+    }
+
+    private void Finish()
+    {
+        timeThere = 0f;
         Stop();
+        if (body != null) body.localPosition = bodyRest;
         ShowGuide(false);
+
+        // A monster NPC changes here, without needing a row in On Reached. Done first, so a broken row can't stop it
+        MonsterChange change = MonsterChange.For(patrol, transform);
+        if (change != null) change.ChangeFromDrag();
+
         onReached?.Invoke();
     }
 
@@ -269,10 +306,16 @@ public class NPCDrag : MonoBehaviour
         bool there = target != null && FlatDistance(target.position) <= closeEnough;
         prompt.text = Fill(CurrentLine(there));
 
-        // Fills up while they're being kept at the target
-        bool counting = IsHeld && there && holdTime > 0f;
+        // Fills while they're kept at the target, glowing brighter while it's filling, and stays up while it drains
+        bool counting = holdTime > 0f && timeThere > 0f;
         progressBack.gameObject.SetActive(counting);
-        if (counting) progressFill.anchorMax = new Vector2(Mathf.Clamp01(timeThere / holdTime), 1f);
+        if (counting)
+        {
+            progressFill.anchorMax = new Vector2(Progress, 1f);
+            Color cool = new Color(accentColor.r * 0.6f, accentColor.g * 0.6f, accentColor.b * 0.6f, 1f);
+            Color hot = Color.Lerp(accentColor, Color.white, there ? 0.25f * (0.5f + 0.5f * Mathf.Sin(Time.time * PulseSpeed * 2f)) : 0f);
+            progressFill.GetComponent<Image>().color = there ? hot : cool;
+        }
 
         PlaceMarker(there);
     }
@@ -334,10 +377,11 @@ public class NPCDrag : MonoBehaviour
         promptRect.sizeDelta = new Vector2(900f, 44f);
         promptRect.anchoredPosition = new Vector2(0f, -90f);
 
-        progressBack = RuntimeUI.CreateImage("Progress", canvas.transform, new Color(0f, 0f, 0f, 0.6f)).rectTransform;
+        // Just under the crosshair, like the scale's drying bar
+        progressBack = RuntimeUI.CreateImage("Progress", canvas.transform, new Color(0f, 0f, 0f, 0.45f)).rectTransform;
         progressBack.anchorMin = progressBack.anchorMax = progressBack.pivot = new Vector2(0.5f, 0.5f);
-        progressBack.sizeDelta = new Vector2(240f, 10f);
-        progressBack.anchoredPosition = new Vector2(0f, -125f);
+        progressBack.sizeDelta = new Vector2(BarWidth, BarHeight);
+        progressBack.anchoredPosition = new Vector2(0f, -36f);
 
         progressFill = RuntimeUI.CreateImage("Fill", progressBack, accentColor).rectTransform;
         progressFill.anchorMin = Vector2.zero;

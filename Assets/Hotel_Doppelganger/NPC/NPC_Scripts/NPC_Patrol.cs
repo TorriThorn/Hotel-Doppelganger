@@ -135,6 +135,7 @@ public class NPCPatrol : MonoBehaviour
     public static IReadOnlyList<NPCPatrol> Active => active;
 
     public bool IsWalking { get; private set; }
+    public SpriteRenderer BodySprite => sprite;
     public bool IsStopped => isStopped;
 
     // Holds the NPC in place, e.g. during a conversation
@@ -362,9 +363,12 @@ public class NPCPatrol : MonoBehaviour
         }
     }
 
+    // Retried until the Animator is ready: one on a child object may not have set itself up yet when this first runs
     private void CacheWalkingParameter()
     {
-        if (animator == null || animator.runtimeAnimatorController == null || string.IsNullOrEmpty(walkingBool)) return;
+        if (hasWalkingBool) return;
+        if (animator == null) animator = GetComponentInChildren<Animator>();
+        if (animator == null || !animator.isActiveAndEnabled || animator.runtimeAnimatorController == null || string.IsNullOrEmpty(walkingBool)) return;
 
         walkingHash = Animator.StringToHash(walkingBool);
         foreach (AnimatorControllerParameter parameter in animator.parameters)
@@ -372,7 +376,7 @@ public class NPCPatrol : MonoBehaviour
             if (parameter.nameHash != walkingHash || parameter.type != AnimatorControllerParameterType.Bool) continue;
 
             hasWalkingBool = true;
-            animator.SetBool(walkingHash, false);
+            animator.SetBool(walkingHash, IsWalking);
             break;
         }
     }
@@ -604,6 +608,7 @@ public class NPCPatrol : MonoBehaviour
 
     private void SetWalking(bool walking)
     {
+        if (!hasWalkingBool) CacheWalkingParameter();
         if (walking == IsWalking) return;
 
         IsWalking = walking;

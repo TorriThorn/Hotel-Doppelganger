@@ -107,6 +107,10 @@ public class IntroCutscene : MonoBehaviour
         [DisplayAs("Picture")]
         public Sprite picture;
 
+        // For art drawn bigger or smaller than the rest, e.g. 0.8 to shrink it
+        [DisplayAs("Picture Size", Min = 0.1f, Max = 2f)]
+        public float pictureScale = 1f;
+
         public Profile() { }
 
         public Profile(string name, string role, string description)
@@ -119,6 +123,11 @@ public class IntroCutscene : MonoBehaviour
 
     // Above the dialogue box and menu, below Game Complete
     private const int SortingOrder = 250;
+    private const int CardBottomPadding = 32;
+    private const int CardSidePadding = 40;
+    private const float PictureTextGap = 20f;
+    // How much wider than its slot a picture may get, counting the see-through space around the figure
+    private const float MaxPictureSpill = 1.45f;
     private const int AsideSortingOrder = 300;
 
     private const float FadeInTime = 0.6f;
@@ -221,6 +230,10 @@ public class IntroCutscene : MonoBehaviour
     [DisplayAs("Portrait Height", Min = 100f)]
     [SerializeField] private float portraitHeight = 900f;
 
+    // The suspect's picture on their profile card; the card grows to fit it
+    [DisplayAs("Profile Picture Height", Min = 100f)]
+    [SerializeField] private float profilePictureHeight = 620f;
+
     [Foldout("References (filled in automatically)")]
     [DisplayAs("Player (optional)")]
     [SerializeField] private FirstPersonController player;
@@ -241,6 +254,7 @@ public class IntroCutscene : MonoBehaviour
     private Image portrait;
     private CanvasGroup card;
     private Image cardPicture;
+    private RectTransform cardPictureSlot;
     private Text cardName;
     private Text cardRole;
     private Text cardDescription;
@@ -651,6 +665,7 @@ public class IntroCutscene : MonoBehaviour
         cardDescription.text = profile.description;
         cardPicture.sprite = profile.picture;
         cardPicture.gameObject.SetActive(profile.picture != null);
+        FitCardPicture(profile.pictureScale > 0f ? profile.pictureScale : 1f);
         cardTime = 0f;
     }
 
@@ -774,10 +789,16 @@ public class IntroCutscene : MonoBehaviour
 
     private void BuildProfileCard()
     {
-        Image cardBox = RuntimeUI.CreateBox("Profile Card", stage, 1100f, boxColor, borderColor, new RectOffset(36, 36, 28, 32), 14f, borders);
+        // Full-body art is tall, so the picture is three wide to four high
+        float pictureWidth = profilePictureHeight * 0.75f;
+        float cardWidth = Mathf.Max(1100f, pictureWidth + 900f);
+
+        Image cardBox = RuntimeUI.CreateBox("Profile Card", stage, cardWidth, boxColor, borderColor, new RectOffset(CardSidePadding, CardSidePadding, 28, CardBottomPadding), 14f, borders);
         RectTransform cardRect = cardBox.rectTransform;
         cardRect.anchorMin = cardRect.anchorMax = cardRect.pivot = new Vector2(0.5f, 0.5f);
-        cardRect.anchoredPosition = new Vector2(0f, 150f);
+
+        // Centered in the space above the text box
+        cardRect.anchoredPosition = new Vector2(0f, 110f);
         cardBox.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         card = cardBox.gameObject.AddComponent<CanvasGroup>();
         card.blocksRaycasts = false;
@@ -785,13 +806,26 @@ public class IntroCutscene : MonoBehaviour
         cardLabel = CreateText("Label", cardBox.transform, 24, TextAnchor.UpperLeft);
         cardLabel.text = "PROFILE";
 
-        Image row = RuntimeUI.CreateRow("Row", cardBox.transform, 300f, new RectOffset(0, 0, 0, 0), 32f);
+        Image row = RuntimeUI.CreateRow("Row", cardBox.transform, profilePictureHeight, new RectOffset(0, 0, 0, 0), 40f);
 
-        cardPicture = RuntimeUI.CreateImage("Picture", row.transform, Color.white);
-        cardPicture.preserveAspect = true;
-        LayoutElement pictureSize = RuntimeUI.FixedWidth(cardPicture, 300f);
-        pictureSize.minHeight = 300f;
-        pictureSize.preferredHeight = 300f;
+        // The slot keeps the layout steady; the picture inside is sized to each sprite in FitCardPicture
+        cardPictureSlot = RuntimeUI.CreateRect("Picture Slot", row.transform);
+        LayoutElement pictureSize = RuntimeUI.FixedWidth(cardPictureSlot, pictureWidth);
+        pictureSize.minHeight = profilePictureHeight;
+        pictureSize.preferredHeight = profilePictureHeight;
+
+        // Anything past the card's border, or into the text beside it, is cut off
+        float drop = CardBottomPadding - RuntimeUI.BorderThickness;
+        RectTransform window = RuntimeUI.CreateRect("Picture Window", cardPictureSlot);
+        window.anchorMin = Vector2.zero;
+        window.anchorMax = Vector2.one;
+        window.offsetMin = new Vector2(-(CardSidePadding - RuntimeUI.BorderThickness), -drop);
+        window.offsetMax = new Vector2(PictureTextGap, 0f);
+        window.gameObject.AddComponent<RectMask2D>();
+
+        cardPicture = RuntimeUI.CreateImage("Picture", window, Color.white);
+        RectTransform pictureRect = cardPicture.rectTransform;
+        pictureRect.anchorMin = pictureRect.anchorMax = pictureRect.pivot = new Vector2(0.5f, 0f);
 
         RectTransform info = RuntimeUI.CreateRect("Info", row.transform);
         RuntimeUI.FillWidth(info);
@@ -803,12 +837,32 @@ public class IntroCutscene : MonoBehaviour
         column.childForceExpandWidth = true;
         column.childForceExpandHeight = false;
 
-        cardName = CreateText("Name", info, 52, TextAnchor.UpperLeft);
-        cardRole = CreateText("Role", info, 30, TextAnchor.UpperLeft);
-        cardDescription = CreateText("Description", info, 30, TextAnchor.UpperLeft);
+        cardName = CreateText("Name", info, 64, TextAnchor.UpperLeft);
+        cardRole = CreateText("Role", info, 34, TextAnchor.UpperLeft);
+        cardDescription = CreateText("Description", info, 34, TextAnchor.UpperLeft);
         cardDescription.lineSpacing = 1.1f;
 
         card.gameObject.SetActive(false);
+    }
+
+    // Sits on the card's bottom edge and fills the slot's height, whatever shape the art is. Very wide art is
+    // shrunk instead, so it doesn't spill over the text
+    private void FitCardPicture(float scale)
+    {
+        Sprite picture = cardPicture.sprite;
+        if (picture == null) return;
+
+        float drop = CardBottomPadding - RuntimeUI.BorderThickness;
+        float height = profilePictureHeight + drop;
+        float aspect = picture.rect.width / Mathf.Max(1f, picture.rect.height);
+        float width = Mathf.Min(height * aspect, profilePictureHeight * 0.75f * MaxPictureSpill) * scale;
+        height = width / aspect;
+
+        // The window reaches further left than right, so this keeps the picture centered on its slot
+        float shift = ((CardSidePadding - RuntimeUI.BorderThickness) - PictureTextGap) * 0.5f;
+        RectTransform pictureRect = cardPicture.rectTransform;
+        pictureRect.sizeDelta = new Vector2(width, height);
+        pictureRect.anchoredPosition = new Vector2(shift, 0f);
     }
 
     // Built the same way as the NPC dialogue box: bottom-centered, sized to its text, name above the line

@@ -206,6 +206,7 @@ public static class FinalSequenceLines
         var entry = new NPCDialogue.EventDialogue
         {
             unlockId = CallId,
+            showInNode = LevelOneLines.StartNode,
             text = CallLine,
             npcReply = reply,
             backText = string.IsNullOrEmpty(next) ? BackText : "",
@@ -217,6 +218,51 @@ public static class FinalSequenceLines
         GameCondition called = FindOrMakeCalled();
         UnityEditor.Events.UnityEventTools.AddStringPersistentListener(entry.onChosen, called.Done, npc.npcName.Trim());
         UnityEditor.EditorUtility.SetDirty(called);
+        HideOnceAsked(npc, entry);
+    }
+
+    // Once they've answered, the line goes away for them instead of staying greyed out. It's also kept to their
+    // usual opening, so it can't turn up partway through other questioning
+    private static bool HideOnceAsked(NPCDialogue npc, NPCDialogue.EventDialogue entry)
+    {
+        bool changed = false;
+        if (string.IsNullOrWhiteSpace(entry.showInNode))
+        {
+            entry.showInNode = LevelOneLines.StartNode;
+            changed = true;
+        }
+
+        if (entry.onChosen == null) entry.onChosen = new UnityEvent();
+
+        for (int i = 0; i < entry.onChosen.GetPersistentEventCount(); i++)
+        {
+            if (entry.onChosen.GetPersistentTarget(i) == npc && entry.onChosen.GetPersistentMethodName(i) == nameof(NPCDialogue.LockChoice)) return changed;
+        }
+
+        UnityEditor.Events.UnityEventTools.AddStringPersistentListener(entry.onChosen, npc.LockChoice, CallId);
+        return true;
+    }
+
+    // For scenes whose lines were added before this, fixes every NPC at once
+    [UnityEditor.MenuItem("CONTEXT/NPCDialogue/Hide Come Over Line Once Asked")]
+    private static void HideCallLines(UnityEditor.MenuCommand command)
+    {
+        int fixedCount = 0;
+        foreach (NPCDialogue npc in UnityEngine.Object.FindObjectsByType<NPCDialogue>(FindObjectsInactive.Include))
+        {
+            foreach (NPCDialogue.EventDialogue entry in npc.eventDialogue)
+            {
+                if (entry == null || entry.text != CallLine) continue;
+
+                UnityEditor.Undo.RecordObject(npc, "Hide Come Over Line Once Asked");
+                if (!HideOnceAsked(npc, entry)) continue;
+
+                UnityEditor.EditorUtility.SetDirty(npc);
+                fixedCount++;
+            }
+        }
+
+        UnityEditor.EditorUtility.DisplayDialog("Hide Come Over Line Once Asked", fixedCount + " NPC(s) updated.", "OK");
     }
 
     private static GameCondition FindOrMakeCalled()

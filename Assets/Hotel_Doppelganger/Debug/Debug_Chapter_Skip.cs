@@ -74,10 +74,6 @@ public class ChapterSkip : MonoBehaviour
     };
 
     [Header("Keys")]
-    // Off, the keys also work in a finished build
-    [DisplayAs("Only In The Editor And Development Builds")]
-    [SerializeField] private bool editorOnly = true;
-
     // On, the number keys only jump while Shift is held, in case a number key is used for something else
     [DisplayAs("Hold Shift")]
     [SerializeField] private bool needShift;
@@ -150,7 +146,7 @@ public class ChapterSkip : MonoBehaviour
             UpdateConfirm();
             return;
         }
-        if (IsSkipping || (editorOnly && !UnityEngine.Application.isEditor && !UnityEngine.Debug.isDebugBuild)) return;
+        if (IsSkipping) return;
 
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null) return;
@@ -422,6 +418,9 @@ public class ChapterSkip : MonoBehaviour
         if (reveal != null)
         {
             GiveItem(reveal, journal, powder);
+
+            // Everyone was already called over to the fire by now
+            if (murray != null) UnityEditor.Events.UnityEventTools.AddStringPersistentListener(reveal, murray.LockForEveryone, FinalSequenceLines.CallId);
             if (murray != null)
             {
                 UnityEditor.Events.UnityEventTools.AddStringPersistentListener(reveal, murray.UnlockChoice, FinalSequenceLines.SamePowderId);

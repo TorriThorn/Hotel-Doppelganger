@@ -399,6 +399,14 @@ public class NPCDialogue : MonoBehaviour
         if (!string.IsNullOrWhiteSpace(unlockId) && unlockedIds.Remove(unlockId.Trim())) Version++;
     }
 
+    // Locks the Event Id on every NPC at once, e.g. once a part of the story is over
+    public void LockForEveryone(string unlockId) => LockEverywhere(unlockId);
+
+    public static void LockEverywhere(string unlockId)
+    {
+        foreach (NPCDialogue npc in FindObjectsByType<NPCDialogue>(FindObjectsInactive.Include)) npc.LockChoice(unlockId);
+    }
+
     // Called as a conversation closes. Fires once, and only while the NPC opens on the named node
     public void CheckAllAsked()
     {

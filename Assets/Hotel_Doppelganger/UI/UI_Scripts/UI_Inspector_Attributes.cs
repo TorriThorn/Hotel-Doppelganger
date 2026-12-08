@@ -362,6 +362,10 @@ public class UsableEditor : FoldoutInspector { }
 public class NPCDragEditor : FoldoutInspector { }
 
 [CanEditMultipleObjects]
+[CustomEditor(typeof(MonsterChange))]
+public class MonsterChangeEditor : FoldoutInspector { }
+
+[CanEditMultipleObjects]
 [CustomEditor(typeof(FloatingBottle))]
 public class FloatingBottleEditor : FoldoutInspector { }
 
