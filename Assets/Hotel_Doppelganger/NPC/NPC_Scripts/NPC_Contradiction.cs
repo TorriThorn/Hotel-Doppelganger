@@ -172,6 +172,13 @@ public class Contradiction : MonoBehaviour
     [DisplayAs("Stamp")]
     [SerializeField] private string stampText = "CONTRADICTION";
 
+    // Plays the moment the stamp lands on the board
+    [DisplayAs("Stamp Sound (optional)")]
+    [SerializeField] private AudioClip stampSound;
+
+    [DisplayAs("Stamp Sound Volume", Min = 0f, Max = 1f)]
+    [SerializeField] private float stampVolume = 1f;
+
     [DisplayAs("Salem Realises", Lines = 2)]
     [SerializeField] private string realisation = HelenaRealisation;
 
@@ -307,6 +314,7 @@ public class Contradiction : MonoBehaviour
     private float phaseTime;
     private float openTime;
     private bool stampLanded;
+    private AudioSource stampAudio;
     private int doubtIndex;
     private float feedbackLeft;
     private float shakeLeft;
@@ -611,6 +619,19 @@ public class Contradiction : MonoBehaviour
         Recolor();
     }
 
+    // 2D, so it sounds the same wherever the player is standing
+    private void PlayStampSound()
+    {
+        if (stampSound == null) return;
+        if (stampAudio == null)
+        {
+            stampAudio = gameObject.AddComponent<AudioSource>();
+            stampAudio.playOnAwake = false;
+            stampAudio.spatialBlend = 0f;
+        }
+        stampAudio.PlayOneShot(stampSound, stampVolume);
+    }
+
     private Clue FindClue(Side side, string detail)
     {
         foreach (Clue clue in clues)
@@ -650,6 +671,7 @@ public class Contradiction : MonoBehaviour
             {
                 stampLanded = true;
                 Shake(StampShake);
+                PlayStampSound();
                 Say(realisation, true);
             }
         }

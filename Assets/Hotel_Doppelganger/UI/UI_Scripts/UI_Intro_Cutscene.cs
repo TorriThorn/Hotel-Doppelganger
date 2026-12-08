@@ -77,6 +77,19 @@ public class IntroCutscene : MonoBehaviour
         [DisplayAs("Effect")]
         public Effect effect;
 
+        // Plays once when this line appears, e.g. a voice-over or a thump
+        [DisplayAs("Sound (optional)")]
+        public AudioClip sound;
+
+        // For a sound that's too loud: 0 keeps it at full volume, 0.5 is half as loud, 1 is silent
+        [DisplayAs("Turn Sound Down", Min = 0f, Max = 1f)]
+        public float soundTurnDown;
+
+        // Plays on repeat while this line is showing, and carries on without restarting into the next line if
+        // that one uses the same sound, e.g. crying under Helena's lines
+        [DisplayAs("Looping Sound (optional)")]
+        public AudioClip loopSound;
+
         // The scene stops after this line and fires On Waiting, then carries on when Continue is called
         [DisplayAs("Wait Here For An Event")]
         public bool waitHere;
@@ -157,6 +170,12 @@ public class IntroCutscene : MonoBehaviour
     [SerializeField] private List<Line> lines = DefaultLines();
 
     [SerializeField] private List<Profile> profiles = DefaultProfiles();
+
+    [DisplayAs("Sound Volume", Min = 0f, Max = 1f)]
+    [SerializeField] private float soundVolume = 1f;
+
+    [DisplayAs("Looping Sound Volume", Min = 0f, Max = 1f)]
+    [SerializeField] private float loopVolume = 0.6f;
 
     [Foldout("Typing")]
     [DisplayAs("Letters Per Second", Min = 1f)]
@@ -278,6 +297,10 @@ public class IntroCutscene : MonoBehaviour
 
     private bool skipWhenReady;
 
+    // One for each line's Sound, one for the Looping Sound
+    private AudioSource lineAudio;
+    private AudioSource loopAudio;
+
     public static bool IsPlaying { get; private set; }
 
     private bool showingAside;
@@ -292,6 +315,14 @@ public class IntroCutscene : MonoBehaviour
         if (player == null) player = FindAnyObjectByType<FirstPersonController>();
         if (menu == null) menu = FindAnyObjectByType<MainMenu>();
         if (dialogue == null) dialogue = FindAnyObjectByType<PlayerDialogue>();
+
+        lineAudio = gameObject.AddComponent<AudioSource>();
+        lineAudio.playOnAwake = false;
+        lineAudio.spatialBlend = 0f;
+        loopAudio = gameObject.AddComponent<AudioSource>();
+        loopAudio.playOnAwake = false;
+        loopAudio.spatialBlend = 0f;
+        loopAudio.loop = true;
 
         BuildUI();
     }
@@ -403,6 +434,7 @@ public class IntroCutscene : MonoBehaviour
         readyTime = Time.unscaledTime + InputDelay;
         state = State.Reading;
         while (state == State.Reading || state == State.Waiting) yield return null;
+        StopLineSounds();
 
         // Fade to black, swap the cutscene out for the game, then fade back in on the lounge
         yield return Animate(FadeOutTime, SetFade);
@@ -558,6 +590,36 @@ public class IntroCutscene : MonoBehaviour
         state = State.Ending;
     }
 
+    // A new Sound cuts off the last one, so voice lines never talk over each other. A line without a Looping
+    // Sound stops the loop
+    private void PlayLineSounds(Line line)
+    {
+        if (line.sound != null)
+        {
+            lineAudio.Stop();
+            lineAudio.clip = line.sound;
+            lineAudio.volume = soundVolume * (1f - line.soundTurnDown);
+            lineAudio.Play();
+        }
+
+        if (line.loopSound == null)
+        {
+            loopAudio.Stop();
+        }
+        else if (loopAudio.clip != line.loopSound || !loopAudio.isPlaying)
+        {
+            loopAudio.clip = line.loopSound;
+            loopAudio.volume = loopVolume;
+            loopAudio.Play();
+        }
+    }
+
+    private void StopLineSounds()
+    {
+        if (lineAudio != null) lineAudio.Stop();
+        if (loopAudio != null) loopAudio.Stop();
+    }
+
     private void ShowLine(Line line)
     {
         typedLine.Set(line.text);
@@ -589,6 +651,7 @@ public class IntroCutscene : MonoBehaviour
         ShowProfile(FindProfile(line.profile));
 
         if (line.effect == Effect.Shake || line.effect == Effect.ShakeAndFlash) shakeLeft = ShakeTime;
+        PlayLineSounds(line);
         if (line.effect == Effect.Flash || line.effect == Effect.ShakeAndFlash) flashLeft = FlashTime;
 
         nextArrow.gameObject.SetActive(false);
