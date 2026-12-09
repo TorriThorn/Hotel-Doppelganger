@@ -59,6 +59,15 @@ public class MainMenu : MonoBehaviour
     [DisplayAs("Pause Game Behind Menu")]
     [SerializeField] private bool pauseWhileOpen = true;
 
+    // Plays whenever a menu button or setting is clicked, Start included
+    [DisplayAs("Click Sound (optional)")]
+    [SerializeField] private AudioClip clickSound;
+
+    [DisplayAs("Click Volume", Min = 0f, Max = 1f)]
+    [SerializeField] private float clickVolume = 0.7f;
+
+    private AudioSource clickAudio;
+
     [Header("How To Play Page")]
     [DisplayAs("Page Title")]
     [SerializeField] private string tutorialTitle = "How To Play";
@@ -564,6 +573,20 @@ public class MainMenu : MonoBehaviour
         style.Track = trackColor;
         style.Fill = titleColor;
         style.Shadow = shadowColor;
+        style.OnClick = PlayClick;
+    }
+
+    // 2D, and on this object rather than the menu's canvas, so it keeps playing after Start closes the menu
+    private void PlayClick()
+    {
+        if (clickSound == null) return;
+        if (clickAudio == null)
+        {
+            clickAudio = gameObject.AddComponent<AudioSource>();
+            clickAudio.playOnAwake = false;
+            clickAudio.spatialBlend = 0f;
+        }
+        clickAudio.PlayOneShot(clickSound, clickVolume);
     }
 
     private void BuildUI()
@@ -710,4 +733,4 @@ public class MainMenu : MonoBehaviour
         target.text = value;
         target.color = color;
     }
-}
+}

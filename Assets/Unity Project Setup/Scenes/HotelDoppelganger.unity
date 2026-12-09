@@ -2117,6 +2117,7 @@ MonoBehaviour:
   canRotate: 1
   highlight: 1
   glowUntilFound: 1
+  pickUpSound: {fileID: 0}
   inventoryItem: 0
   itemName: 
   itemDescription: 
@@ -25092,6 +25093,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 8300000, guid: dc80f02328431034699528cd5b2e1c3b, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: Salem. Thank god. You're here. Okay. This one's rough.
     speaker: Police Chief
@@ -25099,6 +25103,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 8300000, guid: 7ee2af0f009ab1f4890cc5f5427b408e, type: 3}
+    soundTurnDown: 0.2
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: Who's the poor soul this time?
     speaker: Salem
@@ -25106,6 +25113,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 8300000, guid: 75e4f174614dda94d8148191d697bc78, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*Geno Jones*. He was found in the elevator, nearly cleaved in two.'
     speaker: Police Chief
@@ -25113,6 +25123,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 1
+    sound: {fileID: 8300000, guid: 8c7e578f6138afe4685491592faee83d, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: Jeez. I know him too. Master inventor. He built half the protective charms in this city.
     speaker: Salem
@@ -25120,6 +25133,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: Yeah, well, looking at his record, he's not exactly a saint. Sold whatever he could to whoever paid the highest bid. Guess it caught up to him.
     speaker: Police Chief
@@ -25127,6 +25143,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: That doesn't sound like Geno. What are the details?
     speaker: Salem
@@ -25134,6 +25153,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: Time of death - *10:00 pm*. The wounds point to *large claws*. There's also a sick smell in the air - It'll hit you the moment you step inside.
     speaker: Police Chief
@@ -25141,6 +25163,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 8300000, guid: 17d7f372abdbb4c428c8dc70deedb6ab, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: 'I pieced together what I could from multiple staff accounts: The elevator was coming down from the 3rd floor when the *lights went out*.'
     speaker: Police Chief
@@ -25148,6 +25173,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: The lights came back on when the elevator reached the lobby. When the doors opened in the lounge, there was the body.
     speaker: Police Chief
@@ -25155,6 +25183,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: So nobody saw the killer itself.
     speaker: Salem
@@ -25162,6 +25193,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: 'No. But all witnesses agree on one thing: At 10:00 pm, *six guests* were in the lounge. Those are our prime suspects.'
     speaker: Police Chief
@@ -25169,6 +25203,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: And who are these people?
     speaker: Salem
@@ -25176,6 +25213,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*James*'
     speaker: 
@@ -25183,6 +25223,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: James
     effect: 0
+    sound: {fileID: 8300000, guid: a7ae2088904b5e6448d91bee6577dc42, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*Helena*'
     speaker: 
@@ -25190,6 +25233,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: Helena
     effect: 0
+    sound: {fileID: 8300000, guid: e06e7de323246764da317847725f8f61, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*Carmela*'
     speaker: 
@@ -25197,6 +25243,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: Carmela
     effect: 0
+    sound: {fileID: 8300000, guid: 5c8548332e7be204e92db1aa86926ed6, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*Murray*'
     speaker: 
@@ -25204,6 +25253,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: Murray
     effect: 0
+    sound: {fileID: 8300000, guid: bc8cd2ac88332974184702fb846d82f4, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*Zain*'
     speaker: 
@@ -25211,6 +25263,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: Zain
     effect: 0
+    sound: {fileID: 8300000, guid: fdcf9b818d4d1c9439c8a2d8651e1a02, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*Yaroslava*'
     speaker: 
@@ -25218,6 +25273,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: Yaroslava
     effect: 0
+    sound: {fileID: 8300000, guid: eb7f8adc0cd02df4ea15efd7fcc67284, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: All right. I'll get to the bottom of this.
     speaker: Salem
@@ -25225,6 +25283,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 8300000, guid: 1dc67af0cca3229499b389046caad9bf, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: One more thing. From the early reports of strange activity, there might be *more than one monster* in that room.
     speaker: Police Chief
@@ -25232,6 +25293,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 2
+    sound: {fileID: 8300000, guid: cc7003171a8737d4da886fc147c557d8, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: Find foolproof evidence. Accuse ONLY when you are certain.
     speaker: Police Chief
@@ -25239,6 +25303,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*One wrong guess*, and you''ll end up like Geno.'
     speaker: Police Chief
@@ -25246,6 +25313,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 1
+    sound: {fileID: 8300000, guid: 832f434a3c8b14142b0108e14cb23abb, type: 3}
+    soundTurnDown: 0.8
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: Trust no one, Salem.
     speaker: Police Chief
@@ -25253,6 +25323,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: I won't.
     speaker: Salem
@@ -25260,6 +25333,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: I'll be outside. Good luck, detective.
     speaker: Police Chief
@@ -25267,6 +25343,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: The police chief hustles out of the way, trying to create as much distance from the hotel as possible.
     speaker: 
@@ -25274,6 +25353,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: Time to get to work.
     speaker: Salem
@@ -25281,6 +25363,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 8300000, guid: 1dc67af0cca3229499b389046caad9bf, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: Salem walks into the hotel lobby. Before he can do anything, a woman rushes up to him in tears.
     speaker: 
@@ -25288,6 +25373,9 @@ MonoBehaviour:
     background: {fileID: -5122858281342305562, guid: b012f9b342c14c2489e8e02e2ea67a9b, type: 3}
     profile: 
     effect: 0
+    sound: {fileID: 8300000, guid: d572ab093b809ab44b466e35e83c1db2, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: (in tears) Detective! You must help me!
     speaker: Helena
@@ -25295,6 +25383,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 1
+    sound: {fileID: 8300000, guid: e033acf315b0e954b97d9386899509b6, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 8300000, guid: d572ab093b809ab44b466e35e83c1db2, type: 3}
     waitHere: 0
   - text: What's wrong?
     speaker: Salem
@@ -25302,6 +25393,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: My boyfriend doesn't want to buy me the new private island for sale! When I checked my phone at the bar and saw the sale had opened at 7 pm, I made a fool of myself, screaming for joy. But now he won't get it!
     speaker: Helena
@@ -25309,6 +25403,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 8300000, guid: 64cfb0436b195584bad17b34dc620e03, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: Helena, you're forgetting that my money can't be used right now. And I wasn't going to get it after you screamed in the middle of a movie theater! It was too embarrassing.
     speaker: James
@@ -25316,6 +25413,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 8300000, guid: 78947a2e88bae9f4687ce5a654ce9072, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: Do you see, Detective? He's so mean to me!
     speaker: Helena
@@ -25323,6 +25423,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 8300000, guid: d572ab093b809ab44b466e35e83c1db2, type: 3}
     waitHere: 0
   - text: A private estate in the city's high suburbs should be fine!
     speaker: James
@@ -25330,6 +25433,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 8300000, guid: d572ab093b809ab44b466e35e83c1db2, type: 3}
     waitHere: 0
   - text: (Wait a minute...)
     speaker: Salem
@@ -25337,13 +25443,19 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 8300000, guid: 30cd09b513e30384a8286c1f3f170822, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 1
   - text: (There's a murder case happening; I'm here to investigate, and one of them has already *lied* about something.)
     speaker: Salem
     expression: {fileID: 0}
     background: {fileID: 0}
     profile: 
-    effect: 0
+    effect: 2
+    sound: {fileID: 8300000, guid: cc7003171a8737d4da886fc147c557d8, type: 3}
+    soundTurnDown: 0.5
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: Detective?
     speaker: Helena
@@ -25351,6 +25463,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 8300000, guid: b393bd4cd246c8e4d8703cfe6e000d61, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: Sorry about your private island, ma'am. But move back, will you? Where's the body?
     speaker: Salem
@@ -25358,6 +25473,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 8300000, guid: daf4cb7a3af1a9a4c917e3630f0eff6b, type: 3}
+    soundTurnDown: 0.3
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: Helena goes back to crying while James points to the elevator in a huff.
     speaker: 
@@ -25365,6 +25483,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 8300000, guid: d572ab093b809ab44b466e35e83c1db2, type: 3}
+    soundTurnDown: 0.5
+    loopSound: {fileID: 0}
     waitHere: 0
   - text: (I doubt catching their lies will be that easy going forward.)
     speaker: Salem
@@ -25372,6 +25493,9 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
+    sound: {fileID: 0}
+    soundTurnDown: 0
+    loopSound: {fileID: 8300000, guid: d572ab093b809ab44b466e35e83c1db2, type: 3}
     waitHere: 0
   profiles:
   - name: James
@@ -25404,6 +25528,8 @@ MonoBehaviour:
     description: We're not sure why she's at the hotel. Shifty and suspicious.
     picture: {fileID: 2713476103746482431, guid: 4e5bd007c9c9bf845bd5860da751f0ee, type: 3}
     pictureScale: 1
+  soundVolume: 1
+  loopVolume: 0.6
   lettersPerSecond: 30
   sentencePause: 0.35
   commaPause: 0.15
@@ -32037,6 +32163,97 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.0100000035, y: 0.009999999, z: 0.0025000006}
   m_Center: {x: 0, y: -0.0000000018626451, z: -0.000000029802322}
+--- !u!1 &447530841
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 447530844}
+  - component: {fileID: 447530843}
+  - component: {fileID: 447530842}
+  m_Layer: 0
+  m_Name: LightFlickerSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &447530842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 447530841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 934ae6f0ac93b8449be0183feeba677c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlickerSound
+  sound: {fileID: 8300000, guid: b8986d13e88b6ab44ae534bde0937774, type: 3}
+  volume: 0.5
+  delay: 0
+  powerOffSound: {fileID: 8300000, guid: 12ca250a9c949094e8a33c9ec291ce42, type: 3}
+  powerOffVolume: 0.5
+  stopAtPowerOff: 1
+  powerOnSound: {fileID: 8300000, guid: d5c0ca92ad23dfa44aa02bc02b841b3d, type: 3}
+  powerOnVolume: 0.5
+  voiceOver: {fileID: 8300000, guid: 7ed5677b900e0ab419ea41d97d2f409f, type: 3}
+  voiceVolume: 1
+  voiceDelay: 1
+--- !u!114 &447530843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 447530841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8606292e8a9b7724abbf25dfaa14196d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  lights: []
+  thought: It's going to be an interesting night.
+  thoughtDelay: 1
+  onlyOnce: 1
+  stayDim: 0
+  dimness: 0.75
+  restoredThought: 
+  gentle: 1
+  flickerDepth: 0.55
+  startDelay: 0
+  flickers: 3
+  shortestBlink: 0.05
+  longestBlink: 0.2
+  darkTime: 1.2
+  onDark:
+    m_PersistentCalls:
+      m_Calls: []
+  onFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  onRestored:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!4 &447530844
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 447530841}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.74045, y: 1.8817, z: 5.32583}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &454934306
 GameObject:
   m_ObjectHideFlags: 0
@@ -32079,6 +32296,8 @@ MonoBehaviour:
   title: The dried fish scale gives him away
   howTo: The scale dried out by the fire. Connect what the journal says to what Murray's been doing.
   stampText: PROOF
+  stampSound: {fileID: 0}
+  stampVolume: 1
   realisation: Stand near the fire, old man!
   doubts:
   - (It needs to contradict.)
@@ -32552,6 +32771,7 @@ MonoBehaviour:
   canRotate: 1
   highlight: 1
   glowUntilFound: 1
+  pickUpSound: {fileID: 0}
   inventoryItem: 1
   itemName: Weird Contraption
   itemDescription: A hand-cranked contraption with a big slit on top.
@@ -40418,6 +40638,9 @@ MonoBehaviour:
   reach: 5
   maxMass: 20
   toggleHold: 1
+  pickUpSound: {fileID: 8300000, guid: 73deceff41256fa4d83eb410c6d65910, type: 3}
+  dropSound: {fileID: 8300000, guid: a36705938b16206499e00a3fe752ef27, type: 3}
+  grabVolume: 0.7
   grabLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -40464,6 +40687,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   talkRange: 3
   showKeyPrompt: 1
+  choiceSound: {fileID: 0}
+  choiceVolume: 0.6
   presentOptionText: Show them something...
   presentLogText: (Shows {0}.)
   zoomToFace: 1
@@ -47805,6 +48030,56 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!1 &965180386
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 965180388}
+  - component: {fileID: 965180387}
+  m_Layer: 0
+  m_Name: Audio_manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &965180387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 965180386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 688fc89ab7433134fb6077880580b51c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Audiomanager
+  menuMusic: {fileID: 8300000, guid: 8dd4a2d78a05d1c41b44dee22e8e55f2, type: 3}
+  gameMusic: {fileID: 8300000, guid: dc7519c9136f6f64188d4d0bb7bc0b97, type: 3}
+  volume: 0.3
+  gameStartSound: {fileID: 8300000, guid: 444a232ced04d4144a7b04951d02c9c7, type: 3}
+  gameStartVolume: 0.6
+  fadeTime: 1
+--- !u!4 &965180388
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 965180386}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.74045, y: 1.8817, z: 5.32583}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &991917487
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48332,6 +48607,7 @@ MonoBehaviour:
   canRotate: 1
   highlight: 1
   glowUntilFound: 1
+  pickUpSound: {fileID: 0}
   inventoryItem: 1
   itemName: Sardine Tin
   itemDescription: A sardine tin from the bar. No fish, just white powder.
@@ -48716,6 +48992,8 @@ MonoBehaviour:
   title: Something doesn't add up
   howTo: Click a detail to pin the string to it, then click the detail in the other statement that can't also be true.
   stampText: CONTRADICTION
+  stampSound: {fileID: 0}
+  stampVolume: 1
   realisation: (She says she was screaming at the bar... so how was it the middle of a movie theater?)
   doubts:
   - ("{0}"... and "{1}"? No. Both of those could be true.)
@@ -49010,6 +49288,7 @@ MonoBehaviour:
   canRotate: 1
   highlight: 1
   glowUntilFound: 1
+  pickUpSound: {fileID: 0}
   inventoryItem: 0
   itemName: 
   itemDescription: 
@@ -49273,6 +49552,8 @@ MonoBehaviour:
   title: He knows about the scales
   howTo: First, I need to show that he knows about the Mermen scales.
   stampText: CONTRADICTION
+  stampSound: {fileID: 0}
+  stampVolume: 1
   realisation: You said you don't know what the supply is. But this tool is yours and specifically made to grind these fish scales. There's no way you don't know that the supply is this fish scale.
   doubts:
   - (It needs to contradict.)
@@ -49526,6 +49807,8 @@ MonoBehaviour:
   tutorialButtonText: Controls
   sceneToLoad: 
   pauseWhileOpen: 1
+  clickSound: {fileID: 8300000, guid: 2a51eb655c307a54ca51650f75216d0b, type: 3}
+  clickVolume: 0.7
   tutorialTitle: Controls
   tutorialText: 'WASD  -  Walk
 
@@ -49830,6 +50113,8 @@ MonoBehaviour:
   title: Something doesn't add up
   howTo: Click a detail to pin the string to it, then click the detail in the other statement that can't also be true.
   stampText: CONTRADICTION
+  stampSound: {fileID: 0}
+  stampVolume: 1
   realisation: (She told me she brought medicine for drunks... so why would she have nothing for him?)
   doubts:
   - ("{0}"... and "{1}"? No. Both of those could be true.)
@@ -52301,6 +52586,7 @@ MonoBehaviour:
   canRotate: 1
   highlight: 1
   glowUntilFound: 1
+  pickUpSound: {fileID: 0}
   inventoryItem: 0
   itemName: Scale Dust
   itemDescription: 
@@ -52557,6 +52843,8 @@ MonoBehaviour:
   title: Where the scales come from
   howTo: Now, I need to catch the lie that Murray doesn't know about Mermen and where they come from.
   stampText: CONTRADICTION
+  stampSound: {fileID: 0}
+  stampVolume: 1
   realisation: You said your distributor is inland, but these scales come from a merman, who lives near water on coastlines. And your restaurant business is on the coast...
   doubts:
   - (It needs to contradict.)
@@ -53078,6 +53366,8 @@ MonoBehaviour:
   title: Which monster did Carmela see?
   howTo: 'Carmela: "...singing all night. Its scales were greenish-blue like this one."   Click the details that match what she saw.'
   stampText: MERMAN
+  stampSound: {fileID: 0}
+  stampVolume: 1
   realisation: '!!! Carmela saw a Merman! We''ve got a Merman in this room!'
   doubts:
   - ("{0}"... and "{1}"? No. Both of those could be true.)
@@ -53457,6 +53747,8 @@ MonoBehaviour:
   title: Something doesn't add up
   howTo: Click a detail to pin the string to it, then click the detail in the other statement that can't also be true.
   stampText: CONTRADICTION
+  stampSound: {fileID: 0}
+  stampVolume: 1
   realisation: (Sirens have silver scales. The one she saw was greenish-blue...)
   doubts:
   - ("{0}"... and "{1}"? No. Both of those could be true.)
@@ -65600,6 +65892,7 @@ MonoBehaviour:
   canRotate: 1
   highlight: 1
   glowUntilFound: 1
+  pickUpSound: {fileID: 0}
   inventoryItem: 1
   itemName: Contraption With Powder
   itemDescription: The fish scale, ground down into a fine white powder.
@@ -89129,3 +89422,5 @@ SceneRoots:
   - {fileID: 70705105}
   - {fileID: 2051500949}
   - {fileID: 1818163086}
+  - {fileID: 965180388}
+  - {fileID: 447530844}

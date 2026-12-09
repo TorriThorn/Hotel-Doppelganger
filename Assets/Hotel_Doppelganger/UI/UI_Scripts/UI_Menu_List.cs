@@ -18,6 +18,9 @@ public sealed class MenuStyle
     public Color Track = Color.grey;
     public Color Fill = Color.white;
     public Color Shadow = Color.black;
+
+    // Called whenever a row is clicked, e.g. so the menu can play a click sound
+    public System.Action OnClick;
 }
 
 // A value a menu row can change: a slider that snaps to its step, an on/off switch,
@@ -291,6 +294,7 @@ public sealed class MenuList
         if (mouse.rightButton.wasPressedThisFrame && item.Setting != null && !item.IsSlider)
         {
             Select(hovered);
+            style.OnClick?.Invoke();
             item.Setting.Nudge(-1);
             dirty = true;
             return;
@@ -310,6 +314,7 @@ public sealed class MenuList
     private void Press(MenuItem item)
     {
         dirty = true;
+        style.OnClick?.Invoke();
         if (item.Setting == null) item.OnPress?.Invoke();
         else if (!item.Setting.HasTrack) item.Setting.Nudge(1);
     }
@@ -377,4 +382,4 @@ public sealed class MenuList
         item.FillImage.color = isSelected ? style.SelectedText : style.Fill;
         item.Fill.anchorMax = new Vector2(item.Setting.Fraction, 1f);
     }
-}
+}

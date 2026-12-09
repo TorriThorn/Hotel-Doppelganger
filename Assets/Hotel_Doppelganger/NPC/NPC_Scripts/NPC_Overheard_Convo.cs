@@ -344,7 +344,7 @@ public class OverheardConversation : MonoBehaviour
                 currentEntry = line;
                 currentBody = FindBody(line.speaker);
                 SetHopping(hop ? HopTarget(line.speaker, currentBody) : null);
-                if (line.sound != null) AudioSource.PlayClipAtPoint(line.sound, line.speaker.transform.position, soundVolume);
+                if (line.sound != null) PlayVoice(line.sound, line.speaker.transform.position);
 
                 // Floating text is plain, so highlight markers are dropped
                 currentLine = line.text.Replace("*", string.Empty).Trim();
@@ -546,6 +546,24 @@ public class OverheardConversation : MonoBehaviour
         if (body == null) return null;
 
         return body.transform != NpcRoot(speaker) ? body.transform : null;
+    }
+
+    // A line's voice comes from the speaker and fades with distance like the words do: full volume within the
+    // hearing distance, silent past where the blurry words can no longer be seen
+    private void PlayVoice(AudioClip clip, Vector3 position)
+    {
+        var voice = new GameObject("Overheard Voice");
+        voice.transform.position = position;
+        var source = voice.AddComponent<AudioSource>();
+        source.clip = clip;
+        source.volume = soundVolume;
+        source.spatialBlend = 1f;
+        source.rolloffMode = AudioRolloffMode.Linear;
+        source.minDistance = Mathf.Max(0.1f, hearingRange);
+        source.maxDistance = Mathf.Max(source.minDistance + 0.1f, hearingRange * blurReach);
+        source.dopplerLevel = 0f;
+        source.Play();
+        Destroy(voice, clip.length + 0.1f);
     }
 
     private void SetHopping(Transform body)

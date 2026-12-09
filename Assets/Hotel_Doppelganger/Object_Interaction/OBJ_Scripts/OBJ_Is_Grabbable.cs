@@ -44,6 +44,10 @@ public class Grabbable : MonoBehaviour
     [DisplayAs("Glow Until Found")]
     public bool glowUntilFound = true;
 
+    // Plays instead of the player's usual Pick Up Sound, e.g. a paper rustle for a note
+    [DisplayAs("Own Pick Up Sound (optional)")]
+    public AudioClip pickUpSound;
+
     // Items an NPC asks to be shown always go in the inventory
     [Header("Inventory")]
     [DisplayAs("Goes In Inventory")]
@@ -350,4 +354,4 @@ public class Grabbable : MonoBehaviour
         Gizmos.DrawLine(transform.position, homePosition);
     }
 #endif
-}
+}

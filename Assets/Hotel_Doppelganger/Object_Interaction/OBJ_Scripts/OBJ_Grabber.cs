@@ -30,6 +30,18 @@ public class ObjectGrabber : MonoBehaviour
     [DisplayAs("Click To Pick Up, Click Again To Drop")]
     [SerializeField] private bool toggleHold = true;
 
+    // Plays when the player picks something up or lets go of it
+    [DisplayAs("Pick Up Sound (optional)")]
+    [SerializeField] private AudioClip pickUpSound;
+
+    [DisplayAs("Drop Sound (optional)")]
+    [SerializeField] private AudioClip dropSound;
+
+    [DisplayAs("Pick Up & Drop Volume", Min = 0f, Max = 1f)]
+    [SerializeField] private float grabVolume = 0.7f;
+
+    private AudioSource grabAudio;
+
     [Foldout("Aiming")]
     [DisplayAs("Grabbable Layers")]
     [SerializeField] private LayerMask grabLayers = ~0;
@@ -490,10 +502,28 @@ public class ObjectGrabber : MonoBehaviour
         return heldGrabbable == null || (heldGrabbable.enabled && heldGrabbable.canGrab);
     }
 
+    // 2D, so it sounds the same wherever the player is standing
+    private void PlayGrabSound(AudioClip clip)
+    {
+        // Not while the player is being switched off, e.g. when the scene closes
+        if (clip == null || !isActiveAndEnabled) return;
+        if (grabAudio == null)
+        {
+            grabAudio = gameObject.AddComponent<AudioSource>();
+            grabAudio.playOnAwake = false;
+            grabAudio.spatialBlend = 0f;
+        }
+        grabAudio.PlayOneShot(clip, grabVolume);
+    }
+
     private void Grab(Rigidbody rb)
     {
         held = rb;
         rb.TryGetComponent(out heldGrabbable);
+
+        // The object's own sound if it has one, otherwise the usual one
+        bool ownSound = heldGrabbable != null && heldGrabbable.pickUpSound != null;
+        PlayGrabSound(ownSound ? heldGrabbable.pickUpSound : pickUpSound);
 
         // Cancel any glide first so the saved Rigidbody state is the real one
         if (heldGrabbable != null) heldGrabbable.CancelGlide();
@@ -533,6 +563,9 @@ public class ObjectGrabber : MonoBehaviour
 
     private void Drop(bool putAway = false)
     {
+        // Putting it away in the journal isn't a drop, so it stays quiet
+        if (held != null && !putAway) PlayGrabSound(dropSound);
+
         if (held != null)
         {
             held.useGravity = heldUsedGravity;
@@ -635,4 +668,4 @@ public class ObjectGrabber : MonoBehaviour
         highlightedRenderers = null;
         originalMaterials = null;
     }
-}
+}
