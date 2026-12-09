@@ -514,6 +514,7 @@ GameObject:
   m_Component:
   - component: {fileID: 71713018}
   - component: {fileID: 71713019}
+  - component: {fileID: 71713020}
   m_Layer: 0
   m_Name: Zain_Blackout_Flicker
   m_TagString: Untagged
@@ -644,6 +645,29 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &71713020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 71713017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 934ae6f0ac93b8449be0183feeba677c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlickerSound
+  sound: {fileID: 8300000, guid: b8986d13e88b6ab44ae534bde0937774, type: 3}
+  volume: 0.5
+  delay: 0
+  powerOffSound: {fileID: 8300000, guid: 12ca250a9c949094e8a33c9ec291ce42, type: 3}
+  powerOffVolume: 0.5
+  stopAtPowerOff: 1
+  powerOnSound: {fileID: 8300000, guid: d5c0ca92ad23dfa44aa02bc02b841b3d, type: 3}
+  powerOnVolume: 0.5
+  voiceOver: {fileID: 8300000, guid: 6a9290eb318563e43bca91d1bcd4c733, type: 3}
+  voiceVolume: 1
+  voiceDelay: 1
 --- !u!1 &75275407
 GameObject:
   m_ObjectHideFlags: 0
@@ -2407,6 +2431,7 @@ GameObject:
   - component: {fileID: 134421835}
   - component: {fileID: 134421837}
   - component: {fileID: 134421836}
+  - component: {fileID: 134421838}
   m_Layer: 0
   m_Name: James_Drones_Light_Flicker
   m_TagString: Untagged
@@ -2608,6 +2633,29 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &134421838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 134421834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 934ae6f0ac93b8449be0183feeba677c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlickerSound
+  sound: {fileID: 8300000, guid: b8986d13e88b6ab44ae534bde0937774, type: 3}
+  volume: 0.5
+  delay: 0
+  powerOffSound: {fileID: 8300000, guid: 12ca250a9c949094e8a33c9ec291ce42, type: 3}
+  powerOffVolume: 0.5
+  stopAtPowerOff: 1
+  powerOnSound: {fileID: 8300000, guid: d5c0ca92ad23dfa44aa02bc02b841b3d, type: 3}
+  powerOnVolume: 0.5
+  voiceOver: {fileID: 8300000, guid: 7ed5677b900e0ab419ea41d97d2f409f, type: 3}
+  voiceVolume: 1
+  voiceDelay: 1
 --- !u!1 &147205956 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -2221829107492934072, guid: 256483b1fb1ec65419ece826f844c1fd, type: 3}
@@ -32296,7 +32344,7 @@ MonoBehaviour:
   title: The dried fish scale gives him away
   howTo: The scale dried out by the fire. Connect what the journal says to what Murray's been doing.
   stampText: PROOF
-  stampSound: {fileID: 0}
+  stampSound: {fileID: 8300000, guid: c1eea5408b581a245bacb9d8ef8327a3, type: 3}
   stampVolume: 1
   realisation: Stand near the fire, old man!
   doubts:
@@ -32416,7 +32464,7 @@ MonoBehaviour:
   - text: AH!
     speaker: {fileID: 413268095}
     seconds: 1.5
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: 919872d5a5d09ee468962fc25201bbdd, type: 3}
   startMode: 0
   startDelay: 0
   hearingRange: 30
@@ -32900,6 +32948,7 @@ GameObject:
   m_Component:
   - component: {fileID: 553005520}
   - component: {fileID: 553005519}
+  - component: {fileID: 553005521}
   m_Layer: 0
   m_Name: Carmela_Yaroslava_Light_Flicker
   m_TagString: Untagged
@@ -32993,6 +33042,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1826661565}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &553005521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 553005518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 934ae6f0ac93b8449be0183feeba677c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlickerSound
+  sound: {fileID: 8300000, guid: b8986d13e88b6ab44ae534bde0937774, type: 3}
+  volume: 0.5
+  delay: 0
+  powerOffSound: {fileID: 8300000, guid: 12ca250a9c949094e8a33c9ec291ce42, type: 3}
+  powerOffVolume: 0.5
+  stopAtPowerOff: 1
+  powerOnSound: {fileID: 8300000, guid: d5c0ca92ad23dfa44aa02bc02b841b3d, type: 3}
+  powerOnVolume: 0.5
+  voiceOver: {fileID: 8300000, guid: fa04092a21db4e445997cae94ffda936, type: 3}
+  voiceVolume: 1
+  voiceDelay: 1
 --- !u!43 &558275632
 Mesh:
   m_ObjectHideFlags: 0
@@ -40437,35 +40509,35 @@ MonoBehaviour:
   - text: Leave me alone, you hag!
     speaker: {fileID: 2061500260}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: 8193b04dd29b0624ab02541ce5204580, type: 3}
   - text: You're the hag, with your fake credentials and fake tonics?
     speaker: {fileID: 75275410}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: e3ee8ec0213a4db4a990e42303ecfaf6, type: 3}
   - text: Fake?! Look who's talking, miss "poison master"! There's a reason the society rebuked your application.
     speaker: {fileID: 2061500260}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: ed04209361f91f64994c44b9ebf7e517, type: 3}
   - text: Those ancient kooks cant tell the difference between useful and pointless! They only care about "not damaging the reputation" and other bullshit.
     speaker: {fileID: 75275410}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: fab1c88a4a1d2024ba74249f7e317468, type: 3}
   - text: Do you hear yourself? You will never get a certification with that attitude!
     speaker: {fileID: 2061500260}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: f2e0772a609439f41905cc8e95efbc8f, type: 3}
   - text: And you will never know true hard work and appreciation for the craft!
     speaker: {fileID: 75275410}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: 79b5723a0fc6af14184a159401fd15fe, type: 3}
   - text: Keep your thoughts to yourself!
     speaker: {fileID: 2061500260}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: 4cb78180f6a87184087ede7a413e70b7, type: 3}
   - text: And what's that you're keeping behind your back, missy?
     speaker: {fileID: 75275410}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: 47f4059150d9066499c53c634c774f6e, type: 3}
   startMode: 0
   startDelay: 0
   hearingRange: 6
@@ -40547,6 +40619,7 @@ GameObject:
   - component: {fileID: 755174533}
   - component: {fileID: 755174534}
   - component: {fileID: 755174535}
+  - component: {fileID: 755174536}
   m_Layer: 0
   m_Name: Salem_Player
   m_TagString: Untagged
@@ -40687,7 +40760,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   talkRange: 3
   showKeyPrompt: 1
-  choiceSound: {fileID: 0}
+  choiceSound: {fileID: 8300000, guid: 68209dfd9660f8b4db7e01cc4cb51a2e, type: 3}
   choiceVolume: 0.6
   presentOptionText: Show them something...
   presentLogText: (Shows {0}.)
@@ -40799,6 +40872,26 @@ MonoBehaviour:
   markerSprite: {fileID: 0}
   glowShader: {fileID: 0}
   viewCamera: {fileID: 0}
+--- !u!114 &755174536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 755174528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb4b623a2e191544a8d81c1d6fac3b16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFootsteps
+  steps: []
+  walkingLoop: {fileID: 8300000, guid: bc38235fb682f7b428f4adde4fc40f8b, type: 3}
+  volume: 0.5
+  pitchVariation: 0.08
+  walkInterval: 0.5
+  sprintInterval: 0.33
+  sprintSpeed: 6.5
+  minSpeed: 0.5
 --- !u!1 &759480239 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3066719172603760178, guid: 256483b1fb1ec65419ece826f844c1fd, type: 3}
@@ -48187,7 +48280,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Usable
   thought: I should go see what's up with James.
-  sound: {fileID: 0}
+  sound: {fileID: 8300000, guid: a1bf9da8236cb4b44af3166b8b83c768, type: 3}
+  voiceOver: {fileID: 8300000, guid: 7d6299be3e9970944ad09a14b285aafe, type: 3}
+  voiceDelay: 0.5
   canPickUpAfter: 0
   reusable: 0
   lid: {fileID: 0}
@@ -48992,8 +49087,8 @@ MonoBehaviour:
   title: Something doesn't add up
   howTo: Click a detail to pin the string to it, then click the detail in the other statement that can't also be true.
   stampText: CONTRADICTION
-  stampSound: {fileID: 0}
-  stampVolume: 1
+  stampSound: {fileID: 8300000, guid: c1eea5408b581a245bacb9d8ef8327a3, type: 3}
+  stampVolume: 0.8
   realisation: (She says she was screaming at the bar... so how was it the middle of a movie theater?)
   doubts:
   - ("{0}"... and "{1}"? No. Both of those could be true.)
@@ -49420,27 +49515,27 @@ MonoBehaviour:
   - text: Move! Let me through, please!
     speaker: {fileID: 413268095}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: 3d5e5d2a55771ec4dab02e5aa5b2be51, type: 3}
   - text: You think I'll let one of my prized employees go?
     speaker: {fileID: 1983400528}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: 7816d2d7a69d9bd49be7e66a13de8675, type: 3}
   - text: Prized? I was dying in there, bro!
     speaker: {fileID: 413268095}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: 975bf466d79cd7c4e810ce0deba6fdf4, type: 3}
   - text: Stop exaggerating. And I'm not your bro. Stop shoving past!
     speaker: {fileID: 1983400528}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: 3048029f4566cdd438088c8c97c0e2bf, type: 3}
   - text: Listen! I'll come back, I swear, but I can't right now!
     speaker: {fileID: 413268095}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: a4d53665dfa926b469b12afa7a5a7280, type: 3}
   - text: Are you that scared of them? Just use your-
     speaker: {fileID: 1983400528}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: 2882c015b8f227e4f800abaad89aafaf, type: 3}
   - text: 'No, never again! And it doesn''t matter anyway: He''ll send goon after goon!'
     speaker: {fileID: 413268095}
     seconds: 0
@@ -49448,11 +49543,11 @@ MonoBehaviour:
   - text: They wouldn't dare touch my property.
     speaker: {fileID: 1983400528}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: 4c0338a9dd077e041a78cdeb635135ba, type: 3}
   - text: Then you don't know them well enough!
     speaker: {fileID: 413268095}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: d127fd5aa2fcc8a44b8651826a19e3af, type: 3}
   startMode: 0
   startDelay: 0
   hearingRange: 6
@@ -53176,6 +53271,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1507977016}
   - component: {fileID: 1507977017}
+  - component: {fileID: 1507977018}
   m_Layer: 0
   m_Name: fire-png-transparent-1_0
   m_TagString: Untagged
@@ -53258,6 +53354,103 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!82 &1507977018
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1507977015}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 0c833fc50e07ba548956f88342047b60, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.7
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 1
+  MaxDistance: 10
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.0027777778
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1526126731
 GameObject:
   m_ObjectHideFlags: 0
@@ -53854,7 +54047,7 @@ MonoBehaviour:
   - text: AAH!
     speaker: {fileID: 1299698502}
     seconds: 1.5
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: 0c13d1d2ec921ec4a832545cccff0794, type: 3}
   startMode: 0
   startDelay: 0
   hearingRange: 30
@@ -60664,19 +60857,19 @@ MonoBehaviour:
   - text: First, you catch them at dawn, when the water's coldest.
     speaker: {fileID: 1299698502}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: 4831243ed50cc4148b8af6d082713d00, type: 3}
   - text: Straight onto the ice. Never let the ice touch the skin directly, mind you.
     speaker: {fileID: 1299698502}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: bc255bb99a0fd3044846ac22efc4e116, type: 3}
   - text: The brine is a family recipe. Three kinds of salt and a pinch of sugar.
     speaker: {fileID: 1299698502}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: a5c795df3d720c645836d3e3d707ce7e, type: 3}
   - text: And the seal! A good seal is everything. Air is the enemy of freshness.
     speaker: {fileID: 1299698502}
     seconds: 0
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: 38be0ced338246a40aa801c5970bcdfa, type: 3}
   startMode: 0
   startDelay: 0
   hearingRange: 10
@@ -64506,6 +64699,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1695809200}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1695809203}
   m_SourcePrefab: {fileID: 100100000, guid: 705478656cbe0e74dae78c0cb613b321, type: 3}
 --- !u!1 &1695809191 stripped
 GameObject:
@@ -64616,6 +64812,25 @@ MonoBehaviour:
   markerColor: {r: 1, g: 0.8, b: 0.35, a: 1}
   markerRange: 12
   pinToEdge: 0
+--- !u!114 &1695809203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695809191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fd3250216d919743a90b32960fe1534, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloatingBottleSound
+  floatingSound: {fileID: 8300000, guid: b9e18ff167995e749a03f613deb11066, type: 3}
+  floatingVolume: 0.8
+  landSound: {fileID: 8300000, guid: 483c278070ee2e34f8878fc938ac5b52, type: 3}
+  landVolume: 1
+  fullVolumeDistance: 2
+  silentDistance: 10
+  fadeTime: 0.5
 --- !u!1 &1723081721
 GameObject:
   m_ObjectHideFlags: 0

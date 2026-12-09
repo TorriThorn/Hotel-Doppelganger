@@ -15,6 +15,14 @@ public class Usable : MonoBehaviour
     [DisplayAs("Sound (optional)")]
     [SerializeField] private AudioClip sound;
 
+    // Salem saying his thought out loud, the first time it's used
+    [DisplayAs("Salem's Voice-Over (optional)")]
+    [SerializeField] private AudioClip voiceOver;
+
+    // A short gap after the click, so the voice doesn't talk over the Sound
+    [DisplayAs("Wait Before Voice-Over (seconds)", Min = 0f)]
+    [SerializeField] private float voiceDelay = 0.5f;
+
     [DisplayAs("Can Pick It Up Afterwards")]
     [SerializeField] private bool canPickUpAfter = true;
 
@@ -64,6 +72,7 @@ public class Usable : MonoBehaviour
 
         if (sound != null) AudioSource.PlayClipAtPoint(sound, transform.position, 1f);
         if (!string.IsNullOrWhiteSpace(thought) && uses == 1) DetectiveThoughts.Get().Say(thought);
+        if (voiceOver != null && uses == 1) StartCoroutine(PlayVoiceOver());
 
         // A reusable switch flips back and forth
         bool on = !reusable || uses % 2 == 1;
@@ -72,6 +81,17 @@ public class Usable : MonoBehaviour
         if (hideWhenUsed != null) hideWhenUsed.SetActive(!on);
 
         onUsed?.Invoke();
+    }
+
+    // 2D, since it's Salem's own voice in the player's head
+    private IEnumerator PlayVoiceOver()
+    {
+        if (voiceDelay > 0f) yield return new WaitForSeconds(voiceDelay);
+        var voice = gameObject.AddComponent<AudioSource>();
+        voice.playOnAwake = false;
+        voice.spatialBlend = 0f;
+        voice.PlayOneShot(voiceOver);
+        Destroy(voice, voiceOver.length + 0.1f);
     }
 
     private IEnumerator SwingLid(bool open)
