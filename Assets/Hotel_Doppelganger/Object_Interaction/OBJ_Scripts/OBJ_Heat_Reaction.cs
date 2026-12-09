@@ -37,6 +37,10 @@ public class HeatReaction : MonoBehaviour
     private const float FloorLift = 0.02f;
     private const int BarSortingOrder = 80;
     private const float BarWidth = 110f;
+    // Anywhere in range dries at least this share as fast as right at the fire
+    private const float SlowestDrying = 0.4f;
+    private const float CrinkleSpeed = 22f;
+    private const float CrinkleAmount = 0.06f;
 
     [Header("Heat")]
     [DisplayAs("Fire")]
@@ -85,7 +89,11 @@ public class HeatReaction : MonoBehaviour
     [SerializeField] private string driedThought = "Ain't that nifty?";
 
     [DisplayAs("Size When Dried", Min = 0.1f, Max = 1f)]
-    [SerializeField] private float driedSize = 0.75f;
+    [SerializeField] private float driedSize = 0.5f;
+
+    // On top of the size, so it ends up curled and uneven rather than just smaller
+    [DisplayAs("Shrivel Shape (per axis)")]
+    [SerializeField] private Vector3 driedShape = new Vector3(0.9f, 0.65f, 0.85f);
 
     [DisplayAs("Color When Dried")]
     [SerializeField] private Color driedTint = new Color(0.45f, 0.35f, 0.3f, 1f);
@@ -197,9 +205,9 @@ public class HeatReaction : MonoBehaviour
         CheckHeldDried();
         if (heat <= 0f) return;
 
-        // Faster the closer it is, so holding it right in the flames dries it quickest
-        dryness = Mathf.Min(1f, dryness + heat * heat * Time.deltaTime / dryTime);
-        ApplyLook();
+        // Faster the closer it is, but never painfully slow anywhere in range
+        dryness = Mathf.Min(1f, dryness + Mathf.Lerp(SlowestDrying, 1f, heat) * Time.deltaTime / dryTime);
+        ApplyLook(heat);
         if (dryness >= 1f) Dry();
     }
 
@@ -214,7 +222,7 @@ public class HeatReaction : MonoBehaviour
 
         IsDried = true;
         dryness = 1f;
-        ApplyLook();
+        ApplyLook(0f);
         UpdateSizzle(0f);
 
         if (grabbable != null)
@@ -391,9 +399,19 @@ public class HeatReaction : MonoBehaviour
         if (puff.Sprite != null) puff.Sprite.gameObject.SetActive(false);
     }
 
-    private void ApplyLook()
+    // Shrinks and curls as it dries, crinkling while it's feeling the heat
+    private void ApplyLook(float heat)
     {
-        transform.localScale = startScale * Mathf.Lerp(1f, driedSize, dryness);
+        float eased = Mathf.SmoothStep(0f, 1f, dryness);
+        Vector3 shape = Vector3.Lerp(Vector3.one, driedShape * driedSize, eased);
+
+        float t = Time.time * CrinkleSpeed;
+        float crinkle = CrinkleAmount * heat;
+        shape.x *= 1f + Mathf.Sin(t) * crinkle;
+        shape.y *= 1f + Mathf.Sin(t * 1.37f + 1f) * crinkle;
+        shape.z *= 1f + Mathf.Sin(t * 0.81f + 2f) * crinkle;
+
+        transform.localScale = Vector3.Scale(startScale, shape);
 
         for (int i = 0; i < parts.Count; i++)
         {

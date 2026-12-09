@@ -36,6 +36,8 @@ public class NPCPatrol : MonoBehaviour
     private const float RetargetDistance = 0.75f;
     private const float StuckSpeedThreshold = 0.1f;
     private const float FlipDeadZone = 0.1f;
+    // A new direction has to last this long before the sprite turns, so corners and bumps don't make it twitch
+    private const float FlipHoldTime = 0.15f;
 
     private static readonly List<NPCPatrol> active = new List<NPCPatrol>();
 
@@ -114,6 +116,8 @@ public class NPCPatrol : MonoBehaviour
     private CharacterController controller;
     private NavMeshAgent agent;
     private Transform cameraTransform;
+    private float flipTimer;
+    private bool wasTurnedRound;
 
     private Waypoint target;
     private int routeIndex;
@@ -527,9 +531,16 @@ public class NPCPatrol : MonoBehaviour
         velocity.y = 0f;
         float currentSpeed = velocity.magnitude;
         bool moving = currentSpeed > MovingSpeedThreshold;
+        bool justStarted = moving && !IsWalking;
 
         SetWalking(moving);
-        if (moving) UpdateSpriteFlip(velocity / currentSpeed);
+        if (moving)
+        {
+            // Where it's heading, not where it's being pushed this frame
+            Vector3 heading = agent.desiredVelocity;
+            heading.y = 0f;
+            UpdateSpriteFlip(heading.sqrMagnitude > 0.0001f ? heading.normalized : velocity / currentSpeed, justStarted);
+        }
 
         // Not blocked but not moving, so give up on this point
         if (!blocked && !agent.pathPending && currentSpeed < StuckSpeedThreshold)
@@ -566,8 +577,9 @@ public class NPCPatrol : MonoBehaviour
         else transform.position += delta;
 
         bool moving = speed > MovingSpeedThreshold;
+        bool justStarted = moving && !IsWalking;
         SetWalking(moving);
-        if (moving) UpdateSpriteFlip(direction);
+        if (moving) UpdateSpriteFlip(direction, justStarted);
     }
 
     private void StopAgent()
@@ -615,7 +627,8 @@ public class NPCPatrol : MonoBehaviour
         if (hasWalkingBool) animator.SetBool(walkingHash, walking);
     }
 
-    private void UpdateSpriteFlip(Vector3 direction)
+    // Left or right as the player sees it. Turns straight away when they set off, and only waits on changes mid-walk
+    private void UpdateSpriteFlip(Vector3 direction, bool instant)
     {
         if (!flipSpriteToWalkDirection || sprite == null) return;
 
@@ -627,10 +640,34 @@ public class NPCPatrol : MonoBehaviour
         }
 
         float side = Vector3.Dot(direction, cameraTransform.right);
-        if (Mathf.Abs(side) < FlipDeadZone) return;
+        if (Mathf.Abs(side) < FlipDeadZone)
+        {
+            flipTimer = 0f;
+            return;
+        }
 
-        bool movingRight = side > 0f;
-        sprite.flipX = spriteFacesRight ? !movingRight : movingRight;
+        // NPC Face Player sometimes turns them the other way round to reach the camera sooner, and from that side
+        // the sprite is seen mirrored, so the flip has to swap too. That swap happens straight away
+        Vector3 facing = transform.forward;
+        facing.y = 0f;
+        Vector3 looking = cameraTransform.forward;
+        looking.y = 0f;
+        bool turnedRound = Vector3.Dot(facing, looking) < 0f;
+        if (turnedRound != wasTurnedRound) instant = true;
+        wasTurnedRound = turnedRound;
+
+        bool wantFlip = (spriteFacesRight ? side < 0f : side > 0f) != turnedRound;
+        if (wantFlip == sprite.flipX)
+        {
+            flipTimer = 0f;
+            return;
+        }
+
+        flipTimer += Time.deltaTime;
+        if (!instant && flipTimer < FlipHoldTime) return;
+
+        flipTimer = 0f;
+        sprite.flipX = wantFlip;
     }
 
     // Green: route. Cyan: NavMesh path. Orange: player stop range

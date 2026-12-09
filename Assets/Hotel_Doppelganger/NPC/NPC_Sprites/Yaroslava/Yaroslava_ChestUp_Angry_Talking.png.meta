@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 86ac7ffa64e022745bd5b908c00a745a
+guid: cd9182c3f42c7e7458caba63aa929966
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5028693540622827774
-    second: Firefly (1)_0
+      213: -1404316362534357049
+    second: Yaroslava_ChestUp_Angry_Talking_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,23 +115,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Firefly (1)_0
+      name: Yaroslava_ChestUp_Angry_Talking_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 636
-        height: 900
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 3000
+        height: 3000
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 20fffd23edd763ab0800000000000000
-      internalID: -5028693540622827774
+      spriteID: 7c7feda65bdd28ce0800000000000000
+      internalID: -1404316362534357049
       vertices: []
       indices: 
       edges: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 530c51c63604f97438d75bf40908cea3
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Firefly (1)_0: -5028693540622827774
+      Yaroslava_ChestUp_Angry_Talking_0: -1404316362534357049
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

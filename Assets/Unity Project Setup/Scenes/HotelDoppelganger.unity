@@ -1776,9 +1776,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCPatrol
   waypoints:
-  - point: {fileID: 835647257}
+  - point: {fileID: 0}
     active: 1
-  - point: {fileID: 2127935786}
+  - point: {fileID: 0}
     active: 1
   mode: 0
   walkSpeed: 1.5
@@ -1792,7 +1792,7 @@ MonoBehaviour:
   walkingBool: IsWalking
   sprite: {fileID: 0}
   flipSpriteToWalkDirection: 1
-  spriteFacesRight: 1
+  spriteFacesRight: 0
   startAtFirstPoint: 1
   acceleration: 4
   arriveDistance: 0.1
@@ -1819,7 +1819,7 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 2
+  m_Height: 2.68
   m_BaseOffset: -0.52
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -1857,7 +1857,7 @@ Animator:
   m_GameObject: {fileID: 75275407}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 7c6dea51ccd9fc5408a3d166fc429dd9, type: 2}
+  m_Controller: {fileID: 9100000, guid: 5c45ce9ede7ac794782f162a405b9405, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -2113,7 +2113,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b32ba76b57938354a9463458081220e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Grabbable
-  canGrab: 0
+  canGrab: 1
   canRotate: 1
   highlight: 1
   glowUntilFound: 1
@@ -2217,6 +2217,7 @@ MonoBehaviour:
   steamColor: {r: 0.9, g: 0.9, b: 0.9, a: 0.5}
   driedThought: Ain't that nifty?
   driedSize: 0.75
+  driedShape: {x: 0.9, y: 0.65, z: 0.85}
   driedTint: {r: 0.45, g: 0.35, b: 0.3, a: 1}
   driedName: Shriveled Fish Scale
   driedDescription: It shriveled up by the fire. Whatever this came from doesn't like heat.
@@ -3795,8 +3796,8 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: -0.38
+  m_Height: 3.88
+  m_BaseOffset: -0.04
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
 --- !u!114 &204179143
@@ -3837,9 +3838,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 4.463279
+  m_Height: 3.8707104
   m_Direction: 1
-  m_Center: {x: 0, y: 1.7316394, z: 0}
+  m_Center: {x: 0, y: 2.0279236, z: 0}
 --- !u!1 &257660429
 GameObject:
   m_ObjectHideFlags: 0
@@ -24097,6 +24098,7 @@ GameObject:
   - component: {fileID: 413268094}
   - component: {fileID: 413268097}
   - component: {fileID: 413268098}
+  - component: {fileID: 413268100}
   m_Layer: 0
   m_Name: Zain
   m_TagString: Untagged
@@ -24840,11 +24842,11 @@ MonoBehaviour:
   maxRandomWait: 10
   stopForPlayer: 1
   stopRange: 2
-  animator: {fileID: 0}
+  animator: {fileID: 413268100}
   walkingBool: IsWalking
   sprite: {fileID: 0}
   flipSpriteToWalkDirection: 1
-  spriteFacesRight: 1
+  spriteFacesRight: 0
   startAtFirstPoint: 1
   acceleration: 4
   arriveDistance: 0.1
@@ -24923,6 +24925,28 @@ NavMeshAgent:
   m_BaseOffset: -0.46
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!95 &413268100
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413268092}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2fc26add8b341cb4eb897ce03e085196, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &419652940
 GameObject:
   m_ObjectHideFlags: 0
@@ -41052,37 +41076,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &835647256
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 835647257}
-  m_Layer: 0
-  m_Name: GameObject (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &835647257
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 835647256}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8, y: 2.3817, z: 20}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &846153294
 GameObject:
   m_ObjectHideFlags: 0
@@ -51768,7 +51761,7 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 2
+  m_Height: 3.93
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -52885,6 +52878,98 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.014452635, y: 0.009999999, z: 0.0020000006}
   m_Center: {x: -0.000000007450581, y: -9.313226e-10, z: -0.000000014901161}
+--- !u!1 &1507977015
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1507977016}
+  - component: {fileID: 1507977017}
+  m_Layer: 0
+  m_Name: fire-png-transparent-1_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1507977016
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1507977015}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 4.13902, y: -15.18393, z: -11.921939}
+  m_LocalScale: {x: 0.2058461, y: 0.27134913, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2081649522}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!212 &1507977017
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1507977015}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 2317389894240604731, guid: f4cb84669932963428759b4a51a4f8de, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 17, y: 8.92}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1526126731
 GameObject:
   m_ObjectHideFlags: 0
@@ -53516,12 +53601,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1641151841}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.65123, y: 3.01107, z: 19.31635}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -30.15518, y: -1.1681001, z: 41.260292}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2051500949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1645457525
 GameObject:
@@ -65122,7 +65207,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 549869593}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
   m_Name: 
@@ -73171,6 +73256,7 @@ GameObject:
   - component: {fileID: 1983400527}
   - component: {fileID: 1983400530}
   - component: {fileID: 1983400531}
+  - component: {fileID: 1983400533}
   m_Layer: 0
   m_Name: James
   m_TagString: Untagged
@@ -74235,11 +74321,11 @@ MonoBehaviour:
   maxRandomWait: 10
   stopForPlayer: 0
   stopRange: 2
-  animator: {fileID: 0}
+  animator: {fileID: 1983400533}
   walkingBool: IsWalking
   sprite: {fileID: 0}
   flipSpriteToWalkDirection: 1
-  spriteFacesRight: 1
+  spriteFacesRight: 0
   startAtFirstPoint: 1
   acceleration: 4
   arriveDistance: 0.1
@@ -74294,6 +74380,28 @@ NavMeshAgent:
   m_BaseOffset: -0.33
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!95 &1983400533
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1983400525}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b371b214f1438e244b15bb97e05aa7ad, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &1989886022 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 611d11d1b1778884993bc54324ee8ad1, type: 3}
@@ -74512,6 +74620,7 @@ Transform:
   - {fileID: 1161437053}
   - {fileID: 1422465697}
   - {fileID: 454934308}
+  - {fileID: 1641151843}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2052665905
@@ -82106,7 +82215,7 @@ MonoBehaviour:
   walkingBool: IsWalking
   sprite: {fileID: 0}
   flipSpriteToWalkDirection: 1
-  spriteFacesRight: 0
+  spriteFacesRight: 1
   startAtFirstPoint: 1
   acceleration: 4
   arriveDistance: 0.1
@@ -82133,8 +82242,8 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 3.41
-  m_BaseOffset: -0.47
+  m_Height: 3.77
+  m_BaseOffset: -0.33
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
 --- !u!95 &2061500265
@@ -82419,6 +82528,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1507977016}
   - {fileID: 1685013394}
   - {fileID: 323021307}
   - {fileID: 1028101020}
@@ -89002,42 +89112,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!1 &2127935785
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2127935786}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2127935786
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2127935785}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8, y: 2.3817, z: 16.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1899143043}
+  - {fileID: 2081649522}
   - {fileID: 755174530}
   - {fileID: 1928903803}
   - {fileID: 609882616}
@@ -89049,7 +89129,3 @@ SceneRoots:
   - {fileID: 70705105}
   - {fileID: 2051500949}
   - {fileID: 1818163086}
-  - {fileID: 2127935786}
-  - {fileID: 835647257}
-  - {fileID: 2081649522}
-  - {fileID: 1641151843}
