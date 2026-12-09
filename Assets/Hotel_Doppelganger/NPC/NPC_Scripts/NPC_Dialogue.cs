@@ -186,6 +186,10 @@ public class NPCDialogue : MonoBehaviour
     [DisplayAs("Face Height Adjust (meters)")]
     public float faceHeightAdjust;
 
+    // How far the camera sits from them while talking, e.g. further back for big arm movements. 0 = the usual
+    [DisplayAs("Camera Distance (0 = usual)", Min = 0f)]
+    public float cameraDistance;
+
     // Moves the floating ! and overheard lines
     [DisplayAs("Over-Head Height Adjust (meters)")]
     public float headHeightAdjust;

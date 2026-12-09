@@ -7,8 +7,8 @@ using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
 using Text = UnityEngine.UI.Text;
 
-// NPCs talking among themselves, each line floating over the speaker. Out of earshot the words are jumbled and
-// faded, getting clearer as the player comes closer, so they can see there's something to catch. When hearing it sets something off, a thin bar under the crosshair
+// NPCs talking among themselves, each line floating over the speaker. Out of earshot the words are blurred and
+// faded, getting sharper as the player comes closer, so they can see there's something to catch. When hearing it sets something off, a thin bar under the crosshair
 // fills as the player listens, so they know how long to stay
 [AddComponentMenu("Game/NPC/Overheard Conversation")]
 public class OverheardConversation : MonoBehaviour
@@ -40,7 +40,10 @@ public class OverheardConversation : MonoBehaviour
     private const float AutoTimePerLetter = 0.06f;
     private const float FallbackHeight = 2f;
     private const float EyeDrop = 0.2f;
-    private const string Mumble = "aeiounmhrs";
+    // Faint copies of the line spread out around it, which together read as a blur
+    private const int BlurCopies = 8;
+    private const float BlurCopyAlpha = 0.3f;
+    private const float FarthestFade = 0.55f;
     private const float HopSpeed = 9f;
     private const float BarWidth = 110f;
     private const float BarHeight = 8f;
@@ -66,9 +69,13 @@ public class OverheardConversation : MonoBehaviour
     [DisplayAs("Hearing Distance (meters)", Min = 0f)]
     [SerializeField] private float hearingRange = 6f;
 
-    // How far out the jumbled words can still be seen, as a multiple of the hearing distance
-    [DisplayAs("Jumbled Words Seen Out To (x hearing distance)", Min = 1f)]
+    // How far out the blurry words can still be seen, as a multiple of the hearing distance
+    [DisplayAs("Blurry Words Seen Out To (x hearing distance)", Min = 1f)]
     [SerializeField] private float blurReach = 2.5f;
+
+    // How spread out the words get at their blurriest, as a share of the text size
+    [DisplayAs("Most Blur", Min = 0f, Max = 1f)]
+    [SerializeField] private float blurStrength = 0.3f;
 
     // They stop talking while the player is this close and in plain sight. Hiding behind something, or the
     // lights being dim, lets the player creep closer
@@ -150,6 +157,7 @@ public class OverheardConversation : MonoBehaviour
     private PlayerDialogue dialogue;
     private Canvas bubble;
     private Text bubbleText;
+    private readonly List<Text> blurCopies = new List<Text>();
     private Shadow bubbleShadow;
     private Canvas barCanvas;
     private RectTransform bar;
@@ -251,33 +259,35 @@ public class OverheardConversation : MonoBehaviour
         return Vector3.Angle(viewer.forward, ListenPoint() - viewer.position) <= watchAngle;
     }
 
-    // Fully clear in earshot. Further out, more letters turn to mumble and the words fade a little
+    // Sharp in earshot. Further out, faint copies spread around the words so they smear, and the line fades a little.
+    // It changes smoothly with distance, so nothing jumps while the player walks
     private void ShowBlurred(string line, float clarity)
     {
-        string shown = clarity >= 1f ? line : Jumble(line, clarity);
-        if (bubbleText.text != shown) bubbleText.text = shown;
+        if (line == null) line = string.Empty;
+        if (bubbleText.text != line) bubbleText.text = line;
 
-        bubbleText.color = new Color(textColor.r, textColor.g, textColor.b, textColor.a * Mathf.Lerp(0.55f, 1f, clarity));
-        bubbleShadow.effectColor = new Color(shadowColor.r, shadowColor.g, shadowColor.b, shadowColor.a * Mathf.Lerp(0.55f, 1f, clarity));
-    }
+        float blur = 1f - clarity;
+        float fade = Mathf.Lerp(FarthestFade, 1f, clarity);
+        bubbleText.color = new Color(textColor.r, textColor.g, textColor.b, textColor.a * fade * Mathf.Lerp(1f, 0.2f, blur));
+        bubbleShadow.effectColor = new Color(shadowColor.r, shadowColor.g, shadowColor.b, shadowColor.a * fade * clarity);
 
-    // The same letters always turn to the same mumble, so the words don't flicker while the player walks
-    private static string Jumble(string line, float clarity)
-    {
-        if (string.IsNullOrEmpty(line)) return line;
+        bool blurred = blur > 0.001f;
+        float spread = blur * blurStrength * textSize;
+        Color copyColor = new Color(textColor.r, textColor.g, textColor.b, textColor.a * fade * blur * BlurCopyAlpha);
 
-        var letters = line.ToCharArray();
-        for (int i = 0; i < letters.Length; i++)
+        for (int i = 0; i < blurCopies.Count; i++)
         {
-            if (!char.IsLetterOrDigit(letters[i])) continue;
+            Text copy = blurCopies[i];
+            if (copy.gameObject.activeSelf != blurred) copy.gameObject.SetActive(blurred);
+            if (!blurred) continue;
 
-            float keep = Mathf.Abs(Mathf.Sin((i + 1) * 12.9898f + line.Length * 78.233f) * 43758.5453f) % 1f;
-            if (keep < clarity) continue;
+            if (copy.text != line) copy.text = line;
+            copy.fontSize = textSize;
+            copy.color = copyColor;
 
-            char mumble = Mumble[(i * 7 + line.Length) % Mumble.Length];
-            letters[i] = char.IsUpper(letters[i]) ? char.ToUpperInvariant(mumble) : mumble;
+            float angle = i * Mathf.PI * 2f / blurCopies.Count;
+            copy.rectTransform.anchoredPosition = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * spread;
         }
-        return new string(letters);
     }
 
     // So the new dialogue marker can make way for the speech bubble
@@ -582,6 +592,17 @@ public class OverheardConversation : MonoBehaviour
         RectTransform rect = bubble.GetComponent<RectTransform>();
         rect.sizeDelta = new Vector2(700f, 200f);
         rect.pivot = new Vector2(0.5f, 0f);
+
+        // Made first, so they sit behind the line
+        for (int i = 0; i < BlurCopies; i++)
+        {
+            Text copy = RuntimeUI.CreateText("Blur", bubble.transform, null, textSize, textColor, TextAnchor.LowerCenter, Color.clear, out Shadow copyShadow);
+            if (copyShadow != null) Destroy(copyShadow);
+            RuntimeUI.Stretch(copy.rectTransform);
+            copy.verticalOverflow = VerticalWrapMode.Overflow;
+            copy.gameObject.SetActive(false);
+            blurCopies.Add(copy);
+        }
 
         bubbleText = RuntimeUI.CreateText("Line", bubble.transform, null, textSize, textColor, TextAnchor.LowerCenter, shadowColor, out bubbleShadow);
         RuntimeUI.Stretch(bubbleText.rectTransform);

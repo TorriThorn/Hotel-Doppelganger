@@ -386,6 +386,10 @@ public class PlayerDialogue : MonoBehaviour
     private int presentedFrame = -1;
 
     public bool IsTalking => npc != null;
+    public NPCDialogue CurrentNpc => npc;
+
+    // True while the NPC's own line is still typing out, not Salem's or anyone else's
+    public bool NpcIsSpeaking => npc != null && IsTyping && !SaidBySomeoneElse;
 
     // Also true while the camera is still easing back out after a conversation
     public bool IsBusy => npc != null || returning;
@@ -1224,13 +1228,20 @@ public class PlayerDialogue : MonoBehaviour
         Vector3 away = homePosition - face;
         away.y = 0f;
 
-        float distance = Mathf.Min(zoomDistance, away.magnitude);
+        bool ownDistance = npc != null && npc.cameraDistance > 0f;
+        float wanted = ownDistance ? npc.cameraDistance : zoomDistance;
+
+        float distance = ownDistance ? wanted : Mathf.Min(zoomDistance, away.magnitude);
         if (away.sqrMagnitude < 0.0001f)
         {
             away = homeRotation * Vector3.back;
             away.y = 0f;
-            distance = zoomDistance;
+            distance = wanted;
         }
+
+        // Pulling further back than the player stands could put the camera through a wall
+        if (ownDistance && RaycastIgnoringPlayer(face, away.normalized, distance, out RaycastHit wall))
+            distance = Mathf.Max(0.3f, wall.distance - RevealWallPadding);
 
         zoomPosition = face + away.normalized * distance;
 

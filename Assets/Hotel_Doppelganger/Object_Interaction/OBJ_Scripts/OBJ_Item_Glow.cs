@@ -154,7 +154,7 @@ public class ItemGlow : MonoBehaviour
             }
 
             bool wanted = Wanted(item);
-            if (wanted && showGlow && material != null) DrawGlow(entry);
+            if (wanted && showGlow && material != null) DrawGlow(entry.Meshes);
             UpdateMarker(entry, wanted && showMarker && !talking);
         }
 
@@ -184,9 +184,15 @@ public class ItemGlow : MonoBehaviour
         return item.inventoryItem;
     }
 
-    private void DrawGlow(Tracked entry)
+    // For other things worth spotting, e.g. an Object Highlight on the breaker. Call it every frame it should glow
+    public void DrawGlowFor(MeshFilter[] meshes)
     {
-        foreach (MeshFilter meshFilter in entry.Meshes)
+        if (material != null && meshes != null) DrawGlow(meshes);
+    }
+
+    private void DrawGlow(MeshFilter[] meshes)
+    {
+        foreach (MeshFilter meshFilter in meshes)
         {
             if (meshFilter == null || meshFilter.sharedMesh == null || !meshFilter.gameObject.activeInHierarchy) continue;
             if (!meshFilter.TryGetComponent(out MeshRenderer meshRenderer) || !meshRenderer.enabled) continue;

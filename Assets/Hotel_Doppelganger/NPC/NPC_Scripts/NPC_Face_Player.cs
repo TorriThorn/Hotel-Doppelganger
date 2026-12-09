@@ -1,12 +1,19 @@
 using UnityEngine;
 
-// Turns a sprite NPC to face the camera when the player is close, and always while walking or talking
+// Turns an NPC to face the player's camera once they're close enough.
+// While the NPC is walking or in a conversation it always faces the camera, so the sprite never turns edge-on.
+// Works for 3D models too: with no sprite under it, it turns the model's front (+Z) toward the player
 [AddComponentMenu("Game/NPC/NPC Face Player")]
 public class NPCFacePlayer : MonoBehaviour
 {
     private const float MinFacingDistanceSqr = 0.001f;
 
+    // Fast enough to be facing the camera before the conversation zoom lands
     private const float ConversationTurnSpeed = 10f;
+
+    [Foldout("References (filled in automatically)")]
+    [DisplayAs("Player (optional)")]
+    [SerializeField] private Transform player;
 
     [Header("Facing")]
     [DisplayAs("Notice Distance", Min = 0f)]
@@ -18,27 +25,26 @@ public class NPCFacePlayer : MonoBehaviour
     [DisplayAs("Turn Back When Player Leaves")]
     [SerializeField] private bool returnWhenFar = true;
 
-    // A flat sprite looks the same from either side, so it only turns the short way
+    // A flat sprite looks the same from either side, so it only ever needs to turn the short way
     [DisplayAs("Flat Sprite (never turn more than 90\u00b0)")]
     [SerializeField] private bool flatSprite = true;
-
-    [Foldout("References (filled in automatically)")]
-    [DisplayAs("Player (optional)")]
-    [SerializeField] private Transform player;
 
     private NPCPatrol patrol;
     private Transform viewer;
     private float startYaw;
     private float currentYaw;
+    private bool isModel;
 
     public float NoticeRange { get => noticeRange; set => noticeRange = Mathf.Max(0f, value); }
     public float TurnSpeed { get => turnSpeed; set => turnSpeed = Mathf.Max(0f, value); }
 
+    // Set by the dialogue while this NPC is being talked to
     public bool InConversation { get; set; }
 
     private void Start()
     {
         TryGetComponent(out patrol);
+        isModel = GetComponentInChildren<SpriteRenderer>() == null && GetComponentInChildren<Renderer>() != null;
         startYaw = transform.eulerAngles.y;
         currentYaw = startYaw;
 
@@ -56,13 +62,14 @@ public class NPCFacePlayer : MonoBehaviour
     private void Update()
     {
         if (viewer == null || !TryGetTargetYaw(out float targetYaw)) return;
-        if (flatSprite) targetYaw = ShortestFacing(currentYaw, targetYaw);
+        if (flatSprite && !isModel) targetYaw = ShortestFacing(currentYaw, targetYaw);
 
         float speed = InConversation ? Mathf.Max(turnSpeed, ConversationTurnSpeed) : turnSpeed;
         currentYaw = Mathf.LerpAngle(currentYaw, targetYaw, speed * Time.deltaTime);
         transform.rotation = Quaternion.Euler(0f, currentYaw, 0f);
     }
 
+    // Facing the player and facing directly away put the sprite in the same plane, so take whichever is closer
     private static float ShortestFacing(float from, float target)
     {
         float flipped = target + 180f;
@@ -78,8 +85,8 @@ public class NPCFacePlayer : MonoBehaviour
         bool alwaysFace = InConversation || (patrol != null && patrol.IsWalking);
         if ((alwaysFace || distanceSqr <= noticeRange * noticeRange) && distanceSqr > MinFacingDistanceSqr)
         {
-            // Sprites show their front toward -Z, so point +Z away from the camera
-            yaw = Mathf.Atan2(-toViewer.x, -toViewer.z) * Mathf.Rad2Deg;
+            // Sprites show their front toward -Z, so point +Z away from the camera. Models face +Z, so point it at the camera
+            yaw = isModel ? Mathf.Atan2(toViewer.x, toViewer.z) * Mathf.Rad2Deg : Mathf.Atan2(-toViewer.x, -toViewer.z) * Mathf.Rad2Deg;
             return true;
         }
 

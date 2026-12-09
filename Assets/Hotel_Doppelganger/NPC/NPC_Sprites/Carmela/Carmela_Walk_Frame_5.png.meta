@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 611522e8eed18f046a37ef5d4a0abccf
+guid: 6594ebede38c3474197884907c86e985
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4624420610909827483
-    second: Carmela_Walk_Frame5_0
+      213: 1591565398901588896
+    second: Carmela_Walk_Frame_5_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Carmela_Walk_Frame5_0
+      name: Carmela_Walk_Frame_5_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 944
-        height: 1187
+        width: 1640
+        height: 2360
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b91764d5b0e3d2040800000000000000
-      internalID: 4624420610909827483
+      spriteID: 0a3055e3c40661610800000000000000
+      internalID: 1591565398901588896
       vertices: []
       indices: 
       edges: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 2529ac0c45cfa834b947f49cd060676d
+    spriteID: eb7bc62452fa51d4faaf19bc22b50748
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Carmela_Walk_Frame5_0: 4624420610909827483
+      Carmela_Walk_Frame_5_0: 1591565398901588896
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

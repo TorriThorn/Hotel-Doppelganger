@@ -8,8 +8,9 @@ using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
 using Text = UnityEngine.UI.Text;
 
-// Title screen with Start, How To Play, and a Playtest page of settings for testing (also opened mid-game
-// with F1). Builds its own UI at runtime
+// Title screen with Start, How To Play, and a Playtest page for changing settings while testing.
+// Playtest settings are grouped into sections, each on its own page. It can also be opened mid-game with F1.
+// Builds its own UI at runtime
 [AddComponentMenu("Game/UI/Main Menu")]
 public class MainMenu : MonoBehaviour
 {
@@ -44,43 +45,25 @@ public class MainMenu : MonoBehaviour
     [DisplayAs("Game Title")]
     [SerializeField] private string gameTitle = "My Game";
 
-    // Blank: Start just closes the menu over this scene
-    [DisplayAs("Scene To Load (optional)")]
-    [SerializeField] private string sceneToLoad = "";
-
-    [DisplayAs("Pause Game Behind Menu")]
-    [SerializeField] private bool pauseWhileOpen = true;
-
-    [DisplayAs("Show Playtest Button")]
-    [SerializeField] private bool showPlaytestButton = true;
-
-    [DisplayAs("Open With F1 During Play")]
-    [SerializeField] private bool allowInGamePlaytest = true;
-
-    [Foldout("Button Text")]
     [DisplayAs("Start Button Text")]
     [SerializeField] private string startText = "Start";
 
     [DisplayAs("Tutorial Button Text")]
     [SerializeField] private string tutorialButtonText = "How To Play";
 
-    [DisplayAs("Playtest Button Text", ShowIf = nameof(showPlaytestButton))]
-    [SerializeField] private string playtestButtonText = "Playtest";
+    // Empty: the menu sits over this scene and just closes. Filled in: Start loads that scene instead
+    [Header("Starting The Game")]
+    [DisplayAs("Scene To Load (optional)")]
+    [SerializeField] private string sceneToLoad = "";
 
-    [DisplayAs("Back Button Text")]
-    [SerializeField] private string backText = "Back";
+    [DisplayAs("Pause Game Behind Menu")]
+    [SerializeField] private bool pauseWhileOpen = true;
 
-    [DisplayAs("Reset Page Button Text")]
-    [SerializeField] private string resetText = "Reset To Defaults";
-
-    [DisplayAs("Reset Everything Button Text")]
-    [SerializeField] private string resetAllText = "Reset Everything";
-
-    [Foldout("Page Text")]
-    [DisplayAs("How To Play Title")]
+    [Header("How To Play Page")]
+    [DisplayAs("Page Title")]
     [SerializeField] private string tutorialTitle = "How To Play";
 
-    [DisplayAs("How To Play Text", Lines = 12)]
+    [DisplayAs("Page Text", Lines = 12)]
     [SerializeField]
     private string tutorialText =
         "WASD  -  Walk\n" +
@@ -96,8 +79,27 @@ public class MainMenu : MonoBehaviour
         "Tab  -  Leave a conversation\n" +
         "J  -  Open or close the journal and inventory";
 
+    [DisplayAs("Back Button Text")]
+    [SerializeField] private string backText = "Back";
+
+    [Header("Playtest")]
+    [DisplayAs("Show Playtest Button")]
+    [SerializeField] private bool showPlaytestButton = true;
+
+    [DisplayAs("Playtest Button Text", ShowIf = nameof(showPlaytestButton))]
+    [SerializeField] private string playtestButtonText = "Playtest";
+
+    [DisplayAs("Open With F1 During Play")]
+    [SerializeField] private bool allowInGamePlaytest = true;
+
     [DisplayAs("Playtest Page Title")]
     [SerializeField] private string playtestTitle = "Playtest";
+
+    [DisplayAs("Reset Page Button Text")]
+    [SerializeField] private string resetText = "Reset To Defaults";
+
+    [DisplayAs("Reset Everything Button Text")]
+    [SerializeField] private string resetAllText = "Reset Everything";
 
     [Foldout("Look")]
     [DisplayAs("Font (optional)")]
@@ -158,6 +160,10 @@ public class MainMenu : MonoBehaviour
     [DisplayAs("Buttons Box Width", Min = 0f)]
     [SerializeField] private float buttonsWidth = 420f;
 
+    // Moves the title and buttons down from the middle of the screen, e.g. to clear a title drawn into the background
+    [DisplayAs("Move Main Menu Down By")]
+    [SerializeField] private float mainMenuDrop = 160f;
+
     [DisplayAs("How To Play Box Width", Min = 0f)]
     [SerializeField] private float tutorialWidth = 900f;
 
@@ -208,7 +214,7 @@ public class MainMenu : MonoBehaviour
 
     public bool IsOpen { get; private set; }
 
-    // Raised when Start closes the menu over this scene, e.g. to begin the intro
+    // Raised when Start closes the menu over this scene, e.g. so the intro cutscene can begin
     public event Action GameStarted;
 
     private MenuList CurrentList
@@ -238,7 +244,7 @@ public class MainMenu : MonoBehaviour
         if (canvas != null) ApplyLook();
     }
 
-    // In Start so every NPC has registered first
+    // Built in Start rather than Awake so every NPC has registered and every value holds its starting setting
     private void Start()
     {
         BuildSettings();
@@ -354,7 +360,7 @@ public class MainMenu : MonoBehaviour
         return dialogue == null || !dialogue.IsTalking;
     }
 
-    // Sections go back to the Playtest page; an F1 Playtest page goes back to the game
+    // Sections go back to the Playtest page. From a Playtest page opened with F1, Back returns to the game
     private void GoBack()
     {
         if (page == Page.Section) ShowPage(Page.Playtest);
@@ -491,7 +497,7 @@ public class MainMenu : MonoBehaviour
         return section;
     }
 
-    // Each screen size once, since Unity lists every refresh rate separately
+    // Lists each screen size once (Unity reports every refresh rate separately). Skipped where only one size exists, e.g. in the editor
     private void AddResolution(SettingsSection section)
     {
         var sizes = new List<Vector2Int>();
@@ -508,7 +514,7 @@ public class MainMenu : MonoBehaviour
         var names = new string[sizes.Count];
         for (int i = 0; i < sizes.Count; i++) names[i] = sizes[i].x + " x " + sizes[i].y;
 
-        // Screen.width lags a frame behind, so the index is tracked here
+        // Screen.width only updates a frame after a change, so the chosen index is tracked here instead
         resolutionIndex = sizes.IndexOf(current);
         section.Settings.Add(MenuSetting.Choice("Resolution", names, () => resolutionIndex, i =>
         {
@@ -523,7 +529,7 @@ public class MainMenu : MonoBehaviour
         return index >= 0 ? index : FrameRates.Length - 1;
     }
 
-    // Falls back to the default if every NPC has since been removed
+    // Falls back to the type's default if every NPC has been removed since the menu was built
     private static T ReadNPC<T>(Func<NPCPatrol, T> read)
     {
         IReadOnlyList<NPCPatrol> npcs = NPCPatrol.Active;
@@ -571,7 +577,7 @@ public class MainMenu : MonoBehaviour
         background = RuntimeUI.CreateImage("Background", canvas.transform, backgroundColor);
         RuntimeUI.Stretch(background.rectTransform);
 
-        // Crops rather than stretches
+        // Fills the screen at the image's own shape, cropping the edges rather than stretching it
         picture = RuntimeUI.CreateImage("Background Image", canvas.transform, Color.white);
         RuntimeUI.Stretch(picture.rectTransform);
         pictureFit = picture.gameObject.AddComponent<AspectRatioFitter>();
@@ -593,6 +599,8 @@ public class MainMenu : MonoBehaviour
     {
         RectTransform pageRect = RuntimeUI.CreateCenteredColumn("Main Page", canvas.transform, 56f);
         mainPage = pageRect.gameObject;
+        pageRect.offsetMin = new Vector2(0f, -mainMenuDrop);
+        pageRect.offsetMax = new Vector2(0f, -mainMenuDrop);
 
         titleText = CreateText("Title", pageRect, titleSize, TextAnchor.MiddleCenter);
         titleText.rectTransform.sizeDelta = new Vector2(1600f, 0f);
@@ -659,7 +667,7 @@ public class MainMenu : MonoBehaviour
         return box.transform;
     }
 
-    // Pushes Inspector values onto the built UI
+    // Pushes Inspector values onto the built UI. Runs once after building, then whenever a value is edited
     private void ApplyLook()
     {
         UpdateStyle();
@@ -681,7 +689,7 @@ public class MainMenu : MonoBehaviour
         foreach (SettingsSection section in sections) section.List.MarkDirty();
     }
 
-    // The F1 Playtest page skips the image so changes show in the game behind it
+    // The image is for the title screen. The F1 Playtest page keeps the tinted game view, so changes can be seen behind it
     private void UpdateBackground()
     {
         bool useImage = backgroundImage != null && !openedInGame;

@@ -366,6 +366,14 @@ public class NPCDragEditor : FoldoutInspector { }
 public class MonsterChangeEditor : FoldoutInspector { }
 
 [CanEditMultipleObjects]
+[CustomEditor(typeof(NPCModelAnimator))]
+public class NPCModelAnimatorEditor : FoldoutInspector { }
+
+[CanEditMultipleObjects]
+[CustomEditor(typeof(ObjectHighlight))]
+public class ObjectHighlightEditor : FoldoutInspector { }
+
+[CanEditMultipleObjects]
 [CustomEditor(typeof(FloatingBottle))]
 public class FloatingBottleEditor : FoldoutInspector { }
 
