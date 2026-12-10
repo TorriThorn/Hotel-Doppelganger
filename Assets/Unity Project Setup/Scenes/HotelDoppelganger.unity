@@ -17350,7 +17350,7 @@ GameObject:
   m_Component:
   - component: {fileID: 323021307}
   m_Layer: 0
-  m_Name: Lounge_Interior
+  m_Name: Hotel_Interior
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17369,6 +17369,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1685013394}
+  - {fileID: 1507977016}
   - {fileID: 803221928}
   m_Father: {fileID: 2081649522}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -41389,11 +41391,15 @@ MonoBehaviour:
     and references to drug and alcohol use.
 
 
+    Generative AI tools were used in making parts of this game.
+
+
     Player discretion is advised.'
-  showOnEveryLoad: 0
   buildLabel: 
   continueText: Press any key to continue
   minimumTime: 1.5
+  autoContinue: 6
+  showOnEveryLoad: 0
   font: {fileID: 12800000, guid: ad7ed72db7e37164a975cfa705c9e0db, type: 3}
   backgroundColor: {r: 0, g: 0, b: 0, a: 1}
   titleColor: {r: 1, g: 0, b: 0, a: 1}
@@ -48608,9 +48614,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1028101019}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 25.639019, y: -0.79393005, z: -11.796869}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -0.00045001032, y: 0.07075, z: 0.112500004}
+  m_LocalScale: {x: 0.004999998, y: 0.005, z: 0.004999998}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 846153295}
@@ -48624,7 +48630,7 @@ Transform:
   - {fileID: 1645457526}
   - {fileID: 602110072}
   - {fileID: 435647578}
-  m_Father: {fileID: 2081649522}
+  m_Father: {fileID: 543450652009376590}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1050029009
 GameObject:
@@ -49584,7 +49590,8 @@ MonoBehaviour:
   howToPlayVersion: 1
   showCreditsButton: 1
   creditsButtonText: Credits
-  creditsTitle: Meet The Team
+  creditsTitle: Credits
+  teamHeader: The Team
   credits:
   - name: Torri
     roles: Programmer, Technical Director
@@ -49601,6 +49608,33 @@ MonoBehaviour:
   - name: Lily
     roles: Additional Contributor
   creditsFooter: 
+  assetsTitle: 3D Models
+  assetCredits:
+  - title: Character (Type Detective)
+    author: LokitoBlu
+    license: CC Attribution
+    source: Sketchfab
+  - title: Wine Bottle
+    author: Sean Thomas
+    license: CC Attribution
+    source: Sketchfab
+  - title: Light Switch
+    author: Jimmy Johansson
+    license: CC Attribution
+    source: Sketchfab
+  - title: Scrunched Paper
+    author: abdillaamy
+    license: CC Attribution
+    source: Sketchfab
+  - title: logs
+    author: _dark_alice_
+    license: CC Attribution
+    source: Sketchfab
+  - title: Very low poly sand pile
+    author: st4lwart
+    license: CC Attribution
+    source: Sketchfab
+  creditsViewHeight: 620
   showPlaytestButton: 1
   playtestButtonText: Settings
   allowInGamePlaytest: 1
@@ -52871,12 +52905,12 @@ Transform:
   m_GameObject: {fileID: 1507977015}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 2.692, y: -15.18393, z: -11.921939}
-  m_LocalScale: {x: 0.2058461, y: 0.27134913, z: 1}
+  m_LocalPosition: {x: -2.2462392, y: -7.6400003, z: 21.53986}
+  m_LocalScale: {x: 0.20584612, y: 0.27134913, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 543450653293215426}
-  m_Father: {fileID: 2081649522}
+  m_Father: {fileID: 323021307}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!212 &1507977017
 SpriteRenderer:
@@ -64153,11 +64187,11 @@ Transform:
   m_GameObject: {fileID: 1685013388}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.731529, y: -15.6039295, z: -8.02687}
+  m_LocalPosition: {x: -0.20670986, y: -8.059999, z: 25.434929}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2081649522}
+  m_Father: {fileID: 323021307}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1690705977
 GameObject:
@@ -72102,15 +72136,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1899143042}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.21536, y: 14.17776, z: -13.22736}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.0763402, y: -3.11617, z: -36.614227}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 203844589}
   - {fileID: 528692166}
   - {fileID: 722122629}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2081649522}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1901555281
 GameObject:
@@ -81668,10 +81702,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1507977016}
-  - {fileID: 1685013394}
+  - {fileID: 1899143043}
   - {fileID: 323021307}
-  - {fileID: 1028101020}
   - {fileID: 543450652009376590}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -88550,6 +88582,7 @@ Transform:
   m_LocalScale: {x: 200.00002, y: 200, z: 200.00002}
   m_ConstrainProportionsScale: 1
   m_Children:
+  - {fileID: 1028101020}
   - {fileID: 3417444161944997929}
   - {fileID: 7527489304907925488}
   - {fileID: 356048741481628256}
@@ -96029,7 +96062,6 @@ SceneRoots:
   - {fileID: 609882616}
   - {fileID: 268677378}
   - {fileID: 1354594633}
-  - {fileID: 1899143043}
   - {fileID: 2081649522}
   - {fileID: 692486165}
   - {fileID: 755174530}
