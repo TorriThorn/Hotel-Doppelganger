@@ -91,11 +91,8 @@ The Level 1 script is written in code and added with menu items on NPC Dialogue'
 ### Testing
 
 - **Chapter Skip:** turn it on in **Settings → Experimental**. The number keys then jump straight to a chapter, skipping the menu and intro.
-- **Tuning pages:** tick **Show Tuning Pages (for testing)** on the Main Menu. Walk speed, gravity, grab reach, talk distance, NPC timings and game speed then appear in Settings.
-- **Gizmos:** select an NPC in Play mode to see its route, its NavMesh path and any trip it's on.
 
 ## Working on the project
 
-- Paste updated scripts over the existing file rather than adding a second copy. Two scripts with the same class won't compile.
 - Keep serialized field names when editing scripts, so values already set in the scene aren't lost.
 - New Inspector fields should use `DisplayAs` with a plain-English name, and comments go on the line above.
