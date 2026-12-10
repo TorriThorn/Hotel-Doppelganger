@@ -40,7 +40,7 @@ Fall 2026–2027
 
 ## Getting started
 
-1. Install **Unity 6** through Unity Hub.
+1. Install **Unity 6** and **Maya 2027**.
 2. Clone this repository and add the folder in Unity Hub.
 3. Open the project. Unity imports the packages it needs, including:
    - **Input System**, for all keyboard and mouse input
