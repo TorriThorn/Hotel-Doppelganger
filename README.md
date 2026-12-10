@@ -4,8 +4,6 @@ A first-person supernatural murder mystery made in Unity 6.
 
 On a late Thursday night at the infamous Hotel Eclipse, master inventor Geno Jones is found in the elevator, nearly cleaved in two. Detective Salem has six suspects in the lobby, and more than one of them may be a monster in disguise. Question them, collect evidence, catch their lies and work out who, or what, they really are. Accuse only when you're certain: one wrong guess and you'll end up like Geno.
 
-Level 1 is playable from start to finish, ending in the reveal of the merman hiding among the guests.
-
 Generative AI tools were used in making parts of this game.
 
 ## Team
