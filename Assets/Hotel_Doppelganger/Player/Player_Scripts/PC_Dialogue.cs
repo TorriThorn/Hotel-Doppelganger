@@ -71,6 +71,8 @@ public class PlayerDialogue : MonoBehaviour
     private const float FirstLetterDelay = 0.15f;
     private const float MouseMoveThresholdSqr = 1f;
     private const float LineOfSightPadding = 0.02f;
+    // How far up from the middle of an NPC's collider the head check sits, as a share of half its height
+    private const float HeadHeightShare = 0.8f;
     private const int MaxNumberKeys = 9;
     private const int SortingOrder = 100;
     private const float MarkerPixelsPerMeter = 100f;
@@ -658,13 +660,23 @@ public class PlayerDialogue : MonoBehaviour
             if (toPoint.sqrMagnitude > rangeSqr) continue;
 
             float score = Vector3.Cross(direction, toPoint).sqrMagnitude;
-            if (score >= bestScore || !HasLineOfSight(origin, toPoint, candidate)) continue;
+            if (score >= bestScore || !CanSeeAny(origin, toPoint, hit.collider, candidate)) continue;
 
             bestScore = score;
             best = candidate;
         }
 
         return best;
+    }
+
+    // The nearest point can be hidden, e.g. legs behind a hearth, so the middle and the head count too
+    private bool CanSeeAny(Vector3 origin, Vector3 toPoint, Collider body, NPCDialogue target)
+    {
+        if (HasLineOfSight(origin, toPoint, target)) return true;
+
+        Bounds bounds = body.bounds;
+        if (HasLineOfSight(origin, bounds.center - origin, target)) return true;
+        return HasLineOfSight(origin, bounds.center + Vector3.up * bounds.extents.y * HeadHeightShare - origin, target);
     }
 
     private bool HasLineOfSight(Vector3 origin, Vector3 toPoint, NPCDialogue target)
@@ -687,7 +699,7 @@ public class PlayerDialogue : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             RaycastHit hit = rayHits[i];
-            if ((found && hit.distance >= closest.distance) || IsOwnOrHeld(hit)) continue;
+            if ((found && hit.distance >= closest.distance) || IsOwnOrHeld(hit) || IsInvisibleWall(hit.collider)) continue;
 
             closest = hit;
             found = true;
@@ -701,6 +713,10 @@ public class PlayerDialogue : MonoBehaviour
         if (hit.collider.transform.IsChildOf(transform)) return true;
         return grabber != null && grabber.HeldObject != null && hit.rigidbody == grabber.HeldObject;
     }
+
+    // A collider with nothing drawn on it or under it, e.g. a box keeping the player out of the fire, doesn't hide anyone
+    private static bool IsInvisibleWall(Collider hitCollider) =>
+        hitCollider.GetComponentInParent<NPCDialogue>() == null && hitCollider.GetComponentInChildren<Renderer>() == null;
 
     // ClosestPoint doesn't work on concave mesh colliders
     private static Vector3 ClosestPointOn(Collider hitCollider, Vector3 position) =>
