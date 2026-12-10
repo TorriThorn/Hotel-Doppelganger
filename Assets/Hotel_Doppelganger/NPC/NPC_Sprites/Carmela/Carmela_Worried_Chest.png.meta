@@ -118,10 +118,10 @@ TextureImporter:
       name: Carmela_Worried_Chest_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 954
-        height: 1212
+        x: 188
+        y: 255
+        width: 584
+        height: 744
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

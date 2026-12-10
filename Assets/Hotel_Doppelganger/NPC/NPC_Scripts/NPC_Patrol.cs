@@ -32,8 +32,28 @@ public class NPCPatrol : MonoBehaviour
         public bool cached;
     }
 
+    [Serializable]
+    public class Detour
+    {
+        [DisplayAs("When Going To")]
+        public Transform stop;
+
+        // Walked in order, without stopping, before the stop itself
+        public List<Transform> passBy = new List<Transform>();
+
+        // Off, it takes the detour every time it goes there
+        [DisplayAs("Only The First Time")]
+        public bool once = true;
+
+        [NonSerialized]
+        public bool used;
+    }
+
     private const float MovingSpeedThreshold = 0.05f;
     private const float RetargetDistance = 0.75f;
+    // WalkVia spots only need passing near, so the NPC rounds them instead of stopping dead on them
+    private const float ViaPassDistance = 0.6f;
+    private const float ViaSearchDistance = 2f;
     private const float StuckSpeedThreshold = 0.1f;
     private const float FlipDeadZone = 0.1f;
     // A new direction has to last this long before the sprite turns, so corners and bumps don't make it twitch
@@ -62,6 +82,10 @@ public class NPCPatrol : MonoBehaviour
 
     [DisplayAs("Longest Wait (seconds)", ShowIf = nameof(randomWait), Min = 0f)]
     [SerializeField] private float maxRandomWait = 10f;
+
+    // However it's sent there (any event, any script), heading to the stop goes past these spots first
+    [Foldout("Detours")]
+    [SerializeField] private List<Detour> detours = new List<Detour>();
 
     [Foldout("Stopping For The Player")]
     [DisplayAs("Stop When Player Is Close")]
@@ -131,11 +155,16 @@ public class NPCPatrol : MonoBehaviour
     private bool isStopped;
     private bool stopOnArrival;
     private Waypoint movingSpot;
+    private readonly List<Waypoint> viaQueued = new List<Waypoint>();
+    private readonly List<Waypoint> stopsAhead = new List<Waypoint>();
+    private readonly List<Waypoint> viaUsed = new List<Waypoint>();
+    private int viaUsedFrame = -1;
+    private bool warping;
 
     private int walkingHash;
     private bool hasWalkingBool;
 
-    // For things like the Playtest menu that adjust every patrol at once
+    // For things like the Settings tuning pages that adjust every patrol at once
     public static IReadOnlyList<NPCPatrol> Active => active;
 
     public bool IsWalking { get; private set; }
@@ -268,6 +297,7 @@ public class NPCPatrol : MonoBehaviour
 
     public void StopPatrol()
     {
+        ClearVia();
         isStopped = true;
         stopOnArrival = false;
         waitTimer = 0f;
@@ -289,7 +319,29 @@ public class NPCPatrol : MonoBehaviour
         waypoint.position = point.position;
         waypoint.cached = true;
 
-        target = waypoint;
+        // Asked again for the stop it's already heading to, e.g. by a second event: keeps any WalkVia spots on the way
+        bool sameStop = !isStopped && stopOnArrival && stopsAhead.Count > 0 && stopsAhead[stopsAhead.Count - 1].point == point;
+        if (sameStop && viaQueued.Count == 0) return;
+
+        // Another Stop At Waypoint in the same event as the WalkVia: the spots still come first
+        if (viaQueued.Count == 0 && viaUsedFrame == Time.frameCount) viaQueued.AddRange(viaUsed);
+        if (viaQueued.Count == 0 && !warping) QueueDetour(point);
+
+        // Any spots queued with WalkVia come first, then this one
+        stopsAhead.Clear();
+        if (viaQueued.Count > 0)
+        {
+            viaUsed.Clear();
+            viaUsed.AddRange(viaQueued);
+            viaUsedFrame = Time.frameCount;
+
+            target = viaQueued[0];
+            for (int i = 1; i < viaQueued.Count; i++) stopsAhead.Add(viaQueued[i]);
+            stopsAhead.Add(waypoint);
+            viaQueued.Clear();
+        }
+        else target = waypoint;
+
         isStopped = false;
         stopOnArrival = true;
         isFinished = false;
@@ -302,8 +354,11 @@ public class NPCPatrol : MonoBehaviour
     {
         if (point == null) return;
 
+        ClearVia();
         Teleport(UsingAgent ? point.position : Flatten(point.position));
+        warping = true;
         StopAtWaypoint(point);
+        warping = false;
     }
 
     // Skips the rest of a walk to a stopping spot, e.g. when testing jumps straight to a chapter
@@ -311,6 +366,8 @@ public class NPCPatrol : MonoBehaviour
     {
         if (target == null || isStopped || !stopOnArrival) return;
 
+        if (stopsAhead.Count > 0) target = stopsAhead[stopsAhead.Count - 1];
+        stopsAhead.Clear();
         Vector3 spot = target.cached || target.point == null ? target.position : target.point.position;
         Teleport(UsingAgent ? spot : Flatten(spot));
     }
@@ -329,6 +386,7 @@ public class NPCPatrol : MonoBehaviour
         gap.y = 0f;
         if (isStopped && gap.sqrMagnitude < retarget) return;
 
+        ClearVia();
         movingSpot.position = position;
         target = movingSpot;
         isStopped = false;
@@ -338,13 +396,72 @@ public class NPCPatrol : MonoBehaviour
         destinationSet = false;
     }
 
+    // Passes by this spot on the way to the next Stop At Waypoint, e.g. to steer round furniture. Call it just before
+    // Stop At Waypoint in the same event (several in a row are walked in order), or while already heading to a stop
+    public void WalkVia(Transform point)
+    {
+        if (point == null) return;
+
+        var via = new Waypoint { point = point, position = OnNavMesh(point.position), cached = true };
+        bool headingToStop = target != null && stopOnArrival && !isStopped;
+        if (!headingToStop)
+        {
+            viaQueued.Add(via);
+            return;
+        }
+
+        // Remembered, in case a later entry in the same event sends it to another stop
+        if (viaUsedFrame != Time.frameCount) viaUsed.Clear();
+        viaUsed.Add(via);
+        viaUsedFrame = Time.frameCount;
+
+        if (stopsAhead.Count == 0)
+        {
+            stopsAhead.Add(target);
+            target = via;
+            StopAgent();
+        }
+        else stopsAhead.Insert(stopsAhead.Count - 1, via);
+    }
+
     public void ResumePatrol()
     {
+        ClearVia();
         isStopped = false;
         stopOnArrival = false;
         target = null;
         routeIndex = 0;
         BuildRoute();
+    }
+
+    private float ArriveDistanceNow => stopsAhead.Count > 0 ? Mathf.Max(arriveDistance, ViaPassDistance) : arriveDistance;
+
+    private void QueueDetour(Transform stop)
+    {
+        foreach (Detour detour in detours)
+        {
+            if (detour == null || detour.stop != stop || (detour.once && detour.used)) continue;
+
+            detour.used = true;
+            foreach (Transform spot in detour.passBy)
+            {
+                if (spot != null) viaQueued.Add(new Waypoint { point = spot, position = OnNavMesh(spot.position), cached = true });
+            }
+            return;
+        }
+    }
+
+    // A spot a little above the floor or inside a rug still counts, instead of being skipped as unreachable
+    private Vector3 OnNavMesh(Vector3 position)
+    {
+        if (UsingAgent && NavMesh.SamplePosition(position, out NavMeshHit hit, ViaSearchDistance, NavMesh.AllAreas)) return hit.position;
+        return position;
+    }
+
+    private void ClearVia()
+    {
+        viaQueued.Clear();
+        stopsAhead.Clear();
     }
 
     private void ConfigureAgent()
@@ -459,6 +576,16 @@ public class NPCPatrol : MonoBehaviour
 
     private void Arrive()
     {
+        // Passing a WalkVia spot: straight on to the next, keeping up speed
+        if (stopOnArrival && stopsAhead.Count > 0)
+        {
+            target = stopsAhead[0];
+            stopsAhead.RemoveAt(0);
+            destinationSet = false;
+            stuckTimer = 0f;
+            return;
+        }
+
         speed = 0f;
         stuckTimer = 0f;
         StopAgent();
@@ -517,11 +644,12 @@ public class NPCPatrol : MonoBehaviour
 
         bool blocked = Paused || IsPlayerNearby();
         agent.isStopped = blocked;
+        agent.autoBraking = stopsAhead.Count == 0;
         agent.speed = walkSpeed;
         agent.acceleration = acceleration;
 
         // An unreachable point is skipped; a partial path counts as arriving
-        if (!agent.pathPending && (agent.pathStatus == NavMeshPathStatus.PathInvalid || agent.remainingDistance <= arriveDistance))
+        if (!agent.pathPending && (agent.pathStatus == NavMeshPathStatus.PathInvalid || agent.remainingDistance <= ArriveDistanceNow))
         {
             Arrive();
             return;
@@ -560,14 +688,14 @@ public class NPCPatrol : MonoBehaviour
         if (keepHeight) toTarget.y = 0f;
         float distance = toTarget.magnitude;
 
-        if (distance <= arriveDistance)
+        if (distance <= ArriveDistanceNow)
         {
             Arrive();
             return;
         }
 
         float desiredSpeed = Paused || IsPlayerNearby() ? 0f : walkSpeed;
-        desiredSpeed = Mathf.Min(desiredSpeed, Mathf.Sqrt(2f * acceleration * distance));
+        if (stopsAhead.Count == 0) desiredSpeed = Mathf.Min(desiredSpeed, Mathf.Sqrt(2f * acceleration * distance));
         speed = Mathf.MoveTowards(speed, desiredSpeed, acceleration * Time.deltaTime);
 
         Vector3 direction = toTarget / distance;
@@ -670,10 +798,11 @@ public class NPCPatrol : MonoBehaviour
         sprite.flipX = wantFlip;
     }
 
-    // Green: route. Cyan: NavMesh path. Orange: player stop range
+    // Green: route. Cyan: NavMesh path. Magenta: a trip to a stop, through any WalkVia spots. Orange: player stop range
     private void OnDrawGizmosSelected()
     {
         DrawRouteGizmos();
+        DrawTripGizmos();
 
         if (UnityEngine.Application.isPlaying && UsingAgent && agent.hasPath)
         {
@@ -686,6 +815,24 @@ public class NPCPatrol : MonoBehaviour
         {
             Gizmos.color = new Color(1f, 0.5f, 0.2f, 0.6f);
             Gizmos.DrawWireSphere(transform.position, stopRange);
+        }
+    }
+
+    private void DrawTripGizmos()
+    {
+        if (!UnityEngine.Application.isPlaying || target == null || isStopped || !stopOnArrival) return;
+
+        Gizmos.color = Color.magenta;
+        Vector3 previous = transform.position;
+        Gizmos.DrawLine(previous, target.position);
+        Gizmos.DrawWireSphere(target.position, 0.2f);
+        previous = target.position;
+
+        foreach (Waypoint spot in stopsAhead)
+        {
+            Gizmos.DrawLine(previous, spot.position);
+            Gizmos.DrawWireSphere(spot.position, 0.2f);
+            previous = spot.position;
         }
     }
 

@@ -77,19 +77,6 @@ public class IntroCutscene : MonoBehaviour
         [DisplayAs("Effect")]
         public Effect effect;
 
-        // Plays once when this line appears, e.g. a voice-over or a thump
-        [DisplayAs("Sound (optional)")]
-        public AudioClip sound;
-
-        // For a sound that's too loud: 0 keeps it at full volume, 0.5 is half as loud, 1 is silent
-        [DisplayAs("Turn Sound Down", Min = 0f, Max = 1f)]
-        public float soundTurnDown;
-
-        // Plays on repeat while this line is showing, and carries on without restarting into the next line if
-        // that one uses the same sound, e.g. crying under Helena's lines
-        [DisplayAs("Looping Sound (optional)")]
-        public AudioClip loopSound;
-
         // The scene stops after this line and fires On Waiting, then carries on when Continue is called
         [DisplayAs("Wait Here For An Event")]
         public bool waitHere;
@@ -179,12 +166,6 @@ public class IntroCutscene : MonoBehaviour
     [SerializeField] private List<Line> lines = DefaultLines();
 
     [SerializeField] private List<Profile> profiles = DefaultProfiles();
-
-    [DisplayAs("Sound Volume", Min = 0f, Max = 1f)]
-    [SerializeField] private float soundVolume = 1f;
-
-    [DisplayAs("Looping Sound Volume", Min = 0f, Max = 1f)]
-    [SerializeField] private float loopVolume = 0.6f;
 
     [Foldout("Typing")]
     [DisplayAs("Letters Per Second", Min = 1f)]
@@ -311,15 +292,14 @@ public class IntroCutscene : MonoBehaviour
 
     private bool skipWhenReady;
 
-    // One for each line's Sound, one for the Looping Sound
-    private AudioSource lineAudio;
-    private AudioSource loopAudio;
-
     public static bool IsPlaying { get; private set; }
 
     private bool showingAside;
     private bool asideWaits;
     private Canvas boxLayer;
+    private VoicePlayer voice;
+    private int voiceLine;
+    private string voiceSpeaker;
 
     private bool IsTyping => visibleLetters < typedLine.Length;
 
@@ -329,14 +309,7 @@ public class IntroCutscene : MonoBehaviour
         if (player == null) player = FindAnyObjectByType<FirstPersonController>();
         if (menu == null) menu = FindAnyObjectByType<MainMenu>();
         if (dialogue == null) dialogue = FindAnyObjectByType<PlayerDialogue>();
-
-        lineAudio = gameObject.AddComponent<AudioSource>();
-        lineAudio.playOnAwake = false;
-        lineAudio.spatialBlend = 0f;
-        loopAudio = gameObject.AddComponent<AudioSource>();
-        loopAudio.playOnAwake = false;
-        loopAudio.spatialBlend = 0f;
-        loopAudio.loop = true;
+        voice = new VoicePlayer(this, false);
 
         BuildUI();
     }
@@ -365,6 +338,7 @@ public class IntroCutscene : MonoBehaviour
 
     private void Update()
     {
+        UpdateVoice();
         if (state == State.Idle) return;
 
         HoldGameplay();
@@ -448,7 +422,6 @@ public class IntroCutscene : MonoBehaviour
         readyTime = Time.unscaledTime + InputDelay;
         state = State.Reading;
         while (state == State.Reading || state == State.Waiting) yield return null;
-        StopLineSounds();
 
         // Fade to black, swap the cutscene out for the game, then fade back in on the lounge
         yield return Animate(FadeOutTime, SetFade);
@@ -505,8 +478,10 @@ public class IntroCutscene : MonoBehaviour
         hintText.gameObject.SetActive(false);
         nextArrow.gameObject.SetActive(false);
         portrait.gameObject.SetActive(false);
+        voiceSpeaker = show ? speakerName : null;
         if (!show) return;
 
+        voiceLine++;
         Character character = FindCharacter(speakerName);
         nameText.gameObject.SetActive(true);
         nameText.text = (character != null ? character.name : speakerName.Trim()).ToUpper();
@@ -531,6 +506,7 @@ public class IntroCutscene : MonoBehaviour
 
         showingAside = false;
         asideWaits = false;
+        voiceSpeaker = null;
         nextArrow.gameObject.SetActive(false);
         if (boxLayer != null) boxLayer.overrideSorting = false;
         box.gameObject.SetActive(true);
@@ -604,36 +580,6 @@ public class IntroCutscene : MonoBehaviour
         state = State.Ending;
     }
 
-    // A new Sound cuts off the last one, so voice lines never talk over each other. A line without a Looping
-    // Sound stops the loop
-    private void PlayLineSounds(Line line)
-    {
-        if (line.sound != null)
-        {
-            lineAudio.Stop();
-            lineAudio.clip = line.sound;
-            lineAudio.volume = soundVolume * (1f - line.soundTurnDown);
-            lineAudio.Play();
-        }
-
-        if (line.loopSound == null)
-        {
-            loopAudio.Stop();
-        }
-        else if (loopAudio.clip != line.loopSound || !loopAudio.isPlaying)
-        {
-            loopAudio.clip = line.loopSound;
-            loopAudio.volume = loopVolume;
-            loopAudio.Play();
-        }
-    }
-
-    private void StopLineSounds()
-    {
-        if (lineAudio != null) lineAudio.Stop();
-        if (loopAudio != null) loopAudio.Stop();
-    }
-
     private void ShowLine(Line line)
     {
         typedLine.Set(line.text);
@@ -645,6 +591,8 @@ public class IntroCutscene : MonoBehaviour
 
         bool narration = string.IsNullOrWhiteSpace(line.speaker);
         speaker = narration ? null : FindCharacter(line.speaker);
+        voiceSpeaker = narration ? null : line.speaker;
+        voiceLine++;
 
         // Same as the NPC box: the speaker's name in small capitals above the line
         nameText.gameObject.SetActive(!narration);
@@ -665,7 +613,6 @@ public class IntroCutscene : MonoBehaviour
         ShowProfile(FindProfile(line.profile));
 
         if (line.effect == Effect.Shake || line.effect == Effect.ShakeAndFlash) shakeLeft = ShakeTime;
-        PlayLineSounds(line);
         if (line.effect == Effect.Flash || line.effect == Effect.ShakeAndFlash) flashLeft = FlashTime;
 
         nextArrow.gameObject.SetActive(false);
@@ -697,6 +644,13 @@ public class IntroCutscene : MonoBehaviour
         bool done = !IsTyping;
         if (nextArrow.gameObject.activeSelf != done) nextArrow.gameObject.SetActive(done);
         if (done) nextArrow.rectTransform.anchoredPosition = new Vector2(-24f, 22f + Mathf.Sin(Time.unscaledTime * 6f) * 3f);
+    }
+
+    // The speaker's voice plays while their line or aside types out. Narration has no voice
+    private void UpdateVoice()
+    {
+        bool typing = (state == State.Reading || (state == State.Waiting && showingAside)) && IsTyping;
+        voice.Talk(typing ? voiceSpeaker : null, voiceLine);
     }
 
     private void TypeLetters(float dt)
@@ -1128,4 +1082,4 @@ public class IntroCutscene : MonoBehaviour
         new Profile("Yaroslava", "Hotel guest?  \u00b7  Age 61",
             "We're not sure why she's at the hotel. Shifty and suspicious.")
     };
-}
+}

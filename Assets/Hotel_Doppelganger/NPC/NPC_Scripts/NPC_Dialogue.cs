@@ -137,6 +137,15 @@ public class NPCDialogue : MonoBehaviour
         [DisplayAs("Salem Thinks Afterwards (optional)", Lines = 2)]
         public string salemThinks = "";
 
+        // Picking this line while carrying the item shows it and goes to the node below instead of the usual reply
+        [MoreOptions]
+        [DisplayAs("If Carrying This Item (optional)")]
+        public Grabbable ifCarrying;
+
+        [MoreOptions]
+        [DisplayAs("...Go To This Node Instead")]
+        public string ifCarryingNode = "";
+
         [MoreOptions]
         public UnityEvent onChosen;
     }
@@ -651,6 +660,37 @@ public class NPCDialogue : MonoBehaviour
     }
 
 #if UNITY_EDITOR
+    // Lists every line that swaps in an expression or portrait, and which sprite, to track down a wrong picture
+    [ContextMenu("List Expression Sprites")]
+    private void ListExpressionSprites()
+    {
+        var found = new System.Text.StringBuilder();
+        foreach (Node node in nodes)
+        {
+            if (node != null) AddSpriteLine(found, "Node " + node.id, node.expression, node.portraitExpression);
+        }
+        foreach (EventDialogue entry in eventDialogue)
+        {
+            if (entry == null) continue;
+            string label = !string.IsNullOrEmpty(entry.unlockId) ? entry.unlockId : entry.requiredItem != null ? entry.requiredItem.name : entry.text;
+            AddSpriteLine(found, "Event " + label, entry.expression, entry.portraitExpression);
+        }
+
+        AddSpriteLine(found, "Idle Sprite", portrait, null);
+        AddSpriteLine(found, "Talking Sprite", talkingPortrait, null);
+        AddSpriteLine(found, "Dialogue Portrait", null, dialoguePortrait);
+        AddSpriteLine(found, "Portrait Talking", null, dialoguePortraitTalking);
+
+        string report = found.Length > 0 ? found.ToString() : "No expression or portrait sprites set.";
+        UnityEditor.EditorUtility.DisplayDialog(npcName + ": expression sprites", report, "OK");
+    }
+
+    private static void AddSpriteLine(System.Text.StringBuilder found, string where, Sprite expression, Sprite portraitExpression)
+    {
+        if (expression != null) found.Append(where).Append("  -  Expression: ").Append(expression.name).Append('\n');
+        if (portraitExpression != null) found.Append(where).Append("  -  Portrait: ").Append(portraitExpression.name).Append('\n');
+    }
+
     [ContextMenu("Add Level 1 Lines")]
     private void AddLevelOneLines()
     {

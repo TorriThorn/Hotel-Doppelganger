@@ -101,15 +101,6 @@ public class PlayerDialogue : MonoBehaviour
     [DisplayAs("Show \"Talk To\" Prompt")]
     [SerializeField] private bool showKeyPrompt = true;
 
-    // Plays whenever the player picks a reply, e.g. a soft click
-    [DisplayAs("Choice Click Sound (optional)")]
-    [SerializeField] private AudioClip choiceSound;
-
-    [DisplayAs("Choice Click Volume", Min = 0f, Max = 1f)]
-    [SerializeField] private float choiceVolume = 0.6f;
-
-    private AudioSource choiceAudio;
-
     [Foldout("Presenting Items")]
     [DisplayAs("Present Option Text")]
     [SerializeField] private string presentOptionText = "Show them something...";
@@ -393,6 +384,8 @@ public class PlayerDialogue : MonoBehaviour
 
     private PlayerBody playerBody;
     private int presentedFrame = -1;
+    private VoicePlayer voice;
+    private int voiceLine;
 
     public bool IsTalking => npc != null;
     public NPCDialogue CurrentNpc => npc;
@@ -450,6 +443,7 @@ public class PlayerDialogue : MonoBehaviour
         }
         if (cameraTransform != null) cameraTransform.TryGetComponent(out playerCamera);
         TryGetComponent(out playerBody);
+        voice = new VoicePlayer(this, false);
 
         BuildUI();
     }
@@ -503,6 +497,7 @@ public class PlayerDialogue : MonoBehaviour
     // After animation, so the talking sprite wins over an Animator
     private void LateUpdate()
     {
+        UpdateVoice();
         if (cameraTransform == null) return;
 
         UpdateCamera();
@@ -879,6 +874,7 @@ public class PlayerDialogue : MonoBehaviour
 
         bool showAtOnce = skipTyping || typedLine.Length == 0;
         visibleLetters = showAtOnce ? typedLine.Length : 0;
+        if (!showAtOnce) voiceLine++;
         renderedLetters = -1;
         letterTimer = FirstLetterDelay;
         if (showAtOnce) choicesShownTime = Time.time;
@@ -926,23 +922,8 @@ public class PlayerDialogue : MonoBehaviour
         if (npc.addGoodbye) options.Add(new Option(OptionKind.Goodbye, -1, false));
     }
 
-    // 2D, so it sounds the same wherever the player is standing
-    private void PlayChoiceSound()
-    {
-        if (choiceSound == null) return;
-        if (choiceAudio == null)
-        {
-            choiceAudio = gameObject.AddComponent<AudioSource>();
-            choiceAudio.playOnAwake = false;
-            choiceAudio.spatialBlend = 0f;
-        }
-        choiceAudio.PlayOneShot(choiceSound, choiceVolume);
-    }
-
     private void Choose(Option option)
     {
-        PlayChoiceSound();
-
         if (option.Kind == OptionKind.Present)
         {
             Journal.Get().OpenToPresent(Present);
@@ -990,6 +971,13 @@ public class PlayerDialogue : MonoBehaviour
         entry.onChosen?.Invoke();
         if (!IsTalking) return;
 
+        if (IsCarryingFor(entry))
+        {
+            npc.ShownItem = entry.ifCarrying;
+            GoTo(entry.ifCarryingNode);
+            return;
+        }
+
         if (entry.endConversation)
         {
             Close();
@@ -1010,6 +998,9 @@ public class PlayerDialogue : MonoBehaviour
 
         ShowNode(target ?? BuildEventReply(entry, index), target == null);
     }
+
+    private bool IsCarryingFor(NPCDialogue.EventDialogue entry) =>
+        entry.ifCarrying != null && npc.GetNode(entry.ifCarryingNode) != null && Journal.Get().HasItem(entry.ifCarrying);
 
     private void Present(Grabbable item)
     {
@@ -1126,6 +1117,16 @@ public class PlayerDialogue : MonoBehaviour
     }
 
     private bool SaidBySomeoneElse => node != null && !string.IsNullOrWhiteSpace(node.speaker);
+
+    // The NPC, or whoever the line says is speaking, e.g. Salem
+    private string LineSpeaker => SaidBySomeoneElse ? node.speaker : npc.npcName;
+
+    // The speaker's voice plays while their line types out, and stops while an item is being picked to show
+    private void UpdateVoice()
+    {
+        bool speaking = IsTalking && IsTyping && !Journal.IsPresenting;
+        voice.Talk(speaking ? LineSpeaker : null, voiceLine);
+    }
 
     private string LinePrefix() =>
         SaidBySomeoneElse ? TypedLine.ColorTag(nameColor) + node.speaker.Trim().ToUpper() + NameSeparator : namePrefix;
@@ -1845,4 +1846,4 @@ public class PlayerDialogue : MonoBehaviour
     }
 
     private Color ScrollTrackColor() => new Color(borderColor.r, borderColor.g, borderColor.b, borderColor.a * 0.35f);
-}
+}

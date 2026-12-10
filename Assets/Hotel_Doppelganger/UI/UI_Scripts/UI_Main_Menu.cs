@@ -8,8 +8,10 @@ using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
 using Text = UnityEngine.UI.Text;
 
-// Title screen with Start, How To Play, and a Playtest page for changing settings while testing.
-// Playtest settings are grouped into sections, each on its own page. It can also be opened mid-game with F1.
+// Title screen with Start, How To Play, Settings and Credits. Settings are grouped into sections, each on its own page:
+// Controls, Display, Audio, Gameplay, and Experimental (Chapter Skip, when the scene has one). They're saved between
+// sessions, and Settings can also be opened mid-game with Esc or F1. The old Playtest tuning pages (walk speed, grab
+// reach, NPC timings and so on) are still there for testing, hidden unless Show Tuning Pages is on.
 // Builds its own UI at runtime
 [AddComponentMenu("Game/UI/Main Menu")]
 public class MainMenu : MonoBehaviour
@@ -18,13 +20,33 @@ public class MainMenu : MonoBehaviour
     {
         Main,
         Tutorial,
-        Playtest,
+        Credits,
+        Settings,
         Section
+    }
+
+    [Serializable]
+    public class Credit
+    {
+        [DisplayAs("Name")]
+        public string name;
+
+        [DisplayAs("Roles")]
+        public string roles;
+
+        public Credit() { }
+
+        public Credit(string name, string roles)
+        {
+            this.name = name;
+            this.roles = roles;
+        }
     }
 
     private sealed class SettingsSection
     {
         public string Title;
+        public bool Saved;
         public readonly List<MenuSetting> Settings = new List<MenuSetting>();
         public GameObject Root;
         public MenuList List;
@@ -37,9 +59,46 @@ public class MainMenu : MonoBehaviour
     private static readonly int[] FrameRates = { 30, 60, 120, 144, -1 };
     private static readonly string[] FrameRateNames = { "30", "60", "120", "144", "Unlimited" };
 
+    // Multiples of the scene's own value, which counts as Normal
+    private static readonly string[] TextSpeedNames = { "Slow", "Normal", "Fast", "Faster" };
+    private static readonly float[] TextSpeeds = { 0.6f, 1f, 1.6f, 2.5f };
+    private static readonly string[] TurnSpeedNames = { "Slow", "Normal", "Fast" };
+    private static readonly float[] TurnSpeeds = { 0.5f, 1f, 2f };
+
+    private const string SaveKeyPrefix = "Settings/";
+
+    // Bump when the controls change, so scenes saved with older How To Play text get the new text once
+    private const int HowToPlayVersion = 1;
+
+    // [Brackets] mark a key and are drawn in the title color. A line starting with # is a heading
+    private const string NewTutorialText =
+        "# Moving\n" +
+        "[WASD]  Walk\n" +
+        "[Shift]  Sprint\n" +
+        "[Mouse]  Look around\n" +
+        "[Esc] or [F1]  Settings\n" +
+        "\n" +
+        "# Investigating\n" +
+        "[Left Click]  Pick up, open or use things\n" +
+        "[Left Click] again  Drop what you're holding\n" +
+        "[Right Mouse] while holding  Turn it\n" +
+        "[Scroll] while holding  Move it closer or further away\n" +
+        "Dropped clues and quest items go into your inventory\n" +
+        "[J]  Journal: your inventory and the bestiary\n" +
+        "\n" +
+        "# Talking\n" +
+        "[E] or [Left Click]  Talk to someone\n" +
+        "[Left Click] or [1-9]  Pick what to say\n" +
+        "[Space] or [Left Click]  Skip to the end of a line\n" +
+        "[Tab]  Leave a conversation";
+
+    // Scenes saved before the rename still hold these
+    private const string OldName = "Playtest";
+    private const string NewName = "Settings";
+
     private static RectOffset ButtonsBoxPadding => new RectOffset(16, 16, 14, 14);
     private static RectOffset TutorialBoxPadding => new RectOffset(36, 36, 28, 24);
-    private static RectOffset PlaytestBoxPadding => new RectOffset(28, 28, 24, 20);
+    private static RectOffset SettingsBoxPadding => new RectOffset(28, 28, 24, 20);
 
     [Header("Menu")]
     [DisplayAs("Game Title")]
@@ -59,50 +118,69 @@ public class MainMenu : MonoBehaviour
     [DisplayAs("Pause Game Behind Menu")]
     [SerializeField] private bool pauseWhileOpen = true;
 
-    // Plays whenever a menu button or setting is clicked, Start included
-    [DisplayAs("Click Sound (optional)")]
-    [SerializeField] private AudioClip clickSound;
-
-    [DisplayAs("Click Volume", Min = 0f, Max = 1f)]
-    [SerializeField] private float clickVolume = 0.7f;
-
-    private AudioSource clickAudio;
-
     [Header("How To Play Page")]
     [DisplayAs("Page Title")]
     [SerializeField] private string tutorialTitle = "How To Play";
 
+    // Put a key in [brackets] to color it, and start a line with # to make it a heading
     [DisplayAs("Page Text", Lines = 12)]
     [SerializeField]
-    private string tutorialText =
-        "WASD  -  Walk\n" +
-        "Shift  -  Sprint\n" +
-        "Mouse  -  Look around\n" +
-        "E or left click  -  Talk to someone\n" +
-        "Left click  -  Pick up or put down things\n" +
-        "Right click while carrying  -  Rotate what you're holding\n" +
-        "Scroll while carrying  -  Move it closer or further away\n" +
-        "Let go of a clue or quest item  -  Put it in your inventory\n" +
-        "Click, number keys or W/S + E  -  Pick what to say\n" +
-        "Click or Space  -  Skip to the end of a line\n" +
-        "Tab  -  Leave a conversation\n" +
-        "J  -  Open or close the journal and inventory";
+    private string tutorialText = NewTutorialText;
 
     [DisplayAs("Back Button Text")]
     [SerializeField] private string backText = "Back";
 
-    [Header("Playtest")]
-    [DisplayAs("Show Playtest Button")]
+    // Which How To Play text the scene was saved with. Missing from older scenes, so it reads 0 there
+    [HideInInspector]
+    [SerializeField] private int howToPlayVersion;
+
+    [Header("Credits Page")]
+    [DisplayAs("Show Credits Button")]
+    [SerializeField] private bool showCreditsButton = true;
+
+    [DisplayAs("Credits Button Text", ShowIf = nameof(showCreditsButton))]
+    [SerializeField] private string creditsButtonText = "Credits";
+
+    [DisplayAs("Credits Page Title")]
+    [SerializeField] private string creditsTitle = "Meet The Team";
+
+    // One row each, the name in the title color and the roles after it
+    [SerializeField]
+    private List<Credit> credits = new List<Credit>
+    {
+        new Credit("Torri", "Programmer, Technical Director"),
+        new Credit("Varunha", "3D/2D Artist and Animator, Music/Sound, Graphic Designer"),
+        new Credit("Autumn", "2D Artist, Asset Manager, Music/Sound"),
+        new Credit("Yasmina", "2D Artist & Animator"),
+        new Credit("Aaron", "Environment Design, Modeling, Texturing"),
+        new Credit("Laila", "Script Writer, Team Lead"),
+        new Credit("Lily", "Additional Contributor")
+    };
+
+    [DisplayAs("Line Under The Names (optional)")]
+    [SerializeField] private string creditsFooter = "Fall 2026-2027";
+
+    [Header("Settings")]
+    [DisplayAs("Show Settings Button")]
     [SerializeField] private bool showPlaytestButton = true;
 
-    [DisplayAs("Playtest Button Text", ShowIf = nameof(showPlaytestButton))]
-    [SerializeField] private string playtestButtonText = "Playtest";
+    [DisplayAs("Settings Button Text", ShowIf = nameof(showPlaytestButton))]
+    [SerializeField] private string playtestButtonText = NewName;
 
-    [DisplayAs("Open With F1 During Play")]
+    [DisplayAs("Open With Esc Or F1 During Play")]
     [SerializeField] private bool allowInGamePlaytest = true;
 
-    [DisplayAs("Playtest Page Title")]
-    [SerializeField] private string playtestTitle = "Playtest";
+    [DisplayAs("Settings Page Title")]
+    [SerializeField] private string playtestTitle = NewName;
+
+    // Off, every setting goes back to how the scene has it each time the game starts
+    [DisplayAs("Remember Settings Between Sessions")]
+    [SerializeField] private bool saveSettings = true;
+
+    // The old Playtest pages for tuning the game: walk speed, gravity, grab reach, talk distance, NPC timings, game speed.
+    // Listed under the usual settings when on. Never saved, so testers always start from the scene's values
+    [DisplayAs("Show Tuning Pages (for testing)")]
+    [SerializeField] private bool showTuning;
 
     [DisplayAs("Reset Page Button Text")]
     [SerializeField] private string resetText = "Reset To Defaults";
@@ -163,7 +241,11 @@ public class MainMenu : MonoBehaviour
     [DisplayAs("Page Text Size", Min = 1f)]
     [SerializeField] private int pageTextSize = 28;
 
-    [DisplayAs("Playtest Text Size", Min = 1f)]
+    // Names are this size, and the roles under them a little smaller
+    [DisplayAs("Credits Text Size", Min = 1f)]
+    [SerializeField] private int creditsTextSize = 36;
+
+    [DisplayAs("Settings Text Size", Min = 1f)]
     [SerializeField] private int settingTextSize = 24;
 
     [DisplayAs("Buttons Box Width", Min = 0f)]
@@ -176,7 +258,10 @@ public class MainMenu : MonoBehaviour
     [DisplayAs("How To Play Box Width", Min = 0f)]
     [SerializeField] private float tutorialWidth = 900f;
 
-    [DisplayAs("Playtest Box Width", Min = 0f)]
+    [DisplayAs("Credits Box Width", Min = 0f)]
+    [SerializeField] private float creditsWidth = 1100f;
+
+    [DisplayAs("Settings Box Width", Min = 0f)]
     [SerializeField] private float playtestWidth = 960f;
 
     [Foldout("References (filled in automatically)")]
@@ -192,19 +277,25 @@ public class MainMenu : MonoBehaviour
     [DisplayAs("Game Complete (optional)")]
     [SerializeField] private GameComplete gameComplete;
 
+    [DisplayAs("Chapter Skip (optional)")]
+    [SerializeField] private ChapterSkip chapterSkip;
+
     private readonly MenuStyle style = new MenuStyle();
     private readonly List<SettingsSection> sections = new List<SettingsSection>();
     private readonly List<Image> boxes = new List<Image>();
     private readonly List<Image> borders = new List<Image>();
     private readonly List<Shadow> textShadows = new List<Shadow>();
+    private readonly HashSet<MenuSetting> notSaved = new HashSet<MenuSetting>();
 
     private MenuList mainList;
     private MenuList tutorialList;
+    private MenuList creditsList;
     private MenuList playtestList;
 
     private Canvas canvas;
     private GameObject mainPage;
     private GameObject tutorialPage;
+    private GameObject creditsPage;
     private GameObject playtestPage;
     private Image background;
     private Image picture;
@@ -213,6 +304,9 @@ public class MainMenu : MonoBehaviour
     private Text titleText;
     private Text tutorialTitleText;
     private Text tutorialBodyText;
+    private Text creditsTitleText;
+    private Text creditsBodyText;
+    private Transform creditsBox;
     private Text playtestTitleText;
 
     private Page page;
@@ -233,7 +327,8 @@ public class MainMenu : MonoBehaviour
             switch (page)
             {
                 case Page.Tutorial: return tutorialList;
-                case Page.Playtest: return playtestList;
+                case Page.Credits: return creditsList;
+                case Page.Settings: return playtestList;
                 case Page.Section: return currentSection.List;
                 default: return mainList;
             }
@@ -246,17 +341,22 @@ public class MainMenu : MonoBehaviour
         if (grabber == null) grabber = FindAnyObjectByType<ObjectGrabber>();
         if (dialogue == null) dialogue = FindAnyObjectByType<PlayerDialogue>();
         if (gameComplete == null) gameComplete = FindAnyObjectByType<GameComplete>();
+        if (chapterSkip == null) chapterSkip = FindAnyObjectByType<ChapterSkip>();
+        RenameOldText();
     }
 
     private void OnValidate()
     {
+        RenameOldText();
         if (canvas != null) ApplyLook();
     }
 
-    // Built in Start rather than Awake so every NPC has registered and every value holds its starting setting
+    // Built in Start rather than Awake so every NPC has registered and every value holds its starting setting.
+    // Saved settings are loaded after, so Reset To Defaults still goes back to the scene's own values
     private void Start()
     {
         BuildSettings();
+        LoadSettings();
         BuildUI();
         ShowMenu();
     }
@@ -267,6 +367,11 @@ public class MainMenu : MonoBehaviour
         if (canvas != null) Destroy(canvas.gameObject);
     }
 
+    private void OnApplicationQuit()
+    {
+        SaveSettings();
+    }
+
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;
@@ -275,7 +380,8 @@ public class MainMenu : MonoBehaviour
 
         if (!IsOpen)
         {
-            if (keyboard.f1Key.wasPressedThisFrame && CanOpenPlaytestInGame()) OpenPlaytestInGame();
+            bool pressed = keyboard.f1Key.wasPressedThisFrame || keyboard.escapeKey.wasPressedThisFrame;
+            if (pressed && CanOpenSettingsInGame()) OpenSettingsInGame();
             return;
         }
 
@@ -285,6 +391,13 @@ public class MainMenu : MonoBehaviour
         if (keyboard.f1Key.wasPressedThisFrame && openedInGame)
         {
             Close();
+            return;
+        }
+
+        // Esc steps back a page, and out of the menu when it was opened during play
+        if (keyboard.escapeKey.wasPressedThisFrame && page != Page.Main)
+        {
+            GoBack();
             return;
         }
 
@@ -313,24 +426,75 @@ public class MainMenu : MonoBehaviour
 
     public void ShowTutorial() => ShowPage(Page.Tutorial);
 
+    public void ShowCredits() => ShowPage(Page.Credits);
+
     public void ShowMainPage() => ShowPage(Page.Main);
 
-    public void ShowPlaytest()
+    public void ShowSettings()
     {
-        if (IsOpen) ShowPage(Page.Playtest);
-        else OpenPlaytestInGame();
+        if (IsOpen) ShowPage(Page.Settings);
+        else OpenSettingsInGame();
     }
 
-    // Puts every Playtest setting back to how it was when the game started
+    // The old name, kept so any button or event already pointing at it still works
+    public void ShowPlaytest() => ShowSettings();
+
+    // Puts every setting back to how the scene has it
     public void ResetSettings()
     {
         foreach (SettingsSection section in sections) ResetSection(section);
+        SaveSettings();
     }
 
-    private static void ResetSection(SettingsSection section)
+    private void ResetSection(SettingsSection section)
     {
         foreach (MenuSetting setting in section.Settings) setting.ResetToDefault();
         section.List.MarkDirty();
+        SaveSettings();
+    }
+
+    // Saved under the section and row names, e.g. "Settings/Audio/Master Volume"
+    private void LoadSettings()
+    {
+        if (!saveSettings) return;
+
+        foreach (SettingsSection section in sections)
+        {
+            if (!section.Saved) continue;
+            foreach (MenuSetting setting in section.Settings)
+            {
+                string key = SaveKey(section, setting);
+                if (!notSaved.Contains(setting) && PlayerPrefs.HasKey(key)) setting.SetValue(PlayerPrefs.GetFloat(key));
+            }
+        }
+    }
+
+    private void SaveSettings()
+    {
+        if (!saveSettings) return;
+
+        foreach (SettingsSection section in sections)
+        {
+            if (!section.Saved) continue;
+            foreach (MenuSetting setting in section.Settings)
+            {
+                if (!notSaved.Contains(setting)) PlayerPrefs.SetFloat(SaveKey(section, setting), setting.Value);
+            }
+        }
+        PlayerPrefs.Save();
+    }
+
+    private static string SaveKey(SettingsSection section, MenuSetting setting) => SaveKeyPrefix + section.Title + "/" + setting.Label;
+
+    private void RenameOldText()
+    {
+        if (playtestButtonText == OldName) playtestButtonText = NewName;
+        if (playtestTitle == OldName) playtestTitle = NewName;
+        if (howToPlayVersion < HowToPlayVersion)
+        {
+            tutorialText = NewTutorialText;
+            howToPlayVersion = HowToPlayVersion;
+        }
     }
 
     private void Open(bool inGame)
@@ -346,6 +510,7 @@ public class MainMenu : MonoBehaviour
 
     private void Close()
     {
+        SaveSettings();
         IsOpen = false;
         openedInGame = false;
         canvas.gameObject.SetActive(false);
@@ -355,25 +520,29 @@ public class MainMenu : MonoBehaviour
         StartCoroutine(ReleaseInputNextFrame());
     }
 
-    private void OpenPlaytestInGame()
+    private void OpenSettingsInGame()
     {
         Open(true);
-        ShowPage(Page.Playtest);
+        ShowPage(Page.Settings);
     }
 
-    private bool CanOpenPlaytestInGame()
+    // Not over a conversation, the journal, the intro, the startup notice, the ending or the Chapter Skip question
+    private bool CanOpenSettingsInGame()
     {
         if (!allowInGamePlaytest) return false;
         if (gameComplete != null && gameComplete.HasEnded) return false;
-        if (IntroCutscene.IsPlaying) return false;
-        return dialogue == null || !dialogue.IsTalking;
+        if (IntroCutscene.IsPlaying || StartupNotice.IsShowing || ChapterSkip.IsSkipping || Time.timeScale == 0f) return false;
+        if (Journal.Get().IsOpen) return false;
+        return dialogue == null || !dialogue.IsBusy;
     }
 
-    // Sections go back to the Playtest page. From a Playtest page opened with F1, Back returns to the game
+    // Sections go back to the Settings page, saving on the way. From Settings opened during play, Back returns to the game
     private void GoBack()
     {
-        if (page == Page.Section) ShowPage(Page.Playtest);
-        else if (page == Page.Playtest && openedInGame) Close();
+        if (page == Page.Section) SaveSettings();
+
+        if (page == Page.Section) ShowPage(Page.Settings);
+        else if (page == Page.Settings && openedInGame) Close();
         else ShowPage(Page.Main);
     }
 
@@ -388,7 +557,8 @@ public class MainMenu : MonoBehaviour
         page = newPage;
         mainPage.SetActive(page == Page.Main);
         tutorialPage.SetActive(page == Page.Tutorial);
-        playtestPage.SetActive(page == Page.Playtest);
+        creditsPage.SetActive(page == Page.Credits);
+        playtestPage.SetActive(page == Page.Settings);
         foreach (SettingsSection section in sections) section.Root.SetActive(page == Page.Section && section == currentSection);
 
         Mouse mouse = Mouse.current;
@@ -415,35 +585,59 @@ public class MainMenu : MonoBehaviour
         ObjectGrabber g = grabber;
         PlayerDialogue d = dialogue;
 
-        SettingsSection section = AddSection("Controls");
+        SettingsSection section = AddSection("Controls", true);
         if (p != null)
         {
             section.Settings.Add(MenuSetting.Slider("Mouse Sensitivity", 0.01f, 0.5f, 0.01f, "0.00", () => p.MouseSensitivity, v => p.MouseSensitivity = v));
             section.Settings.Add(MenuSetting.Toggle("Invert Mouse Up/Down", () => p.InvertY, v => p.InvertY = v));
         }
-        if (g != null)
-        {
-            section.Settings.Add(MenuSetting.Slider("Held Object Turn Speed", 0.05f, 1f, 0.05f, "0.00", () => g.RotateSpeed, v => g.RotateSpeed = v));
-            section.Settings.Add(MenuSetting.Slider("Scroll Push/Pull Step", 0.05f, 1f, 0.05f, "0.00", () => g.ScrollStep, v => g.ScrollStep = v));
-        }
+        if (g != null) section.Settings.Add(SpeedChoice("Object Turn Speed", TurnSpeedNames, TurnSpeeds, () => g.RotateSpeed, v => g.RotateSpeed = v));
 
-        section = AddSection("Display");
+        // Unity remembers the screen size and fullscreen itself, so only the rest is saved here
+        section = AddSection("Display", true);
         AddResolution(section);
-        section.Settings.Add(MenuSetting.Toggle("Fullscreen", () => Screen.fullScreen, v => Screen.fullScreen = v));
+        section.Settings.Add(Unsaved(MenuSetting.Toggle("Fullscreen", () => Screen.fullScreen, v => Screen.fullScreen = v)));
         if (QualitySettings.names.Length > 1)
             section.Settings.Add(MenuSetting.Choice("Graphics Quality", QualitySettings.names, QualitySettings.GetQualityLevel, i => QualitySettings.SetQualityLevel(i, true)));
         section.Settings.Add(MenuSetting.Toggle("VSync", () => QualitySettings.vSyncCount > 0, v => QualitySettings.vSyncCount = v ? 1 : 0));
         section.Settings.Add(MenuSetting.Choice("Frame Rate Limit (VSync off)", FrameRateNames, CurrentFrameRateIndex, i => UnityEngine.Application.targetFrameRate = FrameRates[i]));
-        if (p != null)
+        if (p != null) section.Settings.Add(MenuSetting.Slider("Field Of View", 50f, 110f, 1f, "0", () => p.FieldOfView, v => p.FieldOfView = v));
+
+        section = AddSection("Audio", true);
+        section.Settings.Add(MenuSetting.Slider("Master Volume", 0f, 1f, 0.05f, "0%", () => AudioListener.volume, v => AudioListener.volume = v));
+        Audiomanager music = Audiomanager.Instance;
+        if (music != null) section.Settings.Add(MenuSetting.Slider("Music Volume", 0f, 1f, 0.05f, "0%", () => music.Volume, music.SetVolume));
+        CharacterVoices voices = CharacterVoices.Instance;
+        if (voices != null) section.Settings.Add(MenuSetting.Slider("Voice Volume", 0f, 1f, 0.05f, "0%", () => voices.Volume, v => voices.Volume = v));
+
+        section = AddSection("Gameplay", true);
+        if (d != null)
         {
-            section.Settings.Add(MenuSetting.Slider("Field Of View", 50f, 110f, 1f, "0", () => p.FieldOfView, v => p.FieldOfView = v));
-            section.Settings.Add(MenuSetting.Slider("Crosshair Dot Size", 0f, 20f, 1f, "0", () => p.DotSize, v => p.DotSize = v));
-            section.Settings.Add(MenuSetting.Slider("Crosshair Icon Size", 8f, 96f, 2f, "0", () => p.IconSize, v => p.IconSize = v));
+            section.Settings.Add(SpeedChoice("Text Speed", TextSpeedNames, TextSpeeds, () => d.LettersPerSecond, v => d.LettersPerSecond = v));
+            section.Settings.Add(MenuSetting.Toggle("Show Talk Button Prompt", () => d.ShowTalkPrompt, v => d.ShowTalkPrompt = v));
+        }
+        if (g != null) section.Settings.Add(MenuSetting.Toggle("Glow On Grabbable Objects", () => g.ShowGlow, v => g.ShowGlow = v));
+
+        // Features still being tried out, off unless turned on here
+        ChapterSkip skip = chapterSkip;
+        if (skip != null)
+        {
+            section = AddSection("Experimental", true);
+            section.Settings.Add(MenuSetting.Toggle("Chapter Skip (keys " + skip.KeyHint + ")", () => skip.KeysOn, v => skip.KeysOn = v));
         }
 
+        if (showTuning) BuildTuning(p, g, d);
+
+        sections.RemoveAll(s => s.Settings.Count == 0);
+    }
+
+    // The old Playtest pages, for tuning while testing
+    private void BuildTuning(FirstPersonController p, ObjectGrabber g, PlayerDialogue d)
+    {
+        SettingsSection section;
         if (p != null)
         {
-            section = AddSection("Player");
+            section = AddSection("Tuning: Player", false);
             section.Settings.Add(MenuSetting.Slider("Walk Speed", 0.5f, 15f, 0.5f, "0.0", () => p.WalkSpeed, v => p.WalkSpeed = v));
             section.Settings.Add(MenuSetting.Slider("Sprint Speed", 0.5f, 25f, 0.5f, "0.0", () => p.SprintSpeed, v => p.SprintSpeed = v));
             section.Settings.Add(MenuSetting.Slider("Gravity", -40f, -1f, 0.5f, "0.0", () => p.Gravity, v => p.Gravity = v));
@@ -452,29 +646,24 @@ public class MainMenu : MonoBehaviour
 
         if (g != null)
         {
-            section = AddSection("Grabbing");
+            section = AddSection("Tuning: Grabbing", false);
             section.Settings.Add(MenuSetting.Slider("Grab Reach", 1f, 8f, 0.25f, "0.00", () => g.Reach, v => g.Reach = v));
             section.Settings.Add(MenuSetting.Slider("Grab Aim Forgiveness", 0f, 1f, 0.05f, "0.00", () => g.AimForgiveness, v => g.AimForgiveness = v));
             section.Settings.Add(MenuSetting.Slider("Heaviest Liftable Mass", 1f, 100f, 1f, "0", () => g.MaxMass, v => g.MaxMass = v));
             section.Settings.Add(MenuSetting.Slider("Closest Hold Distance", 0.25f, 5f, 0.25f, "0.00", () => g.ClosestHold, v => g.ClosestHold = v));
             section.Settings.Add(MenuSetting.Slider("Farthest Hold Distance", 0.5f, 8f, 0.25f, "0.00", () => g.FarthestHold, v => g.FarthestHold = v));
             section.Settings.Add(MenuSetting.Slider("Carry Strength", 1f, 40f, 1f, "0", () => g.FollowStrength, v => g.FollowStrength = v));
-            section.Settings.Add(MenuSetting.Toggle("Click Again To Drop", () => g.ToggleHold, v => g.ToggleHold = v));
-            section.Settings.Add(MenuSetting.Toggle("Glow On Grabbable Objects", () => g.ShowGlow, v => g.ShowGlow = v));
         }
 
         if (d != null)
         {
-            section = AddSection("Talking");
+            section = AddSection("Tuning: Talking", false);
             section.Settings.Add(MenuSetting.Slider("Talk Distance", 1f, 10f, 0.25f, "0.00", () => d.TalkRange, v => d.TalkRange = v));
             section.Settings.Add(MenuSetting.Slider("Talk Aim Forgiveness", 0f, 1f, 0.05f, "0.00", () => d.TalkAimForgiveness, v => d.TalkAimForgiveness = v));
-            section.Settings.Add(MenuSetting.Toggle("Show Talk Button Prompt", () => d.ShowTalkPrompt, v => d.ShowTalkPrompt = v));
-            section.Settings.Add(MenuSetting.Slider("Text Speed (letters/sec)", 5f, 150f, 5f, "0", () => d.LettersPerSecond, v => d.LettersPerSecond = v));
-            section.Settings.Add(MenuSetting.Slider("Pause After Sentences", 0f, 1f, 0.05f, "0.00", () => d.SentencePause, v => d.SentencePause = v));
         }
 
         // NPC rows show the first NPC's value and change every NPC at once
-        section = AddSection("NPCs & World");
+        section = AddSection("Tuning: NPCs & World", false);
         if (NPCPatrol.Active.Count > 0)
         {
             section.Settings.Add(MenuSetting.Slider("NPC Walk Speed", 0.25f, 6f, 0.25f, "0.00", () => ReadNPC(n => n.WalkSpeed), v => ForEachNPC(n => n.WalkSpeed = v)));
@@ -495,15 +684,36 @@ public class MainMenu : MonoBehaviour
 
         // The game is paused while the menu is up, so this takes effect when it closes
         section.Settings.Add(MenuSetting.Slider("Game Speed", 0.25f, 3f, 0.25f, "0.00x", () => gameSpeed, v => gameSpeed = v));
-
-        sections.RemoveAll(s => s.Settings.Count == 0);
     }
 
-    private SettingsSection AddSection(string title)
+    private SettingsSection AddSection(string title, bool saved)
     {
-        var section = new SettingsSection { Title = title };
+        var section = new SettingsSection { Title = title, Saved = saved };
         sections.Add(section);
         return section;
+    }
+
+    // A few named speeds instead of a number. The scene's value is Normal, and the others are multiples of it
+    private static MenuSetting SpeedChoice(string label, string[] names, float[] multiples, Func<float> get, Action<float> set)
+    {
+        float normal = get();
+        return MenuSetting.Choice(label, names, () => ClosestSpeed(get() / Mathf.Max(0.0001f, normal), multiples), i => set(normal * multiples[i]));
+    }
+
+    private static int ClosestSpeed(float multiple, float[] multiples)
+    {
+        int best = 0;
+        for (int i = 1; i < multiples.Length; i++)
+        {
+            if (Mathf.Abs(multiples[i] - multiple) < Mathf.Abs(multiples[best] - multiple)) best = i;
+        }
+        return best;
+    }
+
+    private MenuSetting Unsaved(MenuSetting setting)
+    {
+        notSaved.Add(setting);
+        return setting;
     }
 
     // Lists each screen size once (Unity reports every refresh rate separately). Skipped where only one size exists, e.g. in the editor
@@ -525,11 +735,11 @@ public class MainMenu : MonoBehaviour
 
         // Screen.width only updates a frame after a change, so the chosen index is tracked here instead
         resolutionIndex = sizes.IndexOf(current);
-        section.Settings.Add(MenuSetting.Choice("Resolution", names, () => resolutionIndex, i =>
+        section.Settings.Add(Unsaved(MenuSetting.Choice("Resolution", names, () => resolutionIndex, i =>
         {
             resolutionIndex = i;
             Screen.SetResolution(sizes[i].x, sizes[i].y, Screen.fullScreenMode);
-        }));
+        })));
     }
 
     private static int CurrentFrameRateIndex()
@@ -573,20 +783,6 @@ public class MainMenu : MonoBehaviour
         style.Track = trackColor;
         style.Fill = titleColor;
         style.Shadow = shadowColor;
-        style.OnClick = PlayClick;
-    }
-
-    // 2D, and on this object rather than the menu's canvas, so it keeps playing after Start closes the menu
-    private void PlayClick()
-    {
-        if (clickSound == null) return;
-        if (clickAudio == null)
-        {
-            clickAudio = gameObject.AddComponent<AudioSource>();
-            clickAudio.playOnAwake = false;
-            clickAudio.spatialBlend = 0f;
-        }
-        clickAudio.PlayOneShot(clickSound, clickVolume);
     }
 
     private void BuildUI()
@@ -594,6 +790,7 @@ public class MainMenu : MonoBehaviour
         UpdateStyle();
         mainList = new MenuList(style);
         tutorialList = new MenuList(style);
+        creditsList = new MenuList(style);
         playtestList = new MenuList(style);
 
         canvas = RuntimeUI.CreateCanvas("Main Menu UI", SortingOrder);
@@ -611,7 +808,8 @@ public class MainMenu : MonoBehaviour
 
         BuildMainPage();
         BuildTutorialPage();
-        BuildPlaytestPage();
+        BuildCreditsPage();
+        BuildSettingsPage();
         foreach (SettingsSection section in sections) BuildSectionPage(section);
 
         ApplyLook();
@@ -631,7 +829,8 @@ public class MainMenu : MonoBehaviour
         Transform box = CreateBox("Buttons", pageRect, buttonsWidth, ButtonsBoxPadding, 2f);
         mainList.AddButton(box, () => startText, StartGame);
         mainList.AddButton(box, () => tutorialButtonText, ShowTutorial);
-        if (showPlaytestButton) mainList.AddButton(box, () => playtestButtonText, ShowPlaytest);
+        if (showPlaytestButton) mainList.AddButton(box, () => playtestButtonText, ShowSettings);
+        if (showCreditsButton) mainList.AddButton(box, () => creditsButtonText, ShowCredits);
     }
 
     private void BuildTutorialPage()
@@ -642,17 +841,51 @@ public class MainMenu : MonoBehaviour
         Transform box = CreateBox("How To Play", pageRect, tutorialWidth, TutorialBoxPadding, 18f);
         tutorialTitleText = CreateText("Page Title", box, pageTitleSize, TextAnchor.UpperLeft);
         tutorialBodyText = CreateText("Page Text", box, pageTextSize, TextAnchor.UpperLeft);
-        tutorialBodyText.lineSpacing = 1.2f;
+        tutorialBodyText.lineSpacing = 1.1f;
+        tutorialBodyText.supportRichText = true;
 
         tutorialList.AddButton(box, () => backText, ShowMainPage);
     }
 
-    private void BuildPlaytestPage()
+    private void BuildCreditsPage()
     {
-        RectTransform pageRect = RuntimeUI.CreateCenteredColumn("Playtest Page", canvas.transform, 0f);
+        RectTransform pageRect = RuntimeUI.CreateCenteredColumn("Credits Page", canvas.transform, 0f);
+        creditsPage = pageRect.gameObject;
+
+        creditsBox = CreateBox("Credits", pageRect, creditsWidth, TutorialBoxPadding, 18f);
+        creditsTitleText = CreateText("Page Title", creditsBox, pageTitleSize + 8, TextAnchor.UpperCenter);
+        creditsBodyText = CreateText("Names", creditsBox, creditsTextSize, TextAnchor.UpperCenter);
+        creditsBodyText.lineSpacing = 1.1f;
+        creditsBodyText.supportRichText = true;
+
+        creditsList.AddButton(creditsBox, () => backText, ShowMainPage);
+    }
+
+    // Each name in the title color, with the roles a little smaller underneath. The footer sits below, in the button color
+    private string CreditsText()
+    {
+        var builder = new System.Text.StringBuilder();
+        int roleSize = Mathf.Max(1, creditsTextSize - 8);
+        foreach (Credit credit in credits)
+        {
+            if (credit == null || string.IsNullOrWhiteSpace(credit.name)) continue;
+            if (builder.Length > 0) builder.Append("\n<size=").Append(roleSize / 2).Append(">\n</size>");
+
+            builder.Append(TypedLine.ColorTag(titleColor)).Append(credit.name.Trim()).Append("</color>");
+            if (!string.IsNullOrWhiteSpace(credit.roles)) builder.Append("\n<size=").Append(roleSize).Append('>').Append(credit.roles.Trim()).Append("</size>");
+        }
+
+        if (!string.IsNullOrWhiteSpace(creditsFooter))
+            builder.Append("\n\n").Append(TypedLine.ColorTag(buttonColor)).Append(creditsFooter.Trim()).Append("</color>");
+        return builder.ToString();
+    }
+
+    private void BuildSettingsPage()
+    {
+        RectTransform pageRect = RuntimeUI.CreateCenteredColumn("Settings Page", canvas.transform, 0f);
         playtestPage = pageRect.gameObject;
 
-        Transform box = CreateBox("Playtest", pageRect, playtestWidth, PlaytestBoxPadding, 2f);
+        Transform box = CreateBox("Settings", pageRect, playtestWidth, SettingsBoxPadding, 2f);
         playtestTitleText = CreateText("Page Title", box, pageTitleSize, TextAnchor.UpperLeft);
 
         foreach (SettingsSection section in sections) playtestList.AddButton(box, () => section.Title, () => OpenSection(section));
@@ -667,7 +900,7 @@ public class MainMenu : MonoBehaviour
         section.Root = pageRect.gameObject;
         section.List = new MenuList(style);
 
-        Transform box = CreateBox(section.Title, pageRect, playtestWidth, PlaytestBoxPadding, 2f);
+        Transform box = CreateBox(section.Title, pageRect, playtestWidth, SettingsBoxPadding, 2f);
         section.TitleText = CreateText("Page Title", box, pageTitleSize, TextAnchor.UpperLeft);
 
         foreach (MenuSetting setting in section.Settings) section.List.AddSetting(box, setting);
@@ -702,17 +935,22 @@ public class MainMenu : MonoBehaviour
 
         SetText(titleText, gameTitle, titleColor);
         SetText(tutorialTitleText, tutorialTitle, titleColor);
-        SetText(tutorialBodyText, tutorialText, textColor);
+        SetText(tutorialBodyText, ControlsText(), textColor);
+        SetText(creditsTitleText, creditsTitle, titleColor);
+        SetText(creditsBodyText, CreditsText(), textColor);
+        creditsBodyText.fontSize = creditsTextSize;
+        creditsTitleText.fontSize = pageTitleSize + 8;
         SetText(playtestTitleText, playtestTitle, titleColor);
         foreach (SettingsSection section in sections) SetText(section.TitleText, section.Title, titleColor);
 
         mainList.MarkDirty();
         tutorialList.MarkDirty();
+        creditsList.MarkDirty();
         playtestList.MarkDirty();
         foreach (SettingsSection section in sections) section.List.MarkDirty();
     }
 
-    // The image is for the title screen. The F1 Playtest page keeps the tinted game view, so changes can be seen behind it
+    // The image is for the title screen. Settings opened during play keeps the tinted game view, so changes can be seen behind it
     private void UpdateBackground()
     {
         bool useImage = backgroundImage != null && !openedInGame;
@@ -728,9 +966,31 @@ public class MainMenu : MonoBehaviour
         pictureDarken.color = new Color(0f, 0f, 0f, imageDarken);
     }
 
+    // Keys in [brackets] in the title color, and # lines as headings
+    private string ControlsText()
+    {
+        var builder = new System.Text.StringBuilder();
+        string keyTag = TypedLine.ColorTag(titleColor);
+        string[] lines = (tutorialText ?? string.Empty).Replace("\r", string.Empty).Split('\n');
+
+        for (int i = 0; i < lines.Length; i++)
+        {
+            if (i > 0) builder.Append('\n');
+
+            string line = lines[i];
+            if (line.StartsWith("#"))
+            {
+                builder.Append(keyTag).Append("<b>").Append(line.TrimStart('#').Trim().ToUpper()).Append("</b></color>");
+                continue;
+            }
+            builder.Append(System.Text.RegularExpressions.Regex.Replace(line, @"\[([^\]]+)\]", m => keyTag + "[" + m.Groups[1].Value + "]</color>"));
+        }
+        return builder.ToString();
+    }
+
     private static void SetText(Text target, string value, Color color)
     {
         target.text = value;
         target.color = color;
     }
-}
+}

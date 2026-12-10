@@ -2,11 +2,16 @@ using UnityEngine;
 
 // Turns an NPC to face the player's camera once they're close enough.
 // While the NPC is walking or in a conversation it always faces the camera, so the sprite never turns edge-on.
-// Works for 3D models too: with no sprite under it, it turns the model's front (+Z) toward the player
+// Works for 3D models too: with no sprite under it, it turns the model's front (+Z) toward the player.
+// After walking or being moved to a new spot, it rests facing the way the player was when it got there, rather than
+// the way it faced at its starting spot, so it doesn't stand edge-on
 [AddComponentMenu("Game/NPC/NPC Face Player")]
 public class NPCFacePlayer : MonoBehaviour
 {
     private const float MinFacingDistanceSqr = 0.001f;
+
+    // Moved further than this without walking, e.g. warped to a spot, counts as a new spot
+    private const float NewSpotDistance = 0.5f;
 
     // Fast enough to be facing the camera before the conversation zoom lands
     private const float ConversationTurnSpeed = 10f;
@@ -34,6 +39,8 @@ public class NPCFacePlayer : MonoBehaviour
     private float startYaw;
     private float currentYaw;
     private bool isModel;
+    private bool wasWalking;
+    private Vector3 restPosition;
 
     public float NoticeRange { get => noticeRange; set => noticeRange = Mathf.Max(0f, value); }
     public float TurnSpeed { get => turnSpeed; set => turnSpeed = Mathf.Max(0f, value); }
@@ -47,6 +54,7 @@ public class NPCFacePlayer : MonoBehaviour
         isModel = GetComponentInChildren<SpriteRenderer>() == null && GetComponentInChildren<Renderer>() != null;
         startYaw = transform.eulerAngles.y;
         currentYaw = startYaw;
+        restPosition = transform.position;
 
         if (player == null)
         {
@@ -61,13 +69,34 @@ public class NPCFacePlayer : MonoBehaviour
 
     private void Update()
     {
-        if (viewer == null || !TryGetTargetYaw(out float targetYaw)) return;
+        if (viewer == null) return;
+        UpdateRestFacing();
+        if (!TryGetTargetYaw(out float targetYaw)) return;
         if (flatSprite && !isModel) targetYaw = ShortestFacing(currentYaw, targetYaw);
 
         float speed = InConversation ? Mathf.Max(turnSpeed, ConversationTurnSpeed) : turnSpeed;
         currentYaw = Mathf.LerpAngle(currentYaw, targetYaw, speed * Time.deltaTime);
         transform.rotation = Quaternion.Euler(0f, currentYaw, 0f);
     }
+
+    // Arriving somewhere new makes the facing toward the player there the one to turn back to
+    private void UpdateRestFacing()
+    {
+        bool walking = patrol != null && patrol.IsWalking;
+        bool arrived = wasWalking && !walking;
+        bool moved = !walking && (transform.position - restPosition).sqrMagnitude > NewSpotDistance * NewSpotDistance;
+        wasWalking = walking;
+        if (!arrived && !moved) return;
+
+        restPosition = transform.position;
+        Vector3 toViewer = viewer.position - transform.position;
+        toViewer.y = 0f;
+        if (toViewer.sqrMagnitude > MinFacingDistanceSqr) startYaw = FacingYaw(toViewer);
+    }
+
+    // Sprites show their front toward -Z, so point +Z away from the camera. Models face +Z, so point it at the camera
+    private float FacingYaw(Vector3 toViewer) =>
+        isModel ? Mathf.Atan2(toViewer.x, toViewer.z) * Mathf.Rad2Deg : Mathf.Atan2(-toViewer.x, -toViewer.z) * Mathf.Rad2Deg;
 
     // Facing the player and facing directly away put the sprite in the same plane, so take whichever is closer
     private static float ShortestFacing(float from, float target)
@@ -85,8 +114,7 @@ public class NPCFacePlayer : MonoBehaviour
         bool alwaysFace = InConversation || (patrol != null && patrol.IsWalking);
         if ((alwaysFace || distanceSqr <= noticeRange * noticeRange) && distanceSqr > MinFacingDistanceSqr)
         {
-            // Sprites show their front toward -Z, so point +Z away from the camera. Models face +Z, so point it at the camera
-            yaw = isModel ? Mathf.Atan2(toViewer.x, toViewer.z) * Mathf.Rad2Deg : Mathf.Atan2(-toViewer.x, -toViewer.z) * Mathf.Rad2Deg;
+            yaw = FacingYaw(toViewer);
             return true;
         }
 

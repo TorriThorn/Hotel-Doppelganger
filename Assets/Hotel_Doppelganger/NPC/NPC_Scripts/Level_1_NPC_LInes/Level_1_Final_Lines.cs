@@ -5,9 +5,9 @@ using UnityEngine;
 using UnityEngine.Events;
 
 // The Getting The Tool / Final Sequence's conversations, added by NPC Dialogue's "Add Final Sequence Lines" menu.
-// Calling everyone to the fire unlocks once the Merman has been worked out (Add Accusation Lines); asking all six
-// sends Yaroslava over with her favour; distracting Murray is a timed conversation. Showing Murray the powder
-// starts his reveal, which Add Accusation Lines fills in
+// Calling everyone to the fire unlocks once the Merman has been worked out (Add Accusation Lines); asking Yaroslava
+// leads straight into her favour; distracting Murray is a timed conversation. Showing Murray the powder, or accusing
+// him while carrying it, starts his reveal, which Add Accusation Lines fills in
 public static class FinalSequenceLines
 {
     public const string CallId = "call_fire";
@@ -73,10 +73,9 @@ public static class FinalSequenceLines
 
     private static void Yaroslava(NPCDialogue npc)
     {
-        // Her "Sure." is where she walks to the fire; that walk is wired by hand
-        CallOver(npc, "Sure.");
+        // Her "Sure." is where she walks to the fire; that walk is wired by hand. Her favour follows straight on
+        CallOver(npc, "Sure.", "distract");
 
-        // Once all six have been asked, she comes over on her own
         Then(npc, "distract", "You look a little tired there, sonny. Investigation wearing you thin?", "distract_2");
         Then(npc, "distract_2", "This is a delicate process, old lady.", "distract_3", Salem);
         Then(npc, "distract_3", "The only thing delicate is your nonexistent mustache.", "distract_4");
@@ -89,8 +88,6 @@ public static class FinalSequenceLines
 
         NPCDialogue murray = FindNpc("Murray");
         if (murray != null) UnityEditor.Events.UnityEventTools.AddStringPersistentListener(leave.onChosen, murray.UnlockChoice, DistractId);
-
-        SetUpApproach(npc);
 
         // After she's pickpocketed Murray. Her start node is switched to "stolen" by hand, once she's done it
         Then(npc, "stolen", "So what happened?", "stolen_2", Salem);
@@ -287,25 +284,77 @@ public static class FinalSequenceLines
         return made;
     }
 
-    // Yaroslava walks up and opens her conversation herself, once everyone has been asked
-    private static void SetUpApproach(NPCDialogue npc)
+    // Accusing Murray while carrying the finished contraption shows it to him and starts his reveal, the same as
+    // presenting it. Without it he still brushes the accusation off
+    public static bool AddAccuseWithTool(NPCDialogue murray)
     {
-        NPCFollowPlayer follow = npc.GetComponentInParent<NPCFollowPlayer>();
-        if (follow == null) follow = npc.GetComponentInChildren<NPCFollowPlayer>();
-        if (follow == null) follow = UnityEditor.Undo.AddComponent<NPCFollowPlayer>(npc.gameObject);
+        NPCDialogue.EventDialogue accuse = murray.eventDialogue.Find(entry => entry != null && entry.text == AccusationLines.AccuseLine && entry.requiredItem == null);
+        Grabbable powderTool = FindItem("powder");
+        if (accuse == null || powderTool == null) return false;
 
-        var serialized = new UnityEditor.SerializedObject(follow);
-        serialized.FindProperty("style").enumValueIndex = (int)NPCFollowPlayer.Style.Approach;
-        serialized.FindProperty("distance").floatValue = 1.8f;
-        serialized.FindProperty("conversationNode").stringValue = "distract";
-        serialized.FindProperty("startOnSceneStart").boolValue = false;
-        serialized.ApplyModifiedPropertiesWithoutUndo();
+        accuse.ifCarrying = powderTool;
+        accuse.ifCarryingNode = "accuse_tool";
 
-        GameCondition called = FindOrMakeCalled();
-        if (called.onAllDone == null) called.onAllDone = new UnityEvent();
-        UnityEditor.Events.UnityEventTools.AddVoidPersistentListener(called.onAllDone, follow.StartFollowing);
-        UnityEditor.EditorUtility.SetDirty(called);
-        UnityEditor.EditorUtility.SetDirty(follow);
+        murray.nodes.RemoveAll(node => node != null && (node.id == "accuse_tool" || node.id == "accuse_tool_2" || node.id == "accuse_tool_3"));
+        Then(murray, "accuse_tool", "A merman? P-Preposterous! On what grounds, detective?", "accuse_tool_2");
+        Then(murray, "accuse_tool_2", "On these grounds. Look familiar?", "accuse_tool_3", Salem);
+        Then(murray, "accuse_tool_3", "H-How did you get that?", "accuse_pockets");
+        return true;
+    }
+
+    // Brings a scene whose lines were added before these changes up to date: asking Yaroslava over goes straight into
+    // her favour instead of waiting for all six, and accusing Murray with the contraption starts his reveal
+    [UnityEditor.MenuItem("CONTEXT/NPCDialogue/Update Yaroslava And Murray Shortcuts")]
+    private static void UpdateShortcuts(UnityEditor.MenuCommand command)
+    {
+        string report = "";
+
+        NPCDialogue yaroslava = FindNpc("Yaroslava");
+        NPCDialogue.EventDialogue call = yaroslava != null ? yaroslava.eventDialogue.Find(entry => entry != null && entry.text == CallLine) : null;
+        if (call != null)
+        {
+            UnityEditor.Undo.RecordObject(yaroslava, "Update Yaroslava And Murray Shortcuts");
+            call.nextNode = "distract";
+            call.backText = "";
+            UnityEditor.EditorUtility.SetDirty(yaroslava);
+            int removed = StopWaitingForEveryone(yaroslava);
+            report += "Yaroslava: her favour now follows \"Sure.\" (" + removed + " old trigger(s) removed).\n";
+        }
+        else report += "Yaroslava: no \"come over\" line found. Run Add Final Sequence Lines first.\n";
+
+        NPCDialogue murray = FindNpc("Murray");
+        if (murray != null)
+        {
+            UnityEditor.Undo.RecordObject(murray, "Update Yaroslava And Murray Shortcuts");
+            bool added = AddAccuseWithTool(murray);
+            UnityEditor.EditorUtility.SetDirty(murray);
+            report += added ? "Murray: accusing him while carrying the contraption now starts his reveal.\n"
+                            : "Murray: no accusation line or no item with \"powder\" in its name found. Run Add Accusation Lines first.\n";
+        }
+
+        UnityEditor.EditorUtility.DisplayDialog("Update Yaroslava And Murray Shortcuts", report, "OK");
+    }
+
+    // Takes out the old "once everyone's been asked, Yaroslava walks up" trigger so her favour can't play twice
+    private static int StopWaitingForEveryone(NPCDialogue yaroslava)
+    {
+        int removed = 0;
+        foreach (GameCondition called in UnityEngine.Object.FindObjectsByType<GameCondition>(FindObjectsInactive.Include))
+        {
+            if (called.name != CalledName || called.onAllDone == null) continue;
+
+            UnityEditor.Undo.RecordObject(called, "Update Yaroslava And Murray Shortcuts");
+            for (int i = called.onAllDone.GetPersistentEventCount() - 1; i >= 0; i--)
+            {
+                if (!(called.onAllDone.GetPersistentTarget(i) is NPCFollowPlayer follow)) continue;
+                if (follow.GetComponentInChildren<NPCDialogue>() != yaroslava && follow.GetComponentInParent<NPCDialogue>() != yaroslava) continue;
+
+                UnityEditor.Events.UnityEventTools.RemovePersistentListener(called.onAllDone, i);
+                removed++;
+            }
+            UnityEditor.EditorUtility.SetDirty(called);
+        }
+        return removed;
     }
 
     private static void Present(NPCDialogue npc, Grabbable item, string unlockId, string says, string reply, string next,

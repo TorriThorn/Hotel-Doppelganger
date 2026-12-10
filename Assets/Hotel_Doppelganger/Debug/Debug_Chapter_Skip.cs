@@ -10,7 +10,8 @@ using Image = UnityEngine.UI.Image;
 using Text = UnityEngine.UI.Text;
 
 // For testing: a number key asks to jump to that chapter, then fades out, restarts the scene and fades back in
-// there, with the menu and intro skipped. Each chapter's event sets up only what changes since the one before;
+// there, with the menu and intro skipped. The keys only work once Chapter Skip is turned on in Settings ? Experimental,
+// and not during a conversation, where the number keys pick what to say. Each chapter's event sets up only what changes since the one before;
 // jumping to a chapter runs every chapter's event up to and including it, in order, so the story arrives there
 // the way it would in play
 [AddComponentMenu("Game/Debug/Chapter Skip")]
@@ -78,6 +79,10 @@ public class ChapterSkip : MonoBehaviour
     [DisplayAs("Hold Shift")]
     [SerializeField] private bool needShift;
 
+    // Whether the keys work before anyone changes it in Settings. Once changed there, that choice is remembered
+    [DisplayAs("On Until Changed In Settings")]
+    [SerializeField] private bool onByDefault;
+
     // Extra time with the screen black before Then, Once Things Settle runs. Light flickers are always waited for
     [DisplayAs("Extra Settle Time (seconds)", Min = 0f)]
     [SerializeField] private float settleTime = 0.5f;
@@ -99,8 +104,15 @@ public class ChapterSkip : MonoBehaviour
     private Text confirmText;
     private int asking = -1;
     private float previousTimeScale = 1f;
+    private PlayerDialogue dialogue;
 
     public static bool IsSkipping { get; private set; }
+
+    // Turned on and off by the Settings menu's Experimental page
+    public bool KeysOn { get; set; }
+
+    // For the Settings menu, so the row says which keys to press
+    public string KeyHint => needShift ? "Shift + 1-" + Mathf.Min(chapters.Count, NumberKeys.Length) : "1-" + Mathf.Min(chapters.Count, NumberKeys.Length);
 
     // Statics outlive play sessions in the editor
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -117,6 +129,8 @@ public class ChapterSkip : MonoBehaviour
         if (menu == null) menu = FindAnyObjectByType<MainMenu>();
         if (intro == null) intro = FindAnyObjectByType<IntroCutscene>();
         if (player == null) player = FindAnyObjectByType<FirstPersonController>();
+        dialogue = FindAnyObjectByType<PlayerDialogue>();
+        KeysOn = onByDefault;
     }
 
     private void Start()
@@ -146,7 +160,8 @@ public class ChapterSkip : MonoBehaviour
             UpdateConfirm();
             return;
         }
-        if (IsSkipping) return;
+        if (IsSkipping || !KeysOn) return;
+        if (dialogue != null && dialogue.IsTalking) return;
 
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null) return;
@@ -215,7 +230,6 @@ public class ChapterSkip : MonoBehaviour
 
         // Hands the controls back unless something else, like a conversation, still has them
         bool busy = IntroCutscene.IsPlaying || (menu != null && menu.IsOpen) || Journal.Get().IsOpen;
-        PlayerDialogue dialogue = FindAnyObjectByType<PlayerDialogue>();
         if (busy || (dialogue != null && dialogue.IsBusy)) return;
         if (player != null) player.InputLocked = false;
         FirstPersonController.SetCursorLocked(true);

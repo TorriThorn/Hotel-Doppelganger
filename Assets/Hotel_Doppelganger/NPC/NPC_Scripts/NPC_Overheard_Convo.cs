@@ -39,6 +39,7 @@ public class OverheardConversation : MonoBehaviour
     private const float AutoBaseTime = 1.5f;
     private const float AutoTimePerLetter = 0.06f;
     private const float FallbackHeight = 2f;
+    private const float FallbackLettersPerSecond = 40f;
     private const float EyeDrop = 0.2f;
     // Faint copies of the line spread out around it, which together read as a blur
     private const int BlurCopies = 8;
@@ -183,6 +184,9 @@ public class OverheardConversation : MonoBehaviour
     private bool heardFired;
     private bool missedFired;
     private readonly RaycastHit[] sightHits = new RaycastHit[16];
+    private VoicePlayer voice;
+    private int voiceLine;
+    private float talkTime;
 
     public bool IsPlaying => playing != null;
 
@@ -210,6 +214,7 @@ public class OverheardConversation : MonoBehaviour
             playerRoot = player.transform;
         }
         dialogue = FindAnyObjectByType<PlayerDialogue>();
+        voice = new VoicePlayer(this, true);
 
         BuildBubble();
         if (startMode == StartMode.OnSceneStart) Play();
@@ -232,6 +237,7 @@ public class OverheardConversation : MonoBehaviour
 
         bool show = currentSpeaker != null && viewer != null && !noticed && (dialogue == null || !dialogue.IsTalking);
         if (bubble.gameObject.activeSelf != show) bubble.gameObject.SetActive(show);
+        UpdateVoice(show);
         if (!show) return;
 
         Vector3 top = HeadPosition();
@@ -247,6 +253,16 @@ public class OverheardConversation : MonoBehaviour
         ShowBlurred(currentLine, clarity);
 
         bubble.transform.SetPositionAndRotation(top + Vector3.up * heightAboveHead, viewer.rotation);
+    }
+
+    // From the speaker's head, faint out where the words are blurred and clear within hearing distance. Quiet while
+    // they're paused, e.g. when the player looks away
+    private void UpdateVoice(bool show)
+    {
+        bool talking = show && !unwatched && waitElapsed < talkTime;
+        if (show) voice.Transform.position = HeadPosition();
+        voice.SetHearing(hearingRange * 0.5f, hearingRange * blurReach);
+        voice.Talk(talking ? currentSpeaker.npcName : null, voiceLine);
     }
 
     private bool InEarshot() =>
@@ -318,6 +334,7 @@ public class OverheardConversation : MonoBehaviour
         }
         playing = null;
         heardAny = false;
+        voice?.Silence();
         HoldSpeakers(false);
         SetHopping(null);
         currentSpeaker = null;
@@ -344,12 +361,17 @@ public class OverheardConversation : MonoBehaviour
                 currentEntry = line;
                 currentBody = FindBody(line.speaker);
                 SetHopping(hop ? HopTarget(line.speaker, currentBody) : null);
-                if (line.sound != null) PlayVoice(line.sound, line.speaker.transform.position);
+                if (line.sound != null) AudioSource.PlayClipAtPoint(line.sound, line.speaker.transform.position, soundVolume);
 
                 // Floating text is plain, so highlight markers are dropped
                 currentLine = line.text.Replace("*", string.Empty).Trim();
 
                 float seconds = line.seconds > 0f ? line.seconds : AutoBaseTime + currentLine.Length * AutoTimePerLetter;
+
+                // Talks for as long as the line would take to type in the dialogue box
+                voiceLine++;
+                float lettersPerSecond = dialogue != null ? dialogue.LettersPerSecond : FallbackLettersPerSecond;
+                talkTime = Mathf.Min(seconds, currentLine.Length / Mathf.Max(1f, lettersPerSecond));
                 yield return Wait(seconds);
             }
 
@@ -546,24 +568,6 @@ public class OverheardConversation : MonoBehaviour
         if (body == null) return null;
 
         return body.transform != NpcRoot(speaker) ? body.transform : null;
-    }
-
-    // A line's voice comes from the speaker and fades with distance like the words do: full volume within the
-    // hearing distance, silent past where the blurry words can no longer be seen
-    private void PlayVoice(AudioClip clip, Vector3 position)
-    {
-        var voice = new GameObject("Overheard Voice");
-        voice.transform.position = position;
-        var source = voice.AddComponent<AudioSource>();
-        source.clip = clip;
-        source.volume = soundVolume;
-        source.spatialBlend = 1f;
-        source.rolloffMode = AudioRolloffMode.Linear;
-        source.minDistance = Mathf.Max(0.1f, hearingRange);
-        source.maxDistance = Mathf.Max(source.minDistance + 0.1f, hearingRange * blurReach);
-        source.dopplerLevel = 0f;
-        source.Play();
-        Destroy(voice, clip.length + 0.1f);
     }
 
     private void SetHopping(Transform body)

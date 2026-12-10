@@ -272,6 +272,8 @@ public class Journal : MonoBehaviour
 
     public bool IsOpen => isOpen;
     public bool HasItems => items.Count > 0;
+
+    public bool HasItem(Grabbable item) => item != null && items.Contains(item);
     public IReadOnlyList<Grabbable> Items => items;
 
     // The journal if one exists, without making one

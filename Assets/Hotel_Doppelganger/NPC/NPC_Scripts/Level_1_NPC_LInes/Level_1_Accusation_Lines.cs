@@ -188,6 +188,7 @@ public static class AccusationLines
     {
         Dismiss(npc, "Did you hit your head?");
         FinalSequenceLines.SyncDistraction(npc);
+        FinalSequenceLines.AddAccuseWithTool(npc);
 
         // The old evidence-by-evidence accusation goes
         npc.eventDialogue.RemoveAll(entry => entry != null && (entry.unlockId == "accuse_1" || entry.unlockId == "accuse_2" || entry.unlockId == "accuse_3"));

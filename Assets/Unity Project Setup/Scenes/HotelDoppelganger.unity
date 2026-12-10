@@ -1043,7 +1043,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -1404316362534357049, guid: cd9182c3f42c7e7458caba63aa929966, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_why2
@@ -1139,7 +1139,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -1404316362534357049, guid: cd9182c3f42c7e7458caba63aa929966, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_geno_make
@@ -1253,7 +1253,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -1404316362534357049, guid: cd9182c3f42c7e7458caba63aa929966, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_scale2
@@ -1337,7 +1337,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 1617791010393491590, guid: 22a254bf27adf3a4a8afe2ff22b704e6, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: scale_stop
@@ -1378,12 +1378,12 @@ MonoBehaviour:
     timeLimit: 0
     timeoutNode: 
   - id: distract_3
-    npcText: The only thing delicate is your nonexistent mustache.
+    npcText: The only thing delicate is your nonexistent hairline.
     choices: []
     thenNode: distract_4
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -1404316362534357049, guid: cd9182c3f42c7e7458caba63aa929966, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: distract_4
@@ -1468,7 +1468,7 @@ MonoBehaviour:
     thenNode: stolen_5
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -1404316362534357049, guid: cd9182c3f42c7e7458caba63aa929966, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: stolen_5
@@ -1477,7 +1477,7 @@ MonoBehaviour:
     thenNode: stolen_6
     speaker: Carmela
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -1404316362534357049, guid: cd9182c3f42c7e7458caba63aa929966, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: stolen_6
@@ -1486,7 +1486,7 @@ MonoBehaviour:
     thenNode: stolen_7
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -1404316362534357049, guid: cd9182c3f42c7e7458caba63aa929966, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: stolen_7
@@ -1495,7 +1495,7 @@ MonoBehaviour:
     thenNode: stolen_8
     speaker: Salem
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 1617791010393491590, guid: 22a254bf27adf3a4a8afe2ff22b704e6, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: stolen_8
@@ -1504,7 +1504,7 @@ MonoBehaviour:
     thenNode: stolen_9
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -1404316362534357049, guid: cd9182c3f42c7e7458caba63aa929966, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: stolen_9
@@ -1513,7 +1513,7 @@ MonoBehaviour:
     thenNode: stolen_10
     speaker: Salem
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 1617791010393491590, guid: 22a254bf27adf3a4a8afe2ff22b704e6, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: stolen_10
@@ -1522,7 +1522,7 @@ MonoBehaviour:
     thenNode: stolen_11
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -1404316362534357049, guid: cd9182c3f42c7e7458caba63aa929966, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: stolen_11
@@ -1531,7 +1531,7 @@ MonoBehaviour:
     thenNode: stolen_12
     speaker: Salem
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 1617791010393491590, guid: 22a254bf27adf3a4a8afe2ff22b704e6, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: stolen_12
@@ -1540,7 +1540,7 @@ MonoBehaviour:
     thenNode: stolen_13
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -1404316362534357049, guid: cd9182c3f42c7e7458caba63aa929966, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: stolen_13
@@ -1592,7 +1592,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -1404316362534357049, guid: cd9182c3f42c7e7458caba63aa929966, type: 3}
     timeLimit: 0
     timeoutNode: 
   eventDialogue:
@@ -1620,6 +1620,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 1
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls:
@@ -1649,6 +1651,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -1659,13 +1663,15 @@ MonoBehaviour:
     npcReply: She thinks she's real tricky, that one. HMPF! What does she know about the real meaning of business...
     choices: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -1404316362534357049, guid: cd9182c3f42c7e7458caba63aa929966, type: 3}
     backText: I had other questions.
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -1683,6 +1689,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -1690,16 +1698,18 @@ MonoBehaviour:
     showInNode: l1_start
     text: Can you come over here for a second?
     requiredItem: {fileID: 0}
-    npcReply: Sure.
+    npcReply: Sure. But only after this...
     choices: []
     expression: {fileID: 0}
     portraitExpression: {fileID: 0}
-    backText: I had other questions.
+    backText: 
     greyAfterChosen: 1
-    nextNode: 
+    nextNode: distract
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls:
@@ -1756,13 +1766,15 @@ MonoBehaviour:
         m_PersistentCalls:
           m_Calls: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 1617791010393491590, guid: 22a254bf27adf3a4a8afe2ff22b704e6, type: 3}
     backText: 
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -1810,6 +1822,7 @@ MonoBehaviour:
   randomWait: 0
   minRandomWait: 1
   maxRandomWait: 10
+  detours: []
   stopForPlayer: 0
   stopRange: 2
   animator: {fileID: 75275415}
@@ -1970,108 +1983,43 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 611d11d1b1778884993bc54324ee8ad1, type: 3}
---- !u!1001 &101083541
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 692486165}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.01
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.009999999
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.01
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -6.1985607
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.5223298
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 45.627056
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.6092639
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.35888368
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.6092639
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.35888368
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -61
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      propertyPath: m_Name
-      value: Fish_Scale
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 4343081929987441334, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1989886022}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 101083547}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 101083546}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 101083545}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 101083544}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 101083548}
-  m_SourcePrefab: {fileID: 100100000, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
---- !u!4 &101083542 stripped
+--- !u!4 &101083542
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-  m_PrefabInstance: {fileID: 101083541}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &101083543 stripped
+  m_GameObject: {fileID: 101083543}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.35888368, y: 0.6092639, z: 0.35888368, w: 0.6092639}
+  m_LocalPosition: {x: -6.1985607, y: 0.5223298, z: 45.627056}
+  m_LocalScale: {x: 0.01, y: 0.009999999, z: 0.01}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1989886022}
+  m_Father: {fileID: 692486165}
+  m_LocalEulerAnglesHint: {x: -61, y: 0, z: 0}
+--- !u!1 &101083543
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1e5ddcc27ded7b545b33c67ca30aaae8, type: 3}
-  m_PrefabInstance: {fileID: 101083541}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 101083542}
+  - component: {fileID: 101083547}
+  - component: {fileID: 101083546}
+  - component: {fileID: 101083545}
+  - component: {fileID: 101083544}
+  - component: {fileID: 101083548}
+  m_Layer: 0
+  m_Name: Fish_Scale
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
 --- !u!114 &101083544
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3030,21 +2978,57 @@ MonoBehaviour:
   bestiaryUpdatedText: Bestiary updated
   creatures:
   - name: Siren
-    kind: "Aquatic  \xB7  Threat level 1 on land, 5 at sea"
+    kind: "Aquatic  \xB7  Greek  \xB7  Threat level 1 on land, 5 at sea"
     description: Aquatic creatures of deadly beauty. They sing ghostly songs to lure sailors off their ships and feed on their corpses. Have the upper body of a woman and the lower body of a fish. Have silver scales. Can hear them singing both day and night.
     weakness: Sound disruptions and freezing.
     picture: {fileID: 0}
     startsKnown: 1
   - name: Merman
-    kind: "Aquatic  \xB7  Threat level 3 on land, 4 at sea"
+    kind: "Aquatic  \xB7  Mesopotamian  \xB7  Threat level 3 on land, 4 at sea"
     description: Aquatic creatures that live near coastal cities. They sneak into people's homes and eat them alive. They appear human during the day and only reveal their true nature at night. Have the upper head/body of a fish and the lower body of a man. Like their siren cousins, they sing but only at night. Has greenish-blue scales.
     weakness: Perfume, and drying out in extreme heat (fire dries out the best).
     picture: {fileID: 0}
     startsKnown: 1
   - name: Marid
-    kind: "Water jinn  \xB7  Threat level 4.5 on land and at sea"
+    kind: "Water jinn  \xB7  Arabic  \xB7  Threat level 4.5 on land and at sea"
     description: Water Jinn of rebellious nature. Love to cause disturbances, especially against authority figures. Can create storms of massive destruction, sometimes on the level of typhoons or hurricanes. Shapeshifts between humanoid, scaled serpent, and ghostly creature. Has greenish-blue scales. Awful singing voice. Always leave a water trail in their wake.
     weakness: Strong binding magic and freezing.
+    picture: {fileID: 0}
+    startsKnown: 1
+  - name: Wendigo
+    kind: "Dead spirit  \xB7  Indigenous North American  \xB7  Threat level 1 by day, 5 by night"
+    description: Malevolent spirit of insatiable hunger. Stalks and eats humans at night, and can possess them to make them cannibals. An emaciated, skeletal figure with ashen skin, giant claws and teeth, and no wings. Can grow up to 9 feet tall. Lives in cold tundra climates (originally from Canada). Can imitate humans and be any sex or gender.
+    weakness: Silver, steel or iron through the heart.
+    picture: {fileID: 0}
+    startsKnown: 1
+  - name: Obayifo
+    kind: "Living vampire  \xB7  West African  \xB7  Threat level 3 by day, 5 by night"
+    description: Soul-sucking vampire that hunts both day and night, feeding on human blood, fear and despair. Starts as a witch who grows so jealous she becomes an obayifo. Travels to her victims as a phosphorus ball of light. Giant teeth, bat wings and small claws. Obsessed with food and always appears hungry. Female, but can possess anyone. Can imitate humans. Lives in tropical climates (originally from Ghana).
+    weakness: Binding circles and sunlight.
+    picture: {fileID: 0}
+    startsKnown: 1
+  - name: Manananggal
+    kind: "Living night creature  \xB7  Filipino  \xB7  Threat level 2 by day, 5 by night"
+    description: Fierce creature of the night that splits its torso from its lower body to fly. Hunts and eats humans, sucking their blood. Giant teeth, claws and bat wings. Usually female, but male versions exist. Cannot possess people. Lives in tropical or oceanic climates (originally from the Philippines).
+    weakness: Salt, ash, garlic, or fire to the lower half of the body.
+    picture: {fileID: 0}
+    startsKnown: 1
+  - name: Werewolf
+    kind: "Living shapeshifter  \xB7  Universal  \xB7  Threat level 1 by day, 3.5 by night"
+    description: Shapeshifts between human and canine, not always a wolf. Enhanced senses, especially sight and smell. Most violent during the full moon. Aggressive and attacks on sight, but doesn't eat people. Large, with the torso and hind legs of a canine and the legs of a man. Large claws and teeth. Can live in any environment.
+    weakness: Silver weapons.
+    picture: {fileID: 0}
+    startsKnown: 1
+  - name: Mummy
+    kind: "Undead  \xB7  Ancient Egyptian  \xB7  Threat level 3"
+    description: A powerful form of the undead, bandaged and buried in Ancient Egyptian times. Has a fully working mind and memories. Magic casters that can perform deadly spells. A shriveled, decayed skeleton wrapped in bandages, sometimes decorated with jewelry. Lives in hot, dry climates.
+    weakness: Fire, unwrapping and water. Salt helps them.
+    picture: {fileID: 0}
+    startsKnown: 1
+  - name: Ghoul
+    kind: "Dead  \xB7  Arabic, later European  \xB7  Threat level 2"
+    description: Pesky creatures of decay. Stalk graveyards, deserts and other places of the dead to eat the flesh of the newly dead. Cannibalistic by nature. Humans who eat human flesh, or die near places of the dead, can turn into ghouls. Can live in any environment.
+    weakness: Light.
     picture: {fileID: 0}
     startsKnown: 1
   matchDialogueBox: 1
@@ -3220,7 +3204,7 @@ Transform:
   m_GameObject: {fileID: 204179135}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.19, y: -1.916, z: -13.015}
+  m_LocalPosition: {x: -0.68, y: -1.916, z: -13.015}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -3605,6 +3589,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -3622,6 +3608,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -3639,6 +3627,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -3656,6 +3646,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -3673,6 +3665,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls:
@@ -3736,6 +3730,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls:
@@ -3776,6 +3772,7 @@ MonoBehaviour:
   randomWait: 0
   minRandomWait: 1
   maxRandomWait: 10
+  detours: []
   stopForPlayer: 1
   stopRange: 2
   animator: {fileID: 0}
@@ -24483,7 +24480,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 7642224595073725302, guid: 6788d6c3454de92409c333ebcd47ea09, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_geno
@@ -24559,7 +24556,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 7642224595073725302, guid: 6788d6c3454de92409c333ebcd47ea09, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_work2
@@ -24578,7 +24575,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 7642224595073725302, guid: 6788d6c3454de92409c333ebcd47ea09, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_scale2
@@ -24597,7 +24594,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 7642224595073725302, guid: 6788d6c3454de92409c333ebcd47ea09, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: tin_panic
@@ -24640,7 +24637,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 7642224595073725302, guid: 6788d6c3454de92409c333ebcd47ea09, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: after_chase
@@ -24649,7 +24646,7 @@ MonoBehaviour:
     thenNode: zc2
     speaker: Salem
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -5409311150105018768, guid: 289f86fbaef03f5408b6d87fcf3bf63a, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: zc2
@@ -24704,7 +24701,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 7642224595073725302, guid: 6788d6c3454de92409c333ebcd47ea09, type: 3}
     timeLimit: 0
     timeoutNode: 
   eventDialogue:
@@ -24725,13 +24722,15 @@ MonoBehaviour:
         m_PersistentCalls:
           m_Calls: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -8393111979333329849, guid: 7cff6664787cb014f9199eee7d4c628e, type: 3}
     backText: I had other questions.
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -24752,13 +24751,15 @@ MonoBehaviour:
         m_PersistentCalls:
           m_Calls: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -8393111979333329849, guid: 7cff6664787cb014f9199eee7d4c628e, type: 3}
     backText: 
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 1
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -24769,13 +24770,15 @@ MonoBehaviour:
     npcReply: (sobering up) What the...? Ow. Sorry. Medicine is working in the worst way.
     choices: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -8393111979333329849, guid: 7cff6664787cb014f9199eee7d4c628e, type: 3}
     backText: I had other questions.
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -24786,13 +24789,15 @@ MonoBehaviour:
     npcReply: Ugh? Why do you think I ran here?
     choices: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 1959182474413906794, guid: 30bcddba0a3608142928836107062c3a, type: 3}
     backText: I had other questions.
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls:
@@ -24837,13 +24842,15 @@ MonoBehaviour:
         m_PersistentCalls:
           m_Calls: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -8393111979333329849, guid: 7cff6664787cb014f9199eee7d4c628e, type: 3}
     backText: 
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -24889,6 +24896,11 @@ MonoBehaviour:
   randomWait: 0
   minRandomWait: 1
   maxRandomWait: 10
+  detours:
+  - stop: {fileID: 421549901}
+    passBy:
+    - {fileID: 998136215}
+    once: 1
   stopForPlayer: 1
   stopRange: 2
   animator: {fileID: 413268100}
@@ -24996,6 +25008,83 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1001 &415471913
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1507977016}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 160.9682
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 103.70669
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 25.665512
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -8.25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.089
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eab994c1fb126514d822242c691e2201, type: 2}
+    - target: {fileID: 919132149155446097, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+      propertyPath: m_Name
+      value: logs
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
 --- !u!1 &419652940
 GameObject:
   m_ObjectHideFlags: 0
@@ -25141,9 +25230,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 8300000, guid: dc80f02328431034699528cd5b2e1c3b, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: Salem. Thank god. You're here. Okay. This one's rough.
     speaker: Police Chief
@@ -25151,9 +25237,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 8300000, guid: 7ee2af0f009ab1f4890cc5f5427b408e, type: 3}
-    soundTurnDown: 0.2
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: Who's the poor soul this time?
     speaker: Salem
@@ -25161,9 +25244,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 8300000, guid: 75e4f174614dda94d8148191d697bc78, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*Geno Jones*. He was found in the elevator, nearly cleaved in two.'
     speaker: Police Chief
@@ -25171,9 +25251,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 1
-    sound: {fileID: 8300000, guid: 8c7e578f6138afe4685491592faee83d, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: Jeez. I know him too. Master inventor. He built half the protective charms in this city.
     speaker: Salem
@@ -25181,9 +25258,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: Yeah, well, looking at his record, he's not exactly a saint. Sold whatever he could to whoever paid the highest bid. Guess it caught up to him.
     speaker: Police Chief
@@ -25191,9 +25265,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: That doesn't sound like Geno. What are the details?
     speaker: Salem
@@ -25201,9 +25272,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: Time of death - *10:00 pm*. The wounds point to *large claws*. There's also a sick smell in the air - It'll hit you the moment you step inside.
     speaker: Police Chief
@@ -25211,9 +25279,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 8300000, guid: 17d7f372abdbb4c428c8dc70deedb6ab, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: 'I pieced together what I could from multiple staff accounts: The elevator was coming down from the 3rd floor when the *lights went out*.'
     speaker: Police Chief
@@ -25221,9 +25286,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: The lights came back on when the elevator reached the lobby. When the doors opened in the lounge, there was the body.
     speaker: Police Chief
@@ -25231,9 +25293,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: So nobody saw the killer itself.
     speaker: Salem
@@ -25241,9 +25300,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: 'No. But all witnesses agree on one thing: At 10:00 pm, *six guests* were in the lounge. Those are our prime suspects.'
     speaker: Police Chief
@@ -25251,9 +25307,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: And who are these people?
     speaker: Salem
@@ -25261,9 +25314,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*James*'
     speaker: 
@@ -25271,9 +25321,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: James
     effect: 0
-    sound: {fileID: 8300000, guid: a7ae2088904b5e6448d91bee6577dc42, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*Helena*'
     speaker: 
@@ -25281,9 +25328,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: Helena
     effect: 0
-    sound: {fileID: 8300000, guid: e06e7de323246764da317847725f8f61, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*Carmela*'
     speaker: 
@@ -25291,9 +25335,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: Carmela
     effect: 0
-    sound: {fileID: 8300000, guid: 5c8548332e7be204e92db1aa86926ed6, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*Murray*'
     speaker: 
@@ -25301,9 +25342,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: Murray
     effect: 0
-    sound: {fileID: 8300000, guid: bc8cd2ac88332974184702fb846d82f4, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*Zain*'
     speaker: 
@@ -25311,9 +25349,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: Zain
     effect: 0
-    sound: {fileID: 8300000, guid: fdcf9b818d4d1c9439c8a2d8651e1a02, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*Yaroslava*'
     speaker: 
@@ -25321,9 +25356,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: Yaroslava
     effect: 0
-    sound: {fileID: 8300000, guid: eb7f8adc0cd02df4ea15efd7fcc67284, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: All right. I'll get to the bottom of this.
     speaker: Salem
@@ -25331,9 +25363,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 8300000, guid: 1dc67af0cca3229499b389046caad9bf, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: One more thing. From the early reports of strange activity, there might be *more than one monster* in that room.
     speaker: Police Chief
@@ -25341,9 +25370,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 2
-    sound: {fileID: 8300000, guid: cc7003171a8737d4da886fc147c557d8, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: Find foolproof evidence. Accuse ONLY when you are certain.
     speaker: Police Chief
@@ -25351,9 +25377,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: '*One wrong guess*, and you''ll end up like Geno.'
     speaker: Police Chief
@@ -25361,9 +25384,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 1
-    sound: {fileID: 8300000, guid: 832f434a3c8b14142b0108e14cb23abb, type: 3}
-    soundTurnDown: 0.8
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: Trust no one, Salem.
     speaker: Police Chief
@@ -25371,9 +25391,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: I won't.
     speaker: Salem
@@ -25381,9 +25398,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: I'll be outside. Good luck, detective.
     speaker: Police Chief
@@ -25391,9 +25405,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: The police chief hustles out of the way, trying to create as much distance from the hotel as possible.
     speaker: 
@@ -25401,9 +25412,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: Time to get to work.
     speaker: Salem
@@ -25411,9 +25419,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 8300000, guid: 1dc67af0cca3229499b389046caad9bf, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: Salem walks into the hotel lobby. Before he can do anything, a woman rushes up to him in tears.
     speaker: 
@@ -25421,9 +25426,6 @@ MonoBehaviour:
     background: {fileID: -5122858281342305562, guid: b012f9b342c14c2489e8e02e2ea67a9b, type: 3}
     profile: 
     effect: 0
-    sound: {fileID: 8300000, guid: d572ab093b809ab44b466e35e83c1db2, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: (in tears) Detective! You must help me!
     speaker: Helena
@@ -25431,9 +25433,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 1
-    sound: {fileID: 8300000, guid: e033acf315b0e954b97d9386899509b6, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 8300000, guid: d572ab093b809ab44b466e35e83c1db2, type: 3}
     waitHere: 0
   - text: What's wrong?
     speaker: Salem
@@ -25441,9 +25440,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: My boyfriend doesn't want to buy me the new private island for sale! When I checked my phone at the bar and saw the sale had opened at 7 pm, I made a fool of myself, screaming for joy. But now he won't get it!
     speaker: Helena
@@ -25451,9 +25447,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 8300000, guid: 64cfb0436b195584bad17b34dc620e03, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: Helena, you're forgetting that my money can't be used right now. And I wasn't going to get it after you screamed in the middle of a movie theater! It was too embarrassing.
     speaker: James
@@ -25461,9 +25454,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 8300000, guid: 78947a2e88bae9f4687ce5a654ce9072, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: Do you see, Detective? He's so mean to me!
     speaker: Helena
@@ -25471,9 +25461,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 8300000, guid: d572ab093b809ab44b466e35e83c1db2, type: 3}
     waitHere: 0
   - text: A private estate in the city's high suburbs should be fine!
     speaker: James
@@ -25481,9 +25468,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 8300000, guid: d572ab093b809ab44b466e35e83c1db2, type: 3}
     waitHere: 0
   - text: (Wait a minute...)
     speaker: Salem
@@ -25491,9 +25475,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 8300000, guid: 30cd09b513e30384a8286c1f3f170822, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 1
   - text: (There's a murder case happening; I'm here to investigate, and one of them has already *lied* about something.)
     speaker: Salem
@@ -25501,9 +25482,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 2
-    sound: {fileID: 8300000, guid: cc7003171a8737d4da886fc147c557d8, type: 3}
-    soundTurnDown: 0.5
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: Detective?
     speaker: Helena
@@ -25511,9 +25489,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 8300000, guid: b393bd4cd246c8e4d8703cfe6e000d61, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: Sorry about your private island, ma'am. But move back, will you? Where's the body?
     speaker: Salem
@@ -25521,9 +25496,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 8300000, guid: daf4cb7a3af1a9a4c917e3630f0eff6b, type: 3}
-    soundTurnDown: 0.3
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: Helena goes back to crying while James points to the elevator in a huff.
     speaker: 
@@ -25531,9 +25503,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 8300000, guid: d572ab093b809ab44b466e35e83c1db2, type: 3}
-    soundTurnDown: 0.5
-    loopSound: {fileID: 0}
     waitHere: 0
   - text: (I doubt catching their lies will be that easy going forward.)
     speaker: Salem
@@ -25541,9 +25510,6 @@ MonoBehaviour:
     background: {fileID: 0}
     profile: 
     effect: 0
-    sound: {fileID: 0}
-    soundTurnDown: 0
-    loopSound: {fileID: 8300000, guid: d572ab093b809ab44b466e35e83c1db2, type: 3}
     waitHere: 0
   profiles:
   - name: James
@@ -25576,8 +25542,6 @@ MonoBehaviour:
     description: We're not sure why she's at the hotel. Shifty and suspicious.
     picture: {fileID: 2713476103746482431, guid: 4e5bd007c9c9bf845bd5860da751f0ee, type: 3}
     pictureScale: 1
-  soundVolume: 1
-  loopVolume: 0.6
   lettersPerSecond: 30
   sentencePause: 0.35
   commaPause: 0.15
@@ -32654,107 +32618,41 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6365e727f785a414aab550d0345995be, type: 3}
---- !u!1001 &514267735
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 692486165}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.04859066
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.2065198
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 60.86156
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.00000003774895
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_Name
-      value: Genos_Tool
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: -5754084199372789682, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-    - {fileID: -7511558181221131132, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-    m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1922754139}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 514267740}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 514267744}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 514267747}
-  m_SourcePrefab: {fileID: 100100000, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
---- !u!4 &514267736 stripped
+--- !u!4 &514267736
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-  m_PrefabInstance: {fileID: 514267735}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &514267737 stripped
+  m_GameObject: {fileID: 514267737}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.00000003774895, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.04859066, y: 1.2065198, z: 60.86156}
+  m_LocalScale: {x: 30, y: 30, z: 30}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 1922754139}
+  m_Father: {fileID: 692486165}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &514267737
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-  m_PrefabInstance: {fileID: 514267735}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 514267736}
+  - component: {fileID: 514267740}
+  - component: {fileID: 514267744}
+  - component: {fileID: 514267747}
+  m_Layer: 0
+  m_Name: Genos_Tool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
 --- !u!54 &514267740
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -40217,6 +40115,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1128950937}
   - {fileID: 1167772084}
   - {fileID: 1695809197}
   - {fileID: 1012264496}
@@ -40683,19 +40582,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be3289cef39a1a745b61a88f0d269dd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FirstPersonController
+  cameraTransform: {fileID: 0}
   walkSpeed: 5
   sprintSpeed: 8
-  mouseSensitivity: 0.1
-  invertY: 0
   gravity: -19.62
+  mouseSensitivity: 0.1
   maxLookAngle: 85
+  invertY: 0
   crosshairSize: 6
   crosshairColor: {r: 1, g: 1, b: 1, a: 1}
   openHandTexture: {fileID: 0}
   closedHandTexture: {fileID: 0}
   talkTexture: {fileID: 0}
   handSize: 32
-  cameraTransform: {fileID: 0}
 --- !u!114 &755174532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40760,8 +40659,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   talkRange: 3
   showKeyPrompt: 1
-  choiceSound: {fileID: 8300000, guid: 68209dfd9660f8b4db7e01cc4cb51a2e, type: 3}
-  choiceVolume: 0.6
   presentOptionText: Show them something...
   presentLogText: (Shows {0}.)
   zoomToFace: 1
@@ -48133,6 +48030,7 @@ GameObject:
   m_Component:
   - component: {fileID: 965180388}
   - component: {fileID: 965180387}
+  - component: {fileID: 965180389}
   m_Layer: 0
   m_Name: Audio_manager
   m_TagString: Untagged
@@ -48155,7 +48053,7 @@ MonoBehaviour:
   menuMusic: {fileID: 8300000, guid: 8dd4a2d78a05d1c41b44dee22e8e55f2, type: 3}
   gameMusic: {fileID: 8300000, guid: dc7519c9136f6f64188d4d0bb7bc0b97, type: 3}
   volume: 0.3
-  gameStartSound: {fileID: 8300000, guid: 444a232ced04d4144a7b04951d02c9c7, type: 3}
+  gameStartSound: {fileID: 0}
   gameStartVolume: 0.6
   fadeTime: 1
 --- !u!4 &965180388
@@ -48173,6 +48071,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &965180389
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 965180386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 692a2eb00ca51b34095eeaacf550ee8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterVoices
+  voices:
+  - name: Salem
+    clip: {fileID: 8300000, guid: 36a2e5a2906cf6147addb275db563231, type: 3}
+    volume: 1
+    pitch: 1
+  - name: Police Chief
+    clip: {fileID: 8300000, guid: 2dd648f4799f13e4eba79803f1835098, type: 3}
+    volume: 1
+    pitch: 1
+  - name: Helena
+    clip: {fileID: 8300000, guid: 9d8ae0a9267c4db41a3957e0e76c518a, type: 3}
+    volume: 1
+    pitch: 1
+  - name: James
+    clip: {fileID: 8300000, guid: a3d56fb4c7dc839498b94f3eae5126d7, type: 3}
+    volume: 1
+    pitch: 1
+  - name: Carmela
+    clip: {fileID: 8300000, guid: f4d47b66343e8034eb3016dca6b41d4c, type: 3}
+    volume: 1
+    pitch: 1
+  - name: Murray
+    clip: {fileID: 8300000, guid: a71218fcd5f11a741b3bde68a0d75bc6, type: 3}
+    volume: 0.3
+    pitch: 1
+  - name: Zain
+    clip: {fileID: 8300000, guid: d2f946213367d0f488012fd6d11465a5, type: 3}
+    volume: 0.5
+    pitch: 1
+  - name: Yaroslava
+    clip: {fileID: 8300000, guid: d478f88c3ef2f4c4d8f7f4fd759b0090, type: 3}
+    volume: 1.4
+    pitch: 1
+  volume: 0.7
+  pitchVariation: 0
+  repeat: 1
+  overheardVolume: 0.7
 --- !u!1001 &991917487
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48557,114 +48504,73 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1001 &1012264495
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 692486165}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 25.321
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.493
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 42.565
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -7081992313005846902, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: d777609e2cdff4448b0bebd529263362, type: 2}
-    - target: {fileID: 919132149155446097, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_Name
-      value: Sardine_Tin
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: -5176370236849841564, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-    - {fileID: -3222963097177380791, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1677227188}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1012264500}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1012264498}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1012264499}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1012264501}
-  m_SourcePrefab: {fileID: 100100000, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
---- !u!4 &1012264496 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-  m_PrefabInstance: {fileID: 1012264495}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1012264497 stripped
+--- !u!1 &998136214
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: eba5358f7024a904d8fb1755e0f8888e, type: 3}
-  m_PrefabInstance: {fileID: 1012264495}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 998136215}
+  m_Layer: 0
+  m_Name: Zain_Run_Via_POS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &998136215
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 998136214}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.5, y: 0, z: 20.25}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1994166238}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1012264496
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1012264497}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 25.321, y: 2.493, z: 42.565}
+  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 1677227188}
+  m_Father: {fileID: 692486165}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1012264497
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1012264496}
+  - component: {fileID: 1012264500}
+  - component: {fileID: 1012264498}
+  - component: {fileID: 1012264499}
+  - component: {fileID: 1012264501}
+  m_Layer: 0
+  m_Name: Sardine_Tin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
 --- !u!65 &1012264498
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -49254,31 +49160,31 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1167772084}
+    m_TransformParent: {fileID: 692486165}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.1
+      value: 0.19999999
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.09999999
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.09999999
+      value: 0.19999999
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.8221538
+      value: -9.62956
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8397809
+      value: 0.16933012
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.05916512
+      value: 43.717255
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -49286,11 +49192,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.7071068
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
       propertyPath: m_LocalRotation.z
@@ -49333,19 +49239,34 @@ PrefabInstance:
       addedObject: {fileID: 1128950936}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1128950935}
+      addedObject: {fileID: 1128950934}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1128950934}
+      addedObject: {fileID: 1128950935}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1128950938}
   m_SourcePrefab: {fileID: 100100000, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
---- !u!1 &1128950933 stripped
+--- !u!1 &1128950933
 GameObject:
+  m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
   m_PrefabInstance: {fileID: 1128950932}
   m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1128950937}
+  - component: {fileID: 1128950936}
+  - component: {fileID: 1128950934}
+  - component: {fileID: 1128950935}
+  - component: {fileID: 1128950938}
+  m_Layer: 0
+  m_Name: Genos_Note
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
 --- !u!65 &1128950934
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -49457,11 +49378,22 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 2
---- !u!4 &1128950937 stripped
+--- !u!4 &1128950937
 Transform:
+  m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0ed6a72c5e1aa284cb636115d58f7e6d, type: 3}
   m_PrefabInstance: {fileID: 1128950932}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1128950933}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -9.62956, y: 0.16933012, z: 43.717255}
+  m_LocalScale: {x: 0.19999999, y: 0.2, z: 0.19999999}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 2013923912}
+  m_Father: {fileID: 692486165}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1128950938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49554,7 +49486,7 @@ MonoBehaviour:
   blurReach: 2.5
   blurStrength: 0.3
   quietDistance: 6
-  loop: 1
+  loop: 0
   loopPause: 2
   holdSpeakers: 1
   hop: 0
@@ -49562,8 +49494,8 @@ MonoBehaviour:
   soundVolume: 1
   eventsOnce: 1
   needEveryLine: 1
-  needNear: 0
-  needWatching: 0
+  needNear: 1
+  needWatching: 1
   watchAngle: 40
   showProgress: 1
   progressColor: {r: 0.45, g: 0.85, b: 1, a: 1}
@@ -49809,8 +49741,7 @@ Transform:
   m_LocalPosition: {x: -7.95, y: 0.051, z: 45.36156}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 1
-  m_Children:
-  - {fileID: 1128950937}
+  m_Children: []
   m_Father: {fileID: 692486165}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 90}
 --- !u!114 &1167772085
@@ -49862,7 +49793,7 @@ Transform:
   m_GameObject: {fileID: 1171082864}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.12, y: 0.06466985, z: 29.97205}
+  m_LocalPosition: {x: 3.976, y: 0.06466985, z: 29.97205}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -49902,43 +49833,67 @@ MonoBehaviour:
   tutorialButtonText: Controls
   sceneToLoad: 
   pauseWhileOpen: 1
-  clickSound: {fileID: 8300000, guid: 2a51eb655c307a54ca51650f75216d0b, type: 3}
-  clickVolume: 0.7
   tutorialTitle: Controls
-  tutorialText: 'WASD  -  Walk
+  tutorialText: '# Moving
 
-    Shift  -  Sprint
+    [WASD]  Walk
 
-    Mouse  -  Look around
+    [Shift]  Sprint
 
-    E or Left click  -  Talk to someone
+    [Mouse]  Look around
 
-    Hold Left click  -  Pick up and carry things
-
-    Right click while carrying  -  Turn what you''re holding
-
-    Scroll while carrying  -  Move it closer or further away
-
-    E while carrying  -  Show it to someone
-
-    Mouse, number keys or W/S + E  -  Pick what to say
-
-    Tab  -  Leave a conversation
-
-    J  -  Open your journal
-
-    Esc  -  Free the mouse
+    [Esc] or [F1]  Settings
 
 
+    # Investigating
 
-    !  above someone  -  They have something new to say
+    [Left Click]  Pick up, open or use things
 
-    ?  above someone  -  They want to see what you''re holding'
+    [Left Click] while holding  Put item in inventory
+
+    [Right Mouse] while holding  Turn it
+
+    [Scroll] while holding  Move it closer or further away
+
+    [Tab]  Journal: your inventory and the bestiary
+
+
+    # Talking
+
+    [E] or [Left Click]  Talk to someone
+
+    [Left Click] or [1-9]  Pick what to say
+
+    [Space] or [Left Click]  Skip to the end of a line
+
+    [Tab]  Leave a conversation'
   backText: Back
+  howToPlayVersion: 1
+  showCreditsButton: 1
+  creditsButtonText: Credits
+  creditsTitle: Meet The Team
+  credits:
+  - name: Torri
+    roles: Programmer, Technical Director
+  - name: Varunha
+    roles: 3D/2D Artist and Animator, Music/Sound, Graphic Designer
+  - name: Autumn
+    roles: 2D Artist, Asset Manager, Music/Sound
+  - name: Yasmina
+    roles: 2D Artist & Animator
+  - name: Aaron
+    roles: Environment Design, Modeling, Texturing
+  - name: Laila
+    roles: Script Writer, Team Lead
+  - name: Lily
+    roles: Additional Contributor
+  creditsFooter: 
   showPlaytestButton: 1
-  playtestButtonText: Playtest
+  playtestButtonText: Settings
   allowInGamePlaytest: 1
-  playtestTitle: Playtest
+  playtestTitle: Settings
+  saveSettings: 1
+  showTuning: 0
   resetText: Reset To Defaults
   resetAllText: Reset Everything
   font: {fileID: 12800000, guid: ad7ed72db7e37164a975cfa705c9e0db, type: 3}
@@ -49958,15 +49913,18 @@ MonoBehaviour:
   buttonSize: 32
   pageTitleSize: 40
   pageTextSize: 28
+  creditsTextSize: 36
   settingTextSize: 24
   buttonsWidth: 420
   mainMenuDrop: 160
   tutorialWidth: 900
+  creditsWidth: 1100
   playtestWidth: 960
   player: {fileID: 0}
   grabber: {fileID: 0}
   dialogue: {fileID: 0}
   gameComplete: {fileID: 0}
+  chapterSkip: {fileID: 0}
 --- !u!4 &1176391420
 Transform:
   m_ObjectHideFlags: 0
@@ -50996,7 +50954,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_geno2
@@ -51015,7 +50973,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_geno3
@@ -51129,7 +51087,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: tin_cans
@@ -51179,7 +51137,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: after_chase
@@ -51188,7 +51146,7 @@ MonoBehaviour:
     thenNode: mc2
     speaker: Salem
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -6920864451348805376, guid: e2f0a7be9b5d60f4092b85d584bd5302, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: mc2
@@ -51207,7 +51165,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 5868350954151614526, guid: aea6a1502da5ff14284214d6ca51f317, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: mc3
@@ -51226,7 +51184,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 5868350954151614526, guid: aea6a1502da5ff14284214d6ca51f317, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: quiz_1
@@ -51417,7 +51375,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 5868350954151614526, guid: aea6a1502da5ff14284214d6ca51f317, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: lecture_end
@@ -51466,7 +51424,7 @@ MonoBehaviour:
     thenNode: accuse_concern
     speaker: Salem
     expression: {fileID: 0}
-    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
+    portraitExpression: {fileID: 2881455384954496479, guid: 0a17d8adc9039cc4292e979460889dbe, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: accuse_concern
@@ -51485,7 +51443,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
+    portraitExpression: {fileID: 2881455384954496479, guid: 0a17d8adc9039cc4292e979460889dbe, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: drag_stop
@@ -51494,7 +51452,7 @@ MonoBehaviour:
     thenNode: drag_warm
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 5868350954151614526, guid: aea6a1502da5ff14284214d6ca51f317, type: 3}
+    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: drag_warm
@@ -51537,7 +51495,7 @@ MonoBehaviour:
     thenNode: 
     speaker: Salem
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 2881455384954496479, guid: 0a17d8adc9039cc4292e979460889dbe, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: arrest
@@ -51642,7 +51600,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 5868350954151614526, guid: aea6a1502da5ff14284214d6ca51f317, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: supply_what
@@ -51661,7 +51619,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: supply_where
@@ -51680,7 +51638,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: supply_what_2
@@ -51735,7 +51693,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: supply_where_2
@@ -51790,7 +51748,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: lie_dot
@@ -51840,7 +51798,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
+    portraitExpression: {fileID: 5868350954151614526, guid: aea6a1502da5ff14284214d6ca51f317, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: reveal_proof
@@ -51874,6 +51832,33 @@ MonoBehaviour:
     portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
     timeLimit: 0
     timeoutNode: 
+  - id: accuse_tool
+    npcText: A merman? P-Preposterous! On what grounds, detective?
+    choices: []
+    thenNode: accuse_tool_2
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
+    timeLimit: 0
+    timeoutNode: 
+  - id: accuse_tool_2
+    npcText: On these grounds. Look familiar?
+    choices: []
+    thenNode: accuse_tool_3
+    speaker: Salem
+    expression: {fileID: 0}
+    portraitExpression: {fileID: 2881455384954496479, guid: 0a17d8adc9039cc4292e979460889dbe, type: 3}
+    timeLimit: 0
+    timeoutNode: 
+  - id: accuse_tool_3
+    npcText: H-How did you get that?
+    choices: []
+    thenNode: accuse_pockets
+    speaker: 
+    expression: {fileID: 0}
+    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
+    timeLimit: 0
+    timeoutNode: 
   eventDialogue:
   - unlockId: 
     showInNode: 
@@ -51899,6 +51884,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -51926,6 +51913,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -51936,13 +51925,15 @@ MonoBehaviour:
     npcReply: My how fascinating! It seems useless now, though.
     choices: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
     backText: I had other questions.
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -51953,13 +51944,15 @@ MonoBehaviour:
     npcReply: Do you see this suit? It's practically boiling in here already. I'm not going over there.
     choices: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
     backText: I had other questions.
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls:
@@ -52001,6 +51994,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -52011,13 +52006,15 @@ MonoBehaviour:
     npcReply: H-How did you get that?
     choices: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -4726514188891646220, guid: 0c64f46d374e6cb4b9c9bad50b7c8484, type: 3}
     backText: 
     greyAfterChosen: 1
     nextNode: accuse_pockets
     endConversation: 0
     mainReaction: 1
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -52045,6 +52042,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 1798094022}
+    ifCarryingNode: accuse_tool
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -52108,6 +52107,7 @@ MonoBehaviour:
   randomWait: 1
   minRandomWait: 1
   maxRandomWait: 10
+  detours: []
   stopForPlayer: 1
   stopRange: 2
   animator: {fileID: 1299698508}
@@ -52641,161 +52641,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1333084728}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1333084727}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1333084731}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1333084732}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
 --- !u!4 &1333084724 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
   m_PrefabInstance: {fileID: 1333084723}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1333084725 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 15764a7cb3e08444fa6073840de32c32, type: 3}
-  m_PrefabInstance: {fileID: 1333084723}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1333084727
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1333084725}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b32ba76b57938354a9463458081220e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Grabbable
-  canGrab: 1
-  canRotate: 1
-  highlight: 1
-  glowUntilFound: 1
-  pickUpSound: {fileID: 0}
-  inventoryItem: 0
-  itemName: Scale Dust
-  itemDescription: 
-  itemPicture: {fileID: 0}
-  combinations: []
-  weightFromMass: 1
-  customWeight: 0
-  holdDistance: 0
-  useHoldRotation: 0
-  holdRotation: {x: 0, y: 0, z: 0}
-  returnOnDrop: 0
-  returnDelay: 0
-  returnDuration: 0.4
-  returnCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  onGrabbed:
-    m_PersistentCalls:
-      m_Calls: []
-  onDropped:
-    m_PersistentCalls:
-      m_Calls: []
-  onReturned:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!54 &1333084728
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1333084725}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 1
-  m_Constraints: 0
-  m_CollisionDetection: 2
---- !u!114 &1333084731
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1333084725}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dbba2a0be8c1334fa17d76b85791336, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Clue
-  thought: The scale *is* the drug. Murray's been smuggling himself.
-  noteTitle: 
-  noteText: 
-  addToJournal: 1
-  journalTitle: 
-  onFound:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!65 &1333084732
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1333084725}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 0.7613474, z: 1}
-  m_Center: {x: 0, y: -0.18776768, z: -0.000007649263}
 --- !u!1001 &1371752971
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -53273,7 +53125,7 @@ GameObject:
   - component: {fileID: 1507977017}
   - component: {fileID: 1507977018}
   m_Layer: 0
-  m_Name: fire-png-transparent-1_0
+  m_Name: Fireplace_FIre
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -53288,10 +53140,11 @@ Transform:
   m_GameObject: {fileID: 1507977015}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 4.13902, y: -15.18393, z: -11.921939}
+  m_LocalPosition: {x: 2.692, y: -15.18393, z: -11.921939}
   m_LocalScale: {x: 0.2058461, y: 0.27134913, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1795015420}
   m_Father: {fileID: 2081649522}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!212 &1507977017
@@ -53367,7 +53220,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0c833fc50e07ba548956f88342047b60, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.7
+  m_Volume: 0.344
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -65737,7 +65590,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: aab89bfddd20bd74bb80d482087fc6c7, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 5f18135af6f183a4781ca5b5357a16ae, type: 2}
   m_BuildHeightMesh: 0
 --- !u!1 &1735961740
 GameObject:
@@ -65860,6 +65713,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5302568919011541938, guid: 256483b1fb1ec65419ece826f844c1fd, type: 3}
+--- !u!4 &1795015420 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8ceebfbc0cb68874697aa95ed7da788f, type: 3}
+  m_PrefabInstance: {fileID: 415471913}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1797135604
 GameObject:
   m_ObjectHideFlags: 0
@@ -65939,110 +65797,42 @@ MonoBehaviour:
   textSize: 36
   worldSize: 0.6
   heightAboveHead: 0.6
---- !u!1001 &1798094017
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 692486165}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.04859066
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.2065198
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 57.36156
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.00000003774895
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_Name
-      value: Genos_Tool_With_Powder
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: -5754084199372789682, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-    - {fileID: -7511558181221131132, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-    m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1190520481}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1333084724}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1798094021}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1798094020}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1798094022}
-  m_SourcePrefab: {fileID: 100100000, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
---- !u!1 &1798094018 stripped
+--- !u!1 &1798094018
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-  m_PrefabInstance: {fileID: 1798094017}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &1798094019 stripped
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1798094019}
+  - component: {fileID: 1798094021}
+  - component: {fileID: 1798094020}
+  - component: {fileID: 1798094022}
+  m_Layer: 0
+  m_Name: Genos_Tool_With_Powder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1798094019
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: dbd88058c7d44e541a0387cf98ebe578, type: 3}
-  m_PrefabInstance: {fileID: 1798094017}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1798094018}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.00000003774895, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.04859066, y: 1.2065198, z: 57.36156}
+  m_LocalScale: {x: 30, y: 30, z: 30}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 1190520481}
+  - {fileID: 1333084724}
+  m_Father: {fileID: 692486165}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &1798094020
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -66926,6 +66716,7 @@ MonoBehaviour:
             m_BoolArgument: 0
           m_CallState: 2
   needShift: 0
+  onByDefault: 0
   settleTime: 0.5
   menu: {fileID: 0}
   intro: {fileID: 0}
@@ -73912,7 +73703,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -8451752369490405339, guid: c5efdec1fabba624fad36a45d10ca18c, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_start
@@ -73999,7 +73790,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -8451752369490405339, guid: c5efdec1fabba624fad36a45d10ca18c, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_geno
@@ -74056,7 +73847,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -5028693540622827774, guid: 143f78da43541054481ccd49e3d3c7fe, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_where3
@@ -74075,7 +73866,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -8451752369490405339, guid: c5efdec1fabba624fad36a45d10ca18c, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_work
@@ -74113,7 +73904,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -5028693540622827774, guid: 143f78da43541054481ccd49e3d3c7fe, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: smuggle_2
@@ -74131,7 +73922,7 @@ MonoBehaviour:
     thenNode: smuggle_4
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -5028693540622827774, guid: 143f78da43541054481ccd49e3d3c7fe, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: smuggle_4
@@ -74159,7 +73950,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -5028693540622827774, guid: 143f78da43541054481ccd49e3d3c7fe, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: separate
@@ -74348,7 +74139,7 @@ MonoBehaviour:
     thenNode: a2
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -5028693540622827774, guid: 143f78da43541054481ccd49e3d3c7fe, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: a2
@@ -74375,7 +74166,7 @@ MonoBehaviour:
     thenNode: b2
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -5028693540622827774, guid: 143f78da43541054481ccd49e3d3c7fe, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: b2
@@ -74432,7 +74223,7 @@ MonoBehaviour:
     thenNode: b3
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -5028693540622827774, guid: 143f78da43541054481ccd49e3d3c7fe, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: b5
@@ -74441,7 +74232,7 @@ MonoBehaviour:
     thenNode: b3
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -8451752369490405339, guid: c5efdec1fabba624fad36a45d10ca18c, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: confront_missed
@@ -74459,7 +74250,7 @@ MonoBehaviour:
     thenNode: m3
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -5028693540622827774, guid: 143f78da43541054481ccd49e3d3c7fe, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: m3
@@ -74477,7 +74268,7 @@ MonoBehaviour:
     thenNode: m5
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -5028693540622827774, guid: 143f78da43541054481ccd49e3d3c7fe, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: m5
@@ -74535,6 +74326,18 @@ MonoBehaviour:
               m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
               m_IntArgument: 0
               m_FloatArgument: 3.2
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 413268097}
+            m_TargetAssemblyTypeName: NPCPatrol, Assembly-CSharp
+            m_MethodName: StopAtWaypoint
+            m_Mode: 2
+            m_Arguments:
+              m_ObjectArgument: {fileID: 998136215}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
@@ -74620,7 +74423,7 @@ MonoBehaviour:
     thenNode: 
     speaker: Zain
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -8451752369490405339, guid: c5efdec1fabba624fad36a45d10ca18c, type: 3}
     timeLimit: 0
     timeoutNode: 
   eventDialogue:
@@ -74648,6 +74451,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 1
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -74665,6 +74470,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -74675,13 +74482,15 @@ MonoBehaviour:
     npcReply: (raises an eyebrow) If I were to take drugs, I wouldn't do so in such an unsophisticated manner.
     choices: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -8451752369490405339, guid: c5efdec1fabba624fad36a45d10ca18c, type: 3}
     backText: I had other questions.
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -74692,13 +74501,15 @@ MonoBehaviour:
     npcReply: If you are accusing me of that, you'll need far more evidence.
     choices: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -8451752369490405339, guid: c5efdec1fabba624fad36a45d10ca18c, type: 3}
     backText: 
     greyAfterChosen: 1
     nextNode: smuggle_2
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -74709,13 +74520,15 @@ MonoBehaviour:
     npcReply: What am I supposed to do with this?
     choices: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -5028693540622827774, guid: 143f78da43541054481ccd49e3d3c7fe, type: 3}
     backText: I had other questions.
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -74726,13 +74539,15 @@ MonoBehaviour:
     npcReply: I'm not hanging out with the riffraff. And it's too hot.
     choices: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -8451752369490405339, guid: c5efdec1fabba624fad36a45d10ca18c, type: 3}
     backText: 
     greyAfterChosen: 1
     nextNode: call_zain
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls:
@@ -74777,13 +74592,15 @@ MonoBehaviour:
         m_PersistentCalls:
           m_Calls: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -5028693540622827774, guid: 143f78da43541054481ccd49e3d3c7fe, type: 3}
     backText: 
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -74827,6 +74644,7 @@ MonoBehaviour:
   randomWait: 0
   minRandomWait: 1
   maxRandomWait: 10
+  detours: []
   stopForPlayer: 0
   stopRange: 2
   animator: {fileID: 1983400533}
@@ -74946,6 +74764,7 @@ Transform:
   m_Children:
   - {fileID: 1901555282}
   - {fileID: 933341416}
+  - {fileID: 998136215}
   - {fileID: 826980100}
   - {fileID: 2063145163}
   - {fileID: 421549901}
@@ -75028,19 +74847,7 @@ MonoBehaviour:
   fireWhenDone: 1
   onAllDone:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 75275414}
-        m_TargetAssemblyTypeName: NPCFollowPlayer, Assembly-CSharp
-        m_MethodName: StartFollowing
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   onNotDone:
     m_PersistentCalls:
       m_Calls: []
@@ -81795,7 +81602,7 @@ MonoBehaviour:
   portrait: {fileID: 0}
   talkingPortrait: {fileID: 0}
   dialoguePortrait: {fileID: 5988875987428376569, guid: db8fceb370cd1d441b646e0df90dd1d1, type: 3}
-  dialoguePortraitTalking: {fileID: 6071521045961934691, guid: c66e9179d432e694388f3505b69e91b2, type: 3}
+  dialoguePortraitTalking: {fileID: 0}
   allAskedNode: l1_start
   allAskedThought: 
   onAllAsked:
@@ -81948,7 +81755,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -6370595759430456996, guid: 410d96952d6b3a642a537185dea8b89a, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_geno2
@@ -81967,7 +81774,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 4989058353337383709, guid: 47b36187cc86bb54998e60e70306e0c1, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_where
@@ -82005,7 +81812,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 4989058353337383709, guid: 47b36187cc86bb54998e60e70306e0c1, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_work
@@ -82043,7 +81850,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 4989058353337383709, guid: 47b36187cc86bb54998e60e70306e0c1, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_hide
@@ -82082,7 +81889,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -6370595759430456996, guid: 410d96952d6b3a642a537185dea8b89a, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_hide_why
@@ -82091,7 +81898,7 @@ MonoBehaviour:
     thenNode: l1_hide_why2
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 4989058353337383709, guid: 47b36187cc86bb54998e60e70306e0c1, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_hide_why2
@@ -82100,7 +81907,7 @@ MonoBehaviour:
     thenNode: l1_hide_why3
     speaker: Yaroslava
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 4989058353337383709, guid: 47b36187cc86bb54998e60e70306e0c1, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_hide_why3
@@ -82119,7 +81926,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 4989058353337383709, guid: 47b36187cc86bb54998e60e70306e0c1, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_hide_scale
@@ -82128,7 +81935,7 @@ MonoBehaviour:
     thenNode: l1_hide_scale2
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -6370595759430456996, guid: 410d96952d6b3a642a537185dea8b89a, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_hide_scale2
@@ -82137,7 +81944,7 @@ MonoBehaviour:
     thenNode: l1_hide_scale3
     speaker: Yaroslava
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 2347015127586148663, guid: 6b8a42a8b1fda6c48be73d6394cb020a, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_hide_scale3
@@ -82168,7 +81975,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 4989058353337383709, guid: 47b36187cc86bb54998e60e70306e0c1, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: l1_hide_scale4
@@ -82187,7 +81994,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 4989058353337383709, guid: 47b36187cc86bb54998e60e70306e0c1, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: medicine_2
@@ -82205,7 +82012,7 @@ MonoBehaviour:
     thenNode: medicine_4
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -6370595759430456996, guid: 410d96952d6b3a642a537185dea8b89a, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: medicine_4
@@ -82307,7 +82114,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -6370595759430456996, guid: 410d96952d6b3a642a537185dea8b89a, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: scale_nothing
@@ -82338,7 +82145,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -6370595759430456996, guid: 410d96952d6b3a642a537185dea8b89a, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: siren_lie
@@ -82347,7 +82154,7 @@ MonoBehaviour:
     thenNode: siren_done
     speaker: Salem
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 2347015127586148663, guid: 6b8a42a8b1fda6c48be73d6394cb020a, type: 3}
     timeLimit: 0
     timeoutNode: 
   - id: siren_done
@@ -82390,7 +82197,7 @@ MonoBehaviour:
     thenNode: 
     speaker: 
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 4989058353337383709, guid: 47b36187cc86bb54998e60e70306e0c1, type: 3}
     timeLimit: 0
     timeoutNode: 
   eventDialogue:
@@ -82401,13 +82208,15 @@ MonoBehaviour:
     npcReply: Is that a scale? I don't know what that could be.
     choices: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -6370595759430456996, guid: 410d96952d6b3a642a537185dea8b89a, type: 3}
     backText: 
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 1
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls:
@@ -82430,13 +82239,15 @@ MonoBehaviour:
     npcReply: Ugh. Get that stuff away from me.
     choices: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 4989058353337383709, guid: 47b36187cc86bb54998e60e70306e0c1, type: 3}
     backText: I had other questions.
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -82457,13 +82268,15 @@ MonoBehaviour:
         m_PersistentCalls:
           m_Calls: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -6370595759430456996, guid: 410d96952d6b3a642a537185dea8b89a, type: 3}
     backText: 
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls:
@@ -82508,13 +82321,15 @@ MonoBehaviour:
         m_PersistentCalls:
           m_Calls: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 2347015127586148663, guid: 6b8a42a8b1fda6c48be73d6394cb020a, type: 3}
     backText: 
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -82532,6 +82347,8 @@ MonoBehaviour:
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls:
@@ -82576,13 +82393,15 @@ MonoBehaviour:
         m_PersistentCalls:
           m_Calls: []
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: 2347015127586148663, guid: 6b8a42a8b1fda6c48be73d6394cb020a, type: 3}
     backText: 
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -82627,13 +82446,15 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
     expression: {fileID: 0}
-    portraitExpression: {fileID: 0}
+    portraitExpression: {fileID: -6370595759430456996, guid: 410d96952d6b3a642a537185dea8b89a, type: 3}
     backText: 
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
     mainReaction: 0
     salemThinks: 
+    ifCarrying: {fileID: 0}
+    ifCarryingNode: 
     onChosen:
       m_PersistentCalls:
         m_Calls: []
@@ -82717,6 +82538,7 @@ MonoBehaviour:
   randomWait: 0
   minRandomWait: 1
   maxRandomWait: 10
+  detours: []
   stopForPlayer: 0
   stopRange: 2
   animator: {fileID: 2061500265}
@@ -82801,7 +82623,7 @@ Transform:
   m_GameObject: {fileID: 2063145162}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.22386, y: 0, z: 33.78}
+  m_LocalPosition: {x: -0.77614, y: 0, z: 33.78}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -118,10 +118,10 @@ TextureImporter:
       name: Carmela_Angry_Chest_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 89
         y: 114
-        width: 514
-        height: 498
+        width: 320
+        height: 376
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
