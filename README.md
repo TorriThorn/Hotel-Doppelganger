@@ -28,16 +28,15 @@ Fall 2026–2027
 | Shift | Sprint |
 | Mouse | Look around |
 | Esc or F1 | Settings |
-| Left click | Pick up, open or use things. Click again to drop |
+| Left click | Pick up, open or use things. |
+| Left click while holding| Put item in inventory
 | Hold right mouse while holding | Turn the object |
 | Scroll while holding | Move it closer or further away |
-| J | Journal: inventory and bestiary |
+| Tab | Journal: inventory and bestiary |
 | E or left click | Talk to someone |
 | Left click or 1–9 | Pick what to say |
 | Space or left click | Skip to the end of a line |
 | Tab | Leave a conversation |
-
-Clues and quest items go into the inventory when you drop them. Menus are mouse-only.
 
 ## Getting started
 
