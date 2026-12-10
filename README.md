@@ -6,6 +6,8 @@ On a late Thursday night at the infamous Hotel Eclipse, master inventor Geno Jon
 
 Level 1 is playable from start to finish, ending in the reveal of the merman hiding among the guests.
 
+Generative AI tools were used in making parts of this game.
+
 ## Team
 
 Fall 2026–2027
