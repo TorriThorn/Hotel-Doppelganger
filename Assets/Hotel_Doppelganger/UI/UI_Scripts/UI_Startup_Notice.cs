@@ -7,7 +7,8 @@ using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
 using Text = UnityEngine.UI.Text;
 
-// A full-screen notice shown once before the main menu. A click dismisses it after a moment
+// A short warning shown once when the game first opens, before the main menu.
+// A click dismisses it once it has been up for a moment, or it moves on by itself
 [AddComponentMenu("Game/UI/Startup Notice")]
 public class StartupNotice : MonoBehaviour
 {
@@ -17,32 +18,45 @@ public class StartupNotice : MonoBehaviour
     private const float FadeTime = 0.5f;
     private const float HintFadeTime = 0.4f;
 
+    private const string NewMessage =
+        "This game contains flashing lights, depictions of death,\n" +
+        "and references to drug and alcohol use.\n\n" +
+        "Generative AI tools were used in making parts of this game.\n\n" +
+        "Player discretion is advised.";
+
+    // Scenes saved before the AI note still hold this, and get the new message
+    private const string OldMessage =
+        "This game contains flashing lights, depictions of death,\n" +
+        "and references to drug and alcohol use.\n\n" +
+        "Player discretion is advised.";
+
     // Survives scene reloads, so Play Again goes straight to the menu
     private static bool shownThisSession;
 
     [Header("Notice")]
     [DisplayAs("Title")]
-    [SerializeField] private string title = "Work In Progress";
+    [SerializeField] private string title = "Content Warning";
 
     [DisplayAs("Message", Lines = 4)]
     [SerializeField]
-    private string message =
-        "This is not the final version of Hotel Doppelganger.\n\n" +
-        "All characters, art, writing and gameplay are a work in progress\n" +
-        "and subject to change.";
+    private string message = NewMessage;
 
-    [DisplayAs("Show Again On Play Again")]
-    [SerializeField] private bool showOnEveryLoad;
-
-    [Foldout("More Options")]
     [DisplayAs("Build Label (optional)")]
-    [SerializeField] private string buildLabel = "Playtest Build";
+    [SerializeField] private string buildLabel = "";
 
     [DisplayAs("Continue Hint")]
     [SerializeField] private string continueText = "Click to continue";
 
+    [Header("Timing")]
     [DisplayAs("Can Skip After (seconds)", Min = 0f)]
     [SerializeField] private float minimumTime = 1.5f;
+
+    // 0 waits for a click
+    [DisplayAs("Moves On By Itself After (seconds)", Min = 0f)]
+    [SerializeField] private float autoContinue = 6f;
+
+    [DisplayAs("Show Again On Play Again")]
+    [SerializeField] private bool showOnEveryLoad;
 
     [Foldout("Look")]
     [DisplayAs("Font (optional)")]
@@ -52,7 +66,7 @@ public class StartupNotice : MonoBehaviour
     [SerializeField] private Color backgroundColor = Color.black;
 
     [DisplayAs("Title Color")]
-    [SerializeField] private Color titleColor = new Color(0.85f, 0.83f, 0.78f);
+    [SerializeField] private Color titleColor = new Color(0.92f, 0.72f, 0.38f);
 
     [DisplayAs("Text Color")]
     [SerializeField] private Color textColor = new Color(0.6f, 0.58f, 0.54f);
@@ -62,13 +76,13 @@ public class StartupNotice : MonoBehaviour
 
     [Foldout("Sizes (as on a 1080p screen)")]
     [DisplayAs("Title Size", Min = 1f)]
-    [SerializeField] private int titleSize = 64;
+    [SerializeField] private int titleSize = 44;
 
     [DisplayAs("Message Size", Min = 1f)]
-    [SerializeField] private int messageSize = 32;
+    [SerializeField] private int messageSize = 28;
 
     [DisplayAs("Small Text Size", Min = 1f)]
-    [SerializeField] private int smallSize = 24;
+    [SerializeField] private int smallSize = 22;
 
     private readonly List<Shadow> shadows = new List<Shadow>();
 
@@ -84,7 +98,7 @@ public class StartupNotice : MonoBehaviour
 
     public static bool IsShowing { get; private set; }
 
-    // Statics outlive play sessions in the editor
+    // Static values can outlive a play session in the editor, so start each one fresh
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetSession()
     {
@@ -94,6 +108,7 @@ public class StartupNotice : MonoBehaviour
 
     private void Awake()
     {
+        UpdateOldMessage();
         IsShowing = false;
         if (shownThisSession && !showOnEveryLoad) return;
 
@@ -105,7 +120,13 @@ public class StartupNotice : MonoBehaviour
 
     private void OnValidate()
     {
+        UpdateOldMessage();
         if (canvas != null) ApplyLook();
+    }
+
+    private void UpdateOldMessage()
+    {
+        if (message != null && message.Replace("\r", "") == OldMessage) message = NewMessage;
     }
 
     private void OnDestroy()
@@ -119,20 +140,22 @@ public class StartupNotice : MonoBehaviour
 
     private IEnumerator ShowRoutine()
     {
-        // Solid from the first frame so the menu never shows through; only the words fade in
+        // The background is solid from the first frame, so the menu never shows through; only the words fade in
         yield return Animate(FadeTime, t => textGroup.alpha = t);
 
         float waitUntil = Time.unscaledTime + Mathf.Max(0f, minimumTime - FadeTime);
         while (Time.unscaledTime < waitUntil) yield return null;
 
         yield return Animate(HintFadeTime, t => hintGroup.alpha = t);
-        while (!Clicked()) yield return null;
+
+        float moveOnAt = Time.unscaledTime + Mathf.Max(0f, autoContinue - minimumTime - HintFadeTime);
+        while (!Clicked() && (autoContinue <= 0f || Time.unscaledTime < moveOnAt)) yield return null;
 
         // Words out first, then the black lifts to reveal the menu
         yield return Animate(FadeTime, t => textGroup.alpha = 1f - t);
         yield return Animate(FadeTime, t => group.alpha = 1f - t);
 
-        // Frees the menu a frame after the dismissing click
+        // The menu underneath ignores input while this is up, so release it a frame after the dismissing press
         Destroy(canvas.gameObject);
         canvas = null;
         yield return null;
@@ -145,7 +168,7 @@ public class StartupNotice : MonoBehaviour
         return mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame);
     }
 
-    // Eases 0 to 1 on real time, so it runs while paused
+    // Eases 0 to 1 on real time, so it works even if something has paused the game
     private static IEnumerator Animate(float duration, Action<float> apply)
     {
         for (float time = 0f; time < duration;)
@@ -173,13 +196,14 @@ public class StartupNotice : MonoBehaviour
         textGroup = words.gameObject.AddComponent<CanvasGroup>();
         textGroup.alpha = 0f;
 
-        RectTransform column = RuntimeUI.CreateCenteredColumn("Content", words, 28f);
+        RectTransform column = RuntimeUI.CreateCenteredColumn("Content", words, 22f);
         titleText = CreateText("Title", column, titleSize, 1400f);
+
         messageText = CreateText("Message", column, messageSize, 1400f);
         messageText.lineSpacing = 1.15f;
         labelText = CreateText("Build Label", column, smallSize, 1400f);
 
-        // Fades in once the notice can be skipped
+        // The hint sits near the bottom and only fades in once the notice can be skipped
         hintText = RuntimeUI.CreateText("Hint", words, font, smallSize, textColor, TextAnchor.MiddleCenter, shadowColor, out Shadow hintShadow);
         shadows.Add(hintShadow);
         RectTransform hintRect = hintText.rectTransform;

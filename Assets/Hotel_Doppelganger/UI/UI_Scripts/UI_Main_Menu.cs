@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -43,6 +44,30 @@ public class MainMenu : MonoBehaviour
         }
     }
 
+    [Serializable]
+    public class AssetCredit
+    {
+        [DisplayAs("Asset")]
+        public string title;
+
+        [DisplayAs("Made By")]
+        public string author;
+
+        [DisplayAs("License")]
+        public string license = "CC Attribution";
+
+        [DisplayAs("From")]
+        public string source = "Sketchfab";
+
+        public AssetCredit() { }
+
+        public AssetCredit(string title, string author)
+        {
+            this.title = title;
+            this.author = author;
+        }
+    }
+
     private sealed class SettingsSection
     {
         public string Title;
@@ -66,6 +91,12 @@ public class MainMenu : MonoBehaviour
     private static readonly float[] TurnSpeeds = { 0.5f, 1f, 2f };
 
     private const string SaveKeyPrefix = "Settings/";
+
+    private const string NewCreditsTitle = "Credits";
+    // The page title before the roll had its own team heading
+    private const string OldCreditsTitle = "Meet The Team";
+    private const int CreditsFadeEdge = 60;
+    private const float CreditsWheelStep = 60f;
 
     // Bump when the controls change, so scenes saved with older How To Play text get the new text once
     private const int HowToPlayVersion = 1;
@@ -142,7 +173,10 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private string creditsButtonText = "Credits";
 
     [DisplayAs("Credits Page Title")]
-    [SerializeField] private string creditsTitle = "Meet The Team";
+    [SerializeField] private string creditsTitle = NewCreditsTitle;
+
+    [DisplayAs("Team Header")]
+    [SerializeField] private string teamHeader = "The Team";
 
     // One row each, the name in the title color and the roles after it
     [SerializeField]
@@ -159,6 +193,26 @@ public class MainMenu : MonoBehaviour
 
     [DisplayAs("Line Under The Names (optional)")]
     [SerializeField] private string creditsFooter = "Fall 2026-2027";
+
+    // Assets the team didn't make, rolled after the team. CC Attribution means they must be credited
+    [DisplayAs("Models Header")]
+    [SerializeField] private string assetsTitle = "3D Models";
+
+    // One row each: the asset's title and who made it, with the license and where it's from underneath
+    [SerializeField]
+    private List<AssetCredit> assetCredits = new List<AssetCredit>
+    {
+        new AssetCredit("Character (Type Detective)", "LokitoBlu"),
+        new AssetCredit("Wine Bottle", "Sean Thomas"),
+        new AssetCredit("Light Switch", "Jimmy Johansson"),
+        new AssetCredit("Scrunched Paper", "abdillaamy"),
+        new AssetCredit("logs", "_dark_alice_"),
+        new AssetCredit("Very low poly sand pile", "st4lwart")
+    };
+
+    // The credits sit in a window this tall, and the mouse wheel scrolls through them
+    [DisplayAs("Credits Window Height", Min = 100f)]
+    [SerializeField] private float creditsViewHeight = 620f;
 
     [Header("Settings")]
     [DisplayAs("Show Settings Button")]
@@ -307,6 +361,9 @@ public class MainMenu : MonoBehaviour
     private Text creditsTitleText;
     private Text creditsBodyText;
     private Transform creditsBox;
+    private RectTransform creditsView;
+    private RectTransform creditsContent;
+    private float creditsOffset;
     private Text playtestTitleText;
 
     private Page page;
@@ -401,6 +458,7 @@ public class MainMenu : MonoBehaviour
             return;
         }
 
+        if (page == Page.Credits) ScrollCredits(mouse);
         CurrentList.HandleInput(mouse);
         if (IsOpen) CurrentList.Refresh();
     }
@@ -426,7 +484,14 @@ public class MainMenu : MonoBehaviour
 
     public void ShowTutorial() => ShowPage(Page.Tutorial);
 
-    public void ShowCredits() => ShowPage(Page.Credits);
+    // Opens at the top each time
+    public void ShowCredits()
+    {
+        RefreshCredits();
+        creditsOffset = -CreditsFadeEdge;
+        ShowPage(Page.Credits);
+        PlaceCredits();
+    }
 
     public void ShowMainPage() => ShowPage(Page.Main);
 
@@ -490,6 +555,7 @@ public class MainMenu : MonoBehaviour
     {
         if (playtestButtonText == OldName) playtestButtonText = NewName;
         if (playtestTitle == OldName) playtestTitle = NewName;
+        if (creditsTitle == OldCreditsTitle) creditsTitle = NewCreditsTitle;
         if (howToPlayVersion < HowToPlayVersion)
         {
             tutorialText = NewTutorialText;
@@ -854,31 +920,111 @@ public class MainMenu : MonoBehaviour
 
         creditsBox = CreateBox("Credits", pageRect, creditsWidth, TutorialBoxPadding, 18f);
         creditsTitleText = CreateText("Page Title", creditsBox, pageTitleSize + 8, TextAnchor.UpperCenter);
-        creditsBodyText = CreateText("Names", creditsBox, creditsTextSize, TextAnchor.UpperCenter);
+
+        // A window the credits scroll through, fading out at its top and bottom edges
+        creditsView = RuntimeUI.CreateRect("Credits Window", creditsBox);
+        creditsView.gameObject.AddComponent<LayoutElement>().preferredHeight = creditsViewHeight;
+        var mask = creditsView.gameObject.AddComponent<RectMask2D>();
+        mask.softness = new Vector2Int(0, CreditsFadeEdge);
+
+        creditsBodyText = CreateText("Roll", creditsView, creditsTextSize, TextAnchor.UpperCenter);
         creditsBodyText.lineSpacing = 1.1f;
         creditsBodyText.supportRichText = true;
+        creditsContent = creditsBodyText.rectTransform;
+        creditsContent.anchorMin = new Vector2(0f, 1f);
+        creditsContent.anchorMax = new Vector2(1f, 1f);
+        creditsContent.pivot = new Vector2(0.5f, 1f);
+        creditsContent.sizeDelta = Vector2.zero;
 
         creditsList.AddButton(creditsBox, () => backText, ShowMainPage);
     }
 
-    // Each name in the title color, with the roles a little smaller underneath. The footer sits below, in the button color
+    private void RefreshCredits()
+    {
+        if (creditsTitleText == null) return;
+
+        SetText(creditsTitleText, creditsTitle, titleColor);
+        SetText(creditsBodyText, CreditsText() + AssetsText() + CreditsFooterText(), textColor);
+        creditsList.MarkDirty();
+    }
+
+    // Mouse wheel down moves further through the credits
+    private void ScrollCredits(Mouse mouse)
+    {
+        float wheel = mouse.scroll.ReadValue().y;
+        if (Mathf.Abs(wheel) > 0.01f) creditsOffset -= Mathf.Sign(wheel) * CreditsWheelStep;
+        PlaceCredits();
+    }
+
+    // Stops at the top, and at the bottom once the last line is in view
+    private void PlaceCredits()
+    {
+        if (creditsContent == null) return;
+
+        float rollHeight = creditsBodyText.preferredHeight;
+        creditsContent.sizeDelta = new Vector2(0f, rollHeight);
+        // Kept clear of the faded edges, so the first and last lines read fully
+        float furthest = Mathf.Max(-CreditsFadeEdge, rollHeight - creditsViewHeight + CreditsFadeEdge);
+        creditsOffset = Mathf.Clamp(creditsOffset, -CreditsFadeEdge, furthest);
+        creditsContent.anchoredPosition = new Vector2(0f, creditsOffset);
+    }
+
+    // A section heading in the roll, bold and larger, with a gap above unless it's first
+    private string CreditsHeader(string header, bool first)
+    {
+        if (string.IsNullOrWhiteSpace(header)) return first ? "" : "\n\n\n";
+
+        var builder = new System.Text.StringBuilder();
+        if (!first) builder.Append("\n\n\n");
+        builder.Append("<size=").Append(creditsTextSize + 8).Append("><b>").Append(TypedLine.ColorTag(buttonColor))
+               .Append(header.Trim().ToUpper()).Append("</color></b></size>\n\n");
+        return builder.ToString();
+    }
+
+    // The models heading, then each asset in the title color with its maker, and the license and source smaller underneath
+    private string AssetsText()
+    {
+        if (!assetCredits.Exists(asset => asset != null && !string.IsNullOrWhiteSpace(asset.title))) return "";
+
+        var builder = new System.Text.StringBuilder(CreditsHeader(assetsTitle, false));
+        int smallSize = Mathf.Max(1, creditsTextSize - 8);
+        bool any = false;
+        foreach (AssetCredit asset in assetCredits)
+        {
+            if (asset == null || string.IsNullOrWhiteSpace(asset.title)) continue;
+            if (any) builder.Append("\n<size=").Append(smallSize / 2).Append(">\n</size>");
+
+            any = true;
+            builder.Append(TypedLine.ColorTag(titleColor)).Append(asset.title.Trim()).Append("</color>");
+            if (!string.IsNullOrWhiteSpace(asset.author)) builder.Append("  by ").Append(asset.author.Trim());
+
+            string details = string.Join("  -  ", new[] { asset.license, asset.source }.Where(part => !string.IsNullOrWhiteSpace(part)).Select(part => part.Trim()));
+            if (details.Length > 0) builder.Append("\n<size=").Append(smallSize).Append('>').Append(details).Append("</size>");
+        }
+        return builder.ToString();
+    }
+
+    // The team heading, then each name in the title color with the roles a little smaller underneath
     private string CreditsText()
     {
-        var builder = new System.Text.StringBuilder();
+        var builder = new System.Text.StringBuilder(CreditsHeader(teamHeader, true));
         int roleSize = Mathf.Max(1, creditsTextSize - 8);
+        bool any = false;
         foreach (Credit credit in credits)
         {
             if (credit == null || string.IsNullOrWhiteSpace(credit.name)) continue;
-            if (builder.Length > 0) builder.Append("\n<size=").Append(roleSize / 2).Append(">\n</size>");
+            if (any) builder.Append("\n<size=").Append(roleSize / 2).Append(">\n</size>");
+            any = true;
 
             builder.Append(TypedLine.ColorTag(titleColor)).Append(credit.name.Trim()).Append("</color>");
             if (!string.IsNullOrWhiteSpace(credit.roles)) builder.Append("\n<size=").Append(roleSize).Append('>').Append(credit.roles.Trim()).Append("</size>");
         }
-
-        if (!string.IsNullOrWhiteSpace(creditsFooter))
-            builder.Append("\n\n").Append(TypedLine.ColorTag(buttonColor)).Append(creditsFooter.Trim()).Append("</color>");
         return builder.ToString();
     }
+
+    // The last line of the roll, in the button color
+    private string CreditsFooterText() =>
+        string.IsNullOrWhiteSpace(creditsFooter) ? "" : "\n\n\n" + TypedLine.ColorTag(buttonColor) + creditsFooter.Trim() + "</color>";
 
     private void BuildSettingsPage()
     {
@@ -936,8 +1082,7 @@ public class MainMenu : MonoBehaviour
         SetText(titleText, gameTitle, titleColor);
         SetText(tutorialTitleText, tutorialTitle, titleColor);
         SetText(tutorialBodyText, ControlsText(), textColor);
-        SetText(creditsTitleText, creditsTitle, titleColor);
-        SetText(creditsBodyText, CreditsText(), textColor);
+        RefreshCredits();
         creditsBodyText.fontSize = creditsTextSize;
         creditsTitleText.fontSize = pageTitleSize + 8;
         SetText(playtestTitleText, playtestTitle, titleColor);
