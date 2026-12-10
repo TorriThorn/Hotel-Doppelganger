@@ -20,6 +20,19 @@ Fall 2026–2027
 | Laila | Script Writer, Team Lead |
 | Lily | Additional Contributor |
 
+### Third-party assets
+
+These 3D models are from [Sketchfab](https://sketchfab.com) and used under the [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) license (CC BY 4.0).
+
+| Asset | Author |
+| --- | --- |
+| [Character (Type Detective)](https://sketchfab.com/3d-models/character-type-detective-b2324023364c458db010fe39e8111f38) | LokitoBlu ([@martinezequielgorno](https://sketchfab.com/martinezequielgorno)) |
+| [Wine Bottle](https://sketchfab.com/3d-models/wine-bottle-792dbf6bfa35449ea6b5b8dc6c090825) | Sean Thomas ([@foon.](https://sketchfab.com/foon.)) |
+| [Light Switch](https://sketchfab.com/3d-models/light-switch-d8d666fca39b4bcb94bbf1f50bf322fe) | Jimmy Johansson ([@Jimmy_Johansson](https://sketchfab.com/Jimmy_Johansson)) |
+| [Scrunched Paper](https://sketchfab.com/3d-models/scrunched-paper-333f89070a2f4d0d8b0b30ebfe67cd06) | abdillaamy ([@abdillaamy](https://sketchfab.com/abdillaamy)) |
+| [logs](https://sketchfab.com/3d-models/logs-bdcdc37c866b43c7bf1106b16b3b43b0) | _dark_alice_ ([@dark_alice](https://sketchfab.com/dark_alice)) |
+| [Very low poly sand pile](https://sketchfab.com/3d-models/very-low-poly-sand-pile-7842c150424d40c2afdd77bfa6dbf69a) | st4lwart ([@st4lwart](https://sketchfab.com/st4lwart)) |
+
 ## Controls
 
 | Input | Action |
