@@ -95,7 +95,7 @@ public class OverheardConversation : MonoBehaviour
 
     // Only works when the sprite is on a child of the NPC
     [DisplayAs("Speaker Hops While Talking")]
-    [SerializeField] private bool hop;
+    [SerializeField] private bool hop = true;
 
     [DisplayAs("Hop Height (meters)", ShowIf = nameof(hop), Min = 0f)]
     [SerializeField] private float hopHeight = 0.12f;

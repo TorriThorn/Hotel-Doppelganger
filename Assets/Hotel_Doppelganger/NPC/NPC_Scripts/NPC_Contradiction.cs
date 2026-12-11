@@ -124,6 +124,13 @@ public class Contradiction : MonoBehaviour
     private const float StringThickness = 4f;
     private const float PinSize = 14f;
     private const float Slack = 0.18f;
+
+    // How far past a word a click still counts, so the gaps between words and the space under them work too
+    private const float HitPadding = 10f;
+
+    // In screen pixels, counted only after the first moments, while the cursor is still settling
+    private const float MoveBeforePicking = 6f;
+    private const float IgnoreMouseFor = 0.25f;
     private const float Gravity = 2600f;
     private const float DropTime = 0.7f;
 
@@ -171,13 +178,6 @@ public class Contradiction : MonoBehaviour
 
     [DisplayAs("Stamp")]
     [SerializeField] private string stampText = "CONTRADICTION";
-
-    // Plays the moment the stamp lands on the board
-    [DisplayAs("Stamp Sound (optional)")]
-    [SerializeField] private AudioClip stampSound;
-
-    [DisplayAs("Stamp Sound Volume", Min = 0f, Max = 1f)]
-    [SerializeField] private float stampVolume = 1f;
 
     [DisplayAs("Salem Realises", Lines = 2)]
     [SerializeField] private string realisation = HelenaRealisation;
@@ -313,8 +313,9 @@ public class Contradiction : MonoBehaviour
     private Vector2 dropVelocity;
     private float phaseTime;
     private float openTime;
+    private float movedSinceOpen;
+    private bool mouseMovedSinceOpen;
     private bool stampLanded;
-    private AudioSource stampAudio;
     private int doubtIndex;
     private float feedbackLeft;
     private float shakeLeft;
@@ -426,6 +427,8 @@ public class Contradiction : MonoBehaviour
         found.Clear();
         waitingForJournal = false;
         openTime = 0f;
+        movedSinceOpen = 0f;
+        mouseMovedSinceOpen = false;
         feedbackText.text = string.Empty;
         feedbackLeft = 0f;
         shakeLeft = 0f;
@@ -489,6 +492,17 @@ public class Contradiction : MonoBehaviour
         if (mouse == null) return;
 
         Vector2 point = mouse.position.ReadValue();
+
+        // Nothing is picked until the player actually moves the mouse, so the cursor resting in the middle of the screen,
+        // the click that opened it, or the cursor jumping when the browser lets go of it doesn't choose a detail
+        if (!mouseMovedSinceOpen)
+        {
+            if (openTime < IgnoreMouseFor) return;
+            movedSinceOpen += mouse.delta.ReadValue().magnitude;
+            if (movedSinceOpen < MoveBeforePicking) return;
+            mouseMovedSinceOpen = true;
+        }
+
         FindDetailAt(point, out Side side, out int detail);
         if (side != hoverSide || detail != hoverDetail)
         {
@@ -500,9 +514,19 @@ public class Contradiction : MonoBehaviour
         if (mouse.leftButton.wasPressedThisFrame) Click(side, detail);
         else if (mouse.rightButton.wasPressedThisFrame) Unpin();
 
-        if (phase != Phase.Picking || pinnedSide == null) return;
+        if (phase != Phase.Picking) return;
 
-        Vector2 from = DetailPoint(pinnedSide, pinnedDetail);
+        // Finding clues, the string runs from the first one found to the mouse, so the player can see what they're linking
+        Side fromSide = pinnedSide;
+        int fromDetail = pinnedDetail;
+        if (findClues && found.Count > 0)
+        {
+            fromSide = found[0].Key;
+            fromDetail = found[0].Value;
+        }
+        if (fromSide == null) return;
+
+        Vector2 from = DetailPoint(fromSide, fromDetail);
         Vector2 to = ToLocal(point);
         DrawString(from, to, Vector2.Distance(from, to) * Slack, 1f);
     }
@@ -619,19 +643,6 @@ public class Contradiction : MonoBehaviour
         Recolor();
     }
 
-    // 2D, so it sounds the same wherever the player is standing
-    private void PlayStampSound()
-    {
-        if (stampSound == null) return;
-        if (stampAudio == null)
-        {
-            stampAudio = gameObject.AddComponent<AudioSource>();
-            stampAudio.playOnAwake = false;
-            stampAudio.spatialBlend = 0f;
-        }
-        stampAudio.PlayOneShot(stampSound, stampVolume);
-    }
-
     private Clue FindClue(Side side, string detail)
     {
         foreach (Clue clue in clues)
@@ -671,7 +682,6 @@ public class Contradiction : MonoBehaviour
             {
                 stampLanded = true;
                 Shake(StampShake);
-                PlayStampSound();
                 Say(realisation, true);
             }
         }
@@ -988,22 +998,39 @@ public class Contradiction : MonoBehaviour
         return 1f + (overshoot + 1f) * u * u * u + overshoot * u * u;
     }
 
+    // The detail word nearest the mouse, counting a little space around each word so a detail is easy to hit
     private void FindDetailAt(Vector2 point, out Side side, out int detail)
     {
+        side = null;
+        detail = -1;
+        float closest = float.MaxValue;
+
         foreach (Side candidate in new[] { leftSide, rightSide })
         {
             foreach (Token token in candidate.Tokens)
             {
-                if (token.Detail < 0 || !RuntimeUI.Contains(token.Text.rectTransform, point)) continue;
+                if (token.Detail < 0 || !NearToken(token.Text.rectTransform, point, out float distance) || distance >= closest) continue;
 
+                closest = distance;
                 side = candidate;
                 detail = token.Detail;
-                return;
             }
         }
+    }
 
-        side = null;
-        detail = -1;
+    // Measured in the word's own units, so it works at any screen size or pixel density
+    private static bool NearToken(RectTransform rect, Vector2 screenPoint, out float distance)
+    {
+        distance = float.MaxValue;
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, screenPoint, null, out Vector2 local)) return false;
+
+        Rect area = rect.rect;
+        float dx = Mathf.Max(area.xMin - local.x, 0f, local.x - area.xMax);
+        float dy = Mathf.Max(area.yMin - local.y, 0f, local.y - area.yMax);
+        if (dx > HitPadding || dy > HitPadding) return false;
+
+        distance = dx * dx + dy * dy;
+        return true;
     }
 
     // Under the middle of a detail, which may run over two lines
@@ -1125,6 +1152,9 @@ public class Contradiction : MonoBehaviour
     private void BuildUI()
     {
         canvas = RuntimeUI.CreateCanvas("Contradiction UI", SortingOrder);
+
+        // The details drift slowly, which left the words between pixels and blurry. This keeps every word on whole pixels
+        canvas.pixelPerfect = true;
 
         shade = RuntimeUI.CreateImage("Shade", canvas.transform, shadeColor);
         RuntimeUI.Stretch(shade.rectTransform);
@@ -1289,4 +1319,4 @@ public class Contradiction : MonoBehaviour
 
         foreach (Text text in new[] { titleText, instructionsText, feedbackText, measure, stampLabel }) text.font = activeFont;
     }
-}
+}

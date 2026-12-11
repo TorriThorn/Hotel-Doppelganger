@@ -233,6 +233,11 @@ public class HeatReaction : MonoBehaviour
 
         if (!string.IsNullOrWhiteSpace(driedThought)) DetectiveThoughts.Get().Say(driedThought);
         NPCDialogue.UnlockEverywhere(unlockId);
+
+        // A new item as far as the inventory is concerned, so it doesn't still say it's been used
+        Journal journal = Journal.Get();
+        if (journal != null && grabbable != null) journal.MarkItemFresh(grabbable);
+
         onDried?.Invoke();
     }
 

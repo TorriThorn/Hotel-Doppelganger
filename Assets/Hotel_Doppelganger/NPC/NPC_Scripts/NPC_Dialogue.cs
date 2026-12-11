@@ -306,6 +306,9 @@ public class NPCDialogue : MonoBehaviour
     }
 
     public bool WasChosen(Choice choice) => pickedChoices.Contains(choice);
+
+    // Picked at least once, even if it doesn't grey out by itself, e.g. Never mind
+    public bool WasPicked(Choice choice) => visited.Contains(choice);
     public void MarkChosen(Choice choice) => pickedChoices.Add(choice);
 
     public bool WasChosen(EventDialogue entry) => pickedEvents.Contains(entry);
@@ -543,6 +546,12 @@ public class NPCDialogue : MonoBehaviour
             }
         }
         return true;
+    }
+
+    // The item has changed into something new, e.g. the scale drying out, so earlier reactions no longer count it as used
+    public static void Unsettle(Grabbable item)
+    {
+        if (item != null) settledItems.Remove(item);
     }
 
     private static bool IsSettled(EventDialogue entry) =>

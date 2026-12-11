@@ -910,13 +910,17 @@ public class PlayerDialogue : MonoBehaviour
             return;
         }
 
+        // On the first screen, lines like Never mind and Okay grey out once used too, so only what's new stands out
+        bool onStartScreen = !nodeIsEventReply && node == npc.GetNode(npc.startNode);
+
         List<NPCDialogue.Choice> choices = node.choices;
         for (int i = 0; i < choices.Count; i++)
         {
             NPCDialogue.Choice choice = choices[i];
+            if (!npc.IsAvailable(choice) || string.IsNullOrWhiteSpace(choice.text)) continue;
 
-            if (npc.IsAvailable(choice) && !string.IsNullOrWhiteSpace(choice.text))
-                options.Add(new Option(OptionKind.Choice, i, npc.WasChosen(choice)));
+            bool greyed = npc.WasChosen(choice) || (onStartScreen && npc.WasPicked(choice));
+            options.Add(new Option(OptionKind.Choice, i, greyed));
         }
 
         // Event dialogue only goes on normal screens, and item lines are only reached by presenting
@@ -933,8 +937,7 @@ public class PlayerDialogue : MonoBehaviour
         }
 
         // Only on the first screen, like Ace Attorney's Present
-        bool onFirstScreen = !nodeIsEventReply && node == npc.GetNode(npc.startNode);
-        if (onFirstScreen && Journal.Get().HasItems) options.Add(new Option(OptionKind.Present, -1, false));
+        if (onStartScreen && Journal.Get().HasItems) options.Add(new Option(OptionKind.Present, -1, false));
         if (npc.addGoodbye) options.Add(new Option(OptionKind.Goodbye, -1, false));
     }
 

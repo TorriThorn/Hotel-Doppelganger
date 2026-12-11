@@ -59,6 +59,14 @@ public class GameOver : MonoBehaviour
     [DisplayAs("Try Again Button Text")]
     [SerializeField] private string tryAgainText = "Try Again";
 
+    // On, Try Again goes back to just before the fatal choice instead of restarting the whole level
+    [DisplayAs("Try Again Goes Back A Step")]
+    [SerializeField] private bool tryAgainGoesBack = true;
+
+    // e.g. Helena, so the player is back in her conversation and can pick something else
+    [DisplayAs("Then Talk To (optional)", ShowIf = nameof(tryAgainGoesBack))]
+    [SerializeField] private NPCDialogue talkToAfter;
+
     [DisplayAs("Show Quit Button")]
     [SerializeField] private bool showQuitButton = true;
 
@@ -132,6 +140,8 @@ public class GameOver : MonoBehaviour
     private CanvasGroup ending;
     private AudioSource voice;
     private bool buttonsReady;
+    private MonoBehaviour runner;
+    private Coroutine routine;
 
     public bool HasEnded { get; private set; }
 
@@ -160,9 +170,9 @@ public class GameOver : MonoBehaviour
         Prepare();
 
         // Runs from the player's dialogue if this object is switched off, so it still plays
-        MonoBehaviour runner = isActiveAndEnabled ? this : (MonoBehaviour)dialogue;
+        runner = isActiveAndEnabled ? this : (MonoBehaviour)dialogue;
         if (runner == null) runner = this;
-        runner.StartCoroutine(PlayRoutine());
+        routine = runner.StartCoroutine(PlayRoutine());
     }
 
     // Builds everything the first time it's needed, whether that's Awake or the first Play
@@ -193,7 +203,44 @@ public class GameOver : MonoBehaviour
     {
         Time.timeScale = 1f;
         AudioListener.pause = false;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+
+        if (tryAgainGoesBack) GoBack();
+        else SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    // Clears the screen and hands the game back as it was just before the fatal choice
+    private void GoBack()
+    {
+        if (routine != null && runner != null) runner.StopCoroutine(routine);
+        routine = null;
+        HasEnded = false;
+        buttonsReady = false;
+
+        voice.Stop();
+        ending.alpha = 0f;
+        black.color = Color.clear;
+        monster.gameObject.SetActive(false);
+        lineText.gameObject.SetActive(false);
+        splatter.gameObject.SetActive(false);
+        drips.gameObject.SetActive(false);
+        canvas.gameObject.SetActive(false);
+
+        if (player != null) player.InputLocked = false;
+        FirstPersonController.SetCursorLocked(true);
+
+        if (talkToAfter == null || dialogue == null) return;
+        MonoBehaviour opener = isActiveAndEnabled ? this : (MonoBehaviour)dialogue;
+        opener.StartCoroutine(TalkWhenReady());
+    }
+
+    // The camera may still be easing back from the last conversation, so this waits until a new one can start
+    private IEnumerator TalkWhenReady()
+    {
+        for (float waited = 0f; waited < 2f; waited += Time.unscaledDeltaTime)
+        {
+            if (!dialogue.IsBusy && dialogue.StartConversation(talkToAfter)) yield break;
+            yield return null;
+        }
     }
 
     public void QuitGame()

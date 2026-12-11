@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
 // Turns an NPC into their monster form, e.g. once they've been dragged to the fire: they shake as they dry out,
 // scream, change, and run off. Getting close enough catches them, which opens the Caught Node and can
@@ -12,6 +13,11 @@ public class MonsterChange : MonoBehaviour
     private const float ShakeSpeed = 30f;
     private const float RunAwayDistance = 10f;
     private const float GetAwayDistance = 1.5f;
+    // Chasing right behind him still lets the player catch him after this long
+    private const float CatchableAfter = 1.5f;
+    // Clicking him catches him from this many times the catch distance, if he's near the middle of the view
+    private const float ClickReach = 2.5f;
+    private const float ClickAngle = 20f;
 
     [Header("The Change")]
     // Plays the change by itself once the NPC Drag on this object reaches its target
@@ -90,6 +96,7 @@ public class MonsterChange : MonoBehaviour
     private Coroutine changing;
     private bool running;
     private bool gotAway;
+    private float runTime;
 
     private static readonly System.Collections.Generic.List<MonsterChange> all = new System.Collections.Generic.List<MonsterChange>();
 
@@ -134,13 +141,26 @@ public class MonsterChange : MonoBehaviour
         gap.y = 0f;
         float distance = gap.magnitude;
 
-        // The player is right beside him when he changes, so he has to get some distance first
-        if (!gotAway)
-        {
-            gotAway = distance > catchDistance + GetAwayDistance;
-            return;
-        }
-        if (distance <= catchDistance) Caught();
+        // The player is right beside him when he changes, so he needs a moment or some distance first
+        runTime += Time.deltaTime;
+        if (!gotAway) gotAway = distance > catchDistance + GetAwayDistance || runTime >= CatchableAfter;
+        if (!gotAway) return;
+
+        if (distance <= catchDistance || ClickedOn(distance)) Caught();
+    }
+
+    // A click while looking at him, so the player isn't stuck if he stops somewhere awkward, e.g. at the door
+    private bool ClickedOn(float distance)
+    {
+        Mouse mouse = Mouse.current;
+        if (mouse == null || !mouse.leftButton.wasPressedThisFrame || distance > catchDistance * ClickReach) return false;
+
+        Transform view = player.CameraTransform != null ? player.CameraTransform : player.transform;
+        Vector3 toHim = (patrol != null ? patrol.transform.position : transform.position) - view.position;
+        Vector3 forward = view.forward;
+        toHim.y = 0f;
+        forward.y = 0f;
+        return Vector3.Angle(forward, toHim) <= ClickAngle;
     }
 
     // Called by NPC Drag once the bar fills
@@ -232,6 +252,7 @@ public class MonsterChange : MonoBehaviour
         patrol.WalkSpeed = runSpeed;
         patrol.WalkTowards(spot);
         gotAway = false;
+        runTime = 0f;
         running = true;
 
         if (!string.IsNullOrWhiteSpace(chaseThought)) DetectiveThoughts.Get().Say(chaseThought);

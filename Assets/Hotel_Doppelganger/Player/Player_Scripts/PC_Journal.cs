@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
@@ -21,6 +22,23 @@ public class Journal : MonoBehaviour
         Items,
         People,
         Bestiary
+    }
+
+    // Salem connects two items the first time the journal is closed with both in the inventory
+    [Serializable]
+    public class ItemPairThought
+    {
+        [DisplayAs("Item")]
+        public Grabbable first;
+
+        [DisplayAs("And Item")]
+        public Grabbable second;
+
+        [DisplayAs("Salem Thinks", Lines = 2)]
+        public string thought = "";
+
+        [DisplayAs("Then")]
+        public UnityEvent onThought;
     }
 
     [Serializable]
@@ -104,7 +122,7 @@ public class Journal : MonoBehaviour
 
     [Header("Journal")]
     [DisplayAs("Open Key")]
-    [SerializeField] private Key openKey = Key.J;
+    [SerializeField] private Key openKey = Key.Tab;
 
     [DisplayAs("Pause Game While Open")]
     [SerializeField] private bool pauseGame = true;
@@ -132,6 +150,9 @@ public class Journal : MonoBehaviour
 
     [DisplayAs("Item Put Away Message")]
     [SerializeField] private string itemPutAwayText = "put away";
+
+    // Salem connects two items the first time the journal closes with both in the inventory
+    [SerializeField] private List<ItemPairThought> pairThoughts = new List<ItemPairThought>();
 
     [Header("People")]
     [DisplayAs("People Tab Title")]
@@ -213,6 +234,7 @@ public class Journal : MonoBehaviour
     private readonly List<Grabbable> items = new List<Grabbable>();
     private readonly HashSet<Grabbable> putAway = new HashSet<Grabbable>();
     private readonly HashSet<Grabbable> usedItems = new HashSet<Grabbable>();
+    private readonly HashSet<ItemPairThought> pairsThought = new HashSet<ItemPairThought>();
     private Grabbable warnedItem;
     private Text usedWarning;
     private readonly HashSet<Grabbable> questItems = new HashSet<Grabbable>();
@@ -384,6 +406,16 @@ public class Journal : MonoBehaviour
     public void MarkItemUsed(Grabbable item)
     {
         if (item == null || !usedItems.Add(item)) return;
+        itemsList.MarkDirty();
+        if (isOpen && tab == Tab.Items) shownIndex = -1;
+    }
+
+    // For an item that has changed into something new, e.g. the scale once it's dried, so it isn't shown as used
+    public void MarkItemFresh(Grabbable item)
+    {
+        if (item == null) return;
+        usedItems.Remove(item);
+        NPCDialogue.Unsettle(item);
         itemsList.MarkDirty();
         if (isOpen && tab == Tab.Items) shownIndex = -1;
     }
@@ -846,6 +878,21 @@ public class Journal : MonoBehaviour
         Time.timeScale = previousTimeScale;
         FirstPersonController.SetCursorLocked(true);
         StartCoroutine(ReleaseInputNextFrame());
+        ThinkAboutPairs();
+    }
+
+    // One pair at a time, so the thoughts don't talk over each other; the next close says the next one
+    private void ThinkAboutPairs()
+    {
+        foreach (ItemPairThought pair in pairThoughts)
+        {
+            if (pair == null || pairsThought.Contains(pair) || !HasItem(pair.first) || !HasItem(pair.second)) continue;
+
+            pairsThought.Add(pair);
+            if (!string.IsNullOrWhiteSpace(pair.thought)) DetectiveThoughts.Get().Say(pair.thought);
+            pair.onThought?.Invoke();
+            return;
+        }
     }
 
     // Waits a frame so the key that closed the journal isn't also read by the game
@@ -1332,4 +1379,154 @@ public class Journal : MonoBehaviour
             "Sample text. Can take the face and voice of anyone it has studied. The real person is rarely seen again.",
             "Sample text. Questions only the real person could answer.", false)
     };
+
+#if UNITY_EDITOR
+    private const string SamePowderThought = "This is the same powder!";
+    private const string SamePowderUnlockId = "same_powder";
+
+    // Swaps the Sardine Tin's recipe with the contraption for a Pair Thought, as in the Puzzle Sequence: Salem notices
+    // it's the same powder, Murray's "Look familiar?" line unlocks, and the tin's job is done. Anything the old recipe's
+    // On Combined did is kept in Then
+    [ContextMenu("Set Up Same Powder Thought")]
+    private void SetUpSamePowderThought()
+    {
+        Grabbable tin = FindSceneItem("sardine");
+        // The contraption once it holds the powder, since that's what gets compared and shown to Murray
+        Grabbable powder = FindSceneItem("powder");
+        if (powder == null && tin != null) powder = RecipePartner(tin);
+        NPCDialogue murray = FindSceneNpc("Murray");
+        Grabbable partner = tin != null ? RecipePartner(tin) : null;
+        string madeItem = tin != null && partner != null ? RecipeResultName(tin, partner) : null;
+
+        if (tin == null || powder == null)
+        {
+            UnityEditor.EditorUtility.DisplayDialog("Set Up Same Powder Thought",
+                "Couldn't find " + (tin == null ? "an item with \"sardine\" in its name" : "an item with \"powder\" in its name") +
+                ". Check the Item Name on the Sardine Tin and the contraption once it holds the powder.", "OK");
+            return;
+        }
+
+        UnityEditor.Undo.RecordObject(this, "Set Up Same Powder Thought");
+        UnityEditor.Undo.RecordObject(tin, "Set Up Same Powder Thought");
+
+        ItemPairThought pair = pairThoughts.Find(p => p != null && IsPair(p.first, p.second, tin, powder));
+        if (pair == null)
+        {
+            pair = new ItemPairThought { first = tin, second = powder };
+            pairThoughts.Add(pair);
+        }
+        pair.thought = SamePowderThought;
+        if (pair.onThought == null) pair.onThought = new UnityEvent();
+
+        // The old recipe's events move across before it's removed, so nothing it did is lost
+        bool keptEvents = true;
+        int movedRecipes = 0;
+        foreach (Grabbable item in FindObjectsByType<Grabbable>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (item == tin) continue;
+            UnityEditor.Undo.RecordObject(item, "Set Up Same Powder Thought");
+            int moved = MoveRecipes(tin, item, pair, ref keptEvents) + MoveRecipes(item, tin, pair, ref keptEvents);
+            if (moved > 0) UnityEditor.EditorUtility.SetDirty(item);
+            movedRecipes += moved;
+        }
+
+        if (murray != null && !HasCall(pair.onThought, murray, nameof(NPCDialogue.UnlockChoice)))
+            UnityEditor.Events.UnityEventTools.AddStringPersistentListener(pair.onThought, murray.UnlockChoice, SamePowderUnlockId);
+        if (!HasCall(pair.onThought, this, nameof(MarkItemUsed)))
+            UnityEditor.Events.UnityEventTools.AddObjectPersistentListener<Grabbable>(pair.onThought, MarkItemUsed, tin);
+
+        UnityEditor.EditorUtility.SetDirty(this);
+        UnityEditor.EditorUtility.SetDirty(tin);
+
+        UnityEditor.EditorUtility.DisplayDialog("Set Up Same Powder Thought",
+            "Pair Thought: " + tin.DisplayName + " + " + powder.DisplayName + "\n" +
+            "Salem Thinks: " + pair.thought + "\n" +
+            (murray != null ? "Then: Murray > UnlockChoice (" + SamePowderUnlockId + ")\n" : "Murray wasn't found, so add Murray > UnlockChoice (" + SamePowderUnlockId + ") to Then by hand.\n") +
+            "Then: Journal > MarkItemUsed (" + tin.DisplayName + ")\n" +
+            (movedRecipes == 0 ? "No recipe between them was found, so nothing was removed."
+                : keptEvents ? "Removed " + movedRecipes + " recipe(s) and kept their On Combined events in Then."
+                : "Removed " + movedRecipes + " recipe(s). Then already had events, so check nothing from the old On Combined is missing.") +
+            (madeItem != null ? "\n\nThe recipe used to make " + madeItem + ", which the player no longer gets. If anything later needs it, tell Claude." : ""),
+            "OK");
+    }
+
+    // Takes every recipe on one item that uses the other, adding its events and Salem line to the pair
+    private static int MoveRecipes(Grabbable owner, Grabbable other, ItemPairThought pair, ref bool keptEvents)
+    {
+        int moved = 0;
+        for (int i = owner.combinations.Count - 1; i >= 0; i--)
+        {
+            Grabbable.Combination recipe = owner.combinations[i];
+            if (recipe == null || recipe.other != other) continue;
+
+            // Taken over whole, so every call keeps its argument
+            bool hasCalls = recipe.onCombined != null && recipe.onCombined.GetPersistentEventCount() > 0;
+            if (hasCalls && pair.onThought.GetPersistentEventCount() == 0) pair.onThought = recipe.onCombined;
+            else if (hasCalls) keptEvents = false;
+
+            owner.combinations.RemoveAt(i);
+            moved++;
+        }
+        return moved;
+    }
+
+    // Whatever the tin was combined with, from either item's side
+    private static Grabbable RecipePartner(Grabbable tin)
+    {
+        foreach (Grabbable.Combination recipe in tin.combinations)
+        {
+            if (recipe?.other != null) return recipe.other;
+        }
+        foreach (Grabbable item in FindObjectsByType<Grabbable>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            foreach (Grabbable.Combination recipe in item.combinations)
+            {
+                if (recipe != null && recipe.other == tin) return item;
+            }
+        }
+        return null;
+    }
+
+    private static string RecipeResultName(Grabbable a, Grabbable b)
+    {
+        foreach (Grabbable.Combination recipe in a.combinations)
+        {
+            if (recipe != null && recipe.other == b && recipe.result != null) return recipe.result.DisplayName;
+        }
+        foreach (Grabbable.Combination recipe in b.combinations)
+        {
+            if (recipe != null && recipe.other == a && recipe.result != null) return recipe.result.DisplayName;
+        }
+        return null;
+    }
+
+    private static bool HasCall(UnityEvent unityEvent, UnityEngine.Object target, string method)
+    {
+        for (int i = 0; i < unityEvent.GetPersistentEventCount(); i++)
+        {
+            if (unityEvent.GetPersistentTarget(i) == target && unityEvent.GetPersistentMethodName(i) == method) return true;
+        }
+        return false;
+    }
+
+    private static bool IsPair(Grabbable a, Grabbable b, Grabbable x, Grabbable y) => (a == x && b == y) || (a == y && b == x);
+
+    private static Grabbable FindSceneItem(string namePart)
+    {
+        foreach (Grabbable item in FindObjectsByType<Grabbable>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (item.DisplayName.IndexOf(namePart, StringComparison.OrdinalIgnoreCase) >= 0) return item;
+        }
+        return null;
+    }
+
+    private static NPCDialogue FindSceneNpc(string npcName)
+    {
+        foreach (NPCDialogue npc in FindObjectsByType<NPCDialogue>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (string.Equals(npc.npcName?.Trim(), npcName, StringComparison.OrdinalIgnoreCase)) return npc;
+        }
+        return null;
+    }
+#endif
 }

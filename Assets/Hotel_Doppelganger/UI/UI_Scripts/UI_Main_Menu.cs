@@ -99,7 +99,7 @@ public class MainMenu : MonoBehaviour
     private const float CreditsWheelStep = 60f;
 
     // Bump when the controls change, so scenes saved with older How To Play text get the new text once
-    private const int HowToPlayVersion = 1;
+    private const int HowToPlayVersion = 2;
 
     // [Brackets] mark a key and are drawn in the title color. A line starting with # is a heading
     private const string NewTutorialText =
@@ -111,11 +111,10 @@ public class MainMenu : MonoBehaviour
         "\n" +
         "# Investigating\n" +
         "[Left Click]  Pick up, open or use things\n" +
-        "[Left Click] again  Drop what you're holding\n" +
+        "[Left Click] while holding  Put item in inventory\n" +
         "[Right Mouse] while holding  Turn it\n" +
         "[Scroll] while holding  Move it closer or further away\n" +
-        "Dropped clues and quest items go into your inventory\n" +
-        "[J]  Journal: your inventory and the bestiary\n" +
+        "[Tab]  Journal: your inventory and the bestiary\n" +
         "\n" +
         "# Talking\n" +
         "[E] or [Left Click]  Talk to someone\n" +
@@ -659,10 +658,10 @@ public class MainMenu : MonoBehaviour
         }
         if (g != null) section.Settings.Add(SpeedChoice("Object Turn Speed", TurnSpeedNames, TurnSpeeds, () => g.RotateSpeed, v => g.RotateSpeed = v));
 
-        // Unity remembers the screen size and fullscreen itself, so only the rest is saved here
+        // Unity remembers the screen size itself, so only the rest is saved here. No fullscreen toggle: browsers only
+        // allow it from their own fullscreen button
         section = AddSection("Display", true);
         AddResolution(section);
-        section.Settings.Add(Unsaved(MenuSetting.Toggle("Fullscreen", () => Screen.fullScreen, v => Screen.fullScreen = v)));
         if (QualitySettings.names.Length > 1)
             section.Settings.Add(MenuSetting.Choice("Graphics Quality", QualitySettings.names, QualitySettings.GetQualityLevel, i => QualitySettings.SetQualityLevel(i, true)));
         section.Settings.Add(MenuSetting.Toggle("VSync", () => QualitySettings.vSyncCount > 0, v => QualitySettings.vSyncCount = v ? 1 : 0));

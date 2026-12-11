@@ -110,6 +110,10 @@ public class NPCPatrol : MonoBehaviour
     [DisplayAs("Artwork Faces Right", ShowIf = nameof(flipSpriteToWalkDirection))]
     [SerializeField] private bool spriteFacesRight = true;
 
+    // Off, it keeps facing the way it last walked. On, it turns back to the art as drawn whenever it stops
+    [DisplayAs("Face Forward When Stopped", ShowIf = nameof(flipSpriteToWalkDirection))]
+    [SerializeField] private bool faceForwardWhenStopped;
+
     [Foldout("Movement (advanced)")]
     [DisplayAs("Start On First Spot")]
     [SerializeField] private bool startAtFirstPoint = true;
@@ -242,6 +246,8 @@ public class NPCPatrol : MonoBehaviour
 
     private void Update()
     {
+        if (faceForwardWhenStopped && !IsWalking) FaceForward();
+
         bool hasDestination = target != null && !isFinished && (route.Count > 0 || stopOnArrival);
         if (isStopped || !hasDestination)
         {
@@ -753,6 +759,26 @@ public class NPCPatrol : MonoBehaviour
 
         IsWalking = walking;
         if (hasWalkingBool) animator.SetBool(walkingHash, walking);
+    }
+
+    // Back to the art as drawn. Seen from behind (NPC Face Player turned them round) that needs the flip on
+    private void FaceForward()
+    {
+        if (sprite == null) return;
+
+        if (cameraTransform == null)
+        {
+            Camera cam = Camera.main;
+            if (cam == null) return;
+            cameraTransform = cam.transform;
+        }
+
+        Vector3 facing = transform.forward;
+        facing.y = 0f;
+        Vector3 looking = cameraTransform.forward;
+        looking.y = 0f;
+        bool turnedRound = Vector3.Dot(facing, looking) < 0f;
+        if (sprite.flipX != turnedRound) sprite.flipX = turnedRound;
     }
 
     // Left or right as the player sees it. Turns straight away when they set off, and only waits on changes mid-walk

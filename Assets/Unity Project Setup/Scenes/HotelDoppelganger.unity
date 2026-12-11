@@ -1825,6 +1825,7 @@ MonoBehaviour:
   sprite: {fileID: 0}
   flipSpriteToWalkDirection: 1
   spriteFacesRight: 0
+  faceForwardWhenStopped: 0
   startAtFirstPoint: 1
   acceleration: 4
   arriveDistance: 0.1
@@ -2673,7 +2674,9 @@ MonoBehaviour:
   sliceSound: {fileID: 0}
   title: Game Over
   message: Accuse ONLY when you are certain.
-  tryAgainText: Try Again
+  tryAgainText: Go back
+  tryAgainGoesBack: 1
+  talkToAfter: {fileID: 204179138}
   showQuitButton: 1
   quitText: Quit
   lineTime: 1.6
@@ -2936,6 +2939,37 @@ MonoBehaviour:
   combinedText: made by combining
   itemAddedText: added to inventory
   itemPutAwayText: put away
+  pairThoughts:
+  - first: {fileID: 1012264499}
+    second: {fileID: 1798094022}
+    thought: 
+    onThought:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1299698502}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: UnlockChoice
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: same_powder
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 183165696}
+          m_TargetAssemblyTypeName: Journal, Assembly-CSharp
+          m_MethodName: MarkItemUsed
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 1012264499}
+            m_ObjectArgumentAssemblyTypeName: Grabbable, Assembly-CSharp
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
   peopleTitle: People
   notesUpdatedText: 'Notes updated:'
   people:
@@ -3770,6 +3804,7 @@ MonoBehaviour:
   sprite: {fileID: 0}
   flipSpriteToWalkDirection: 1
   spriteFacesRight: 1
+  faceForwardWhenStopped: 0
   startAtFirstPoint: 1
   acceleration: 4
   arriveDistance: 0.1
@@ -24927,6 +24962,7 @@ MonoBehaviour:
   sprite: {fileID: 0}
   flipSpriteToWalkDirection: 1
   spriteFacesRight: 0
+  faceForwardWhenStopped: 0
   startAtFirstPoint: 1
   acceleration: 4
   arriveDistance: 0.1
@@ -32250,8 +32286,6 @@ MonoBehaviour:
   title: The dried fish scale gives him away
   howTo: The scale dried out by the fire. Connect what the journal says to what Murray's been doing.
   stampText: PROOF
-  stampSound: {fileID: 8300000, guid: c1eea5408b581a245bacb9d8ef8327a3, type: 3}
-  stampVolume: 1
   realisation: Stand near the fire, old man!
   doubts:
   - (It needs to contradict.)
@@ -32380,7 +32414,7 @@ MonoBehaviour:
   loop: 0
   loopPause: 8
   holdSpeakers: 1
-  hop: 0
+  hop: 1
   hopHeight: 0.12
   soundVolume: 1
   eventsOnce: 0
@@ -32454,19 +32488,7 @@ MonoBehaviour:
       m_Calls: []
   onNotNoticed:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 204179141}
-        m_TargetAssemblyTypeName: NPCFollowPlayer, Assembly-CSharp
-        m_MethodName: StartFollowing
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   grabber: {fileID: 0}
 --- !u!4 &467496551
 Transform:
@@ -32667,7 +32689,7 @@ MonoBehaviour:
   combinations:
   - other: {fileID: 101083546}
     result: {fileID: 1798094022}
-    salemThinks: Slot it in, turn the crank... it's grinding the scale into powder.
+    salemThinks: Slot it in, turn the crank... it's grinding the scale into powder. Hey this is the same powder thats in the sardine tin!
     onCombined:
       m_PersistentCalls:
         m_Calls:
@@ -48015,11 +48037,11 @@ MonoBehaviour:
     pitch: 1
   - name: Helena
     clip: {fileID: 8300000, guid: 9d8ae0a9267c4db41a3957e0e76c518a, type: 3}
-    volume: 1
+    volume: 0.5
     pitch: 1
   - name: James
     clip: {fileID: 8300000, guid: a3d56fb4c7dc839498b94f3eae5126d7, type: 3}
-    volume: 1
+    volume: 0.7
     pitch: 1
   - name: Carmela
     clip: {fileID: 8300000, guid: f4d47b66343e8034eb3016dca6b41d4c, type: 3}
@@ -48805,8 +48827,6 @@ MonoBehaviour:
   title: Something doesn't add up
   howTo: Click a detail to pin the string to it, then click the detail in the other statement that can't also be true.
   stampText: CONTRADICTION
-  stampSound: {fileID: 8300000, guid: c1eea5408b581a245bacb9d8ef8327a3, type: 3}
-  stampVolume: 0.8
   realisation: (She says she was screaming at the bar... so how was it the middle of a movie theater?)
   doubts:
   - ("{0}"... and "{1}"? No. Both of those could be true.)
@@ -49204,11 +49224,11 @@ MonoBehaviour:
   hearingRange: 6
   blurReach: 2.5
   blurStrength: 0.3
-  quietDistance: 6
+  quietDistance: 0
   loop: 0
   loopPause: 2
   holdSpeakers: 1
-  hop: 0
+  hop: 1
   hopHeight: 0.12
   soundVolume: 1
   eventsOnce: 1
@@ -49298,8 +49318,6 @@ MonoBehaviour:
   title: He knows about the scales
   howTo: First, I need to show that he knows about the Mermen scales.
   stampText: CONTRADICTION
-  stampSound: {fileID: 0}
-  stampVolume: 1
   realisation: You said you don't know what the supply is. But this tool is yours and specifically made to grind these fish scales. There's no way you don't know that the supply is this fish scale.
   doubts:
   - (It needs to contradict.)
@@ -49587,7 +49605,7 @@ MonoBehaviour:
 
     [Tab]  Leave a conversation'
   backText: Back
-  howToPlayVersion: 1
+  howToPlayVersion: 2
   showCreditsButton: 1
   creditsButtonText: Credits
   creditsTitle: Credits
@@ -49913,8 +49931,6 @@ MonoBehaviour:
   title: Something doesn't add up
   howTo: Click a detail to pin the string to it, then click the detail in the other statement that can't also be true.
   stampText: CONTRADICTION
-  stampSound: {fileID: 0}
-  stampVolume: 1
   realisation: (She told me she brought medicine for drunks... so why would she have nothing for him?)
   doubts:
   - ("{0}"... and "{1}"? No. Both of those could be true.)
@@ -51857,6 +51873,7 @@ MonoBehaviour:
   sprite: {fileID: 0}
   flipSpriteToWalkDirection: 1
   spriteFacesRight: 0
+  faceForwardWhenStopped: 0
   startAtFirstPoint: 1
   acceleration: 25
   arriveDistance: 0.1
@@ -52560,8 +52577,6 @@ MonoBehaviour:
   title: Where the scales come from
   howTo: Now, I need to catch the lie that Murray doesn't know about Mermen and where they come from.
   stampText: CONTRADICTION
-  stampSound: {fileID: 0}
-  stampVolume: 1
   realisation: You said your distributor is inland, but these scales come from a merman, who lives near water on coastlines. And your restaurant business is on the coast...
   doubts:
   - (It needs to contradict.)
@@ -53177,8 +53192,6 @@ MonoBehaviour:
   title: Which monster did Carmela see?
   howTo: 'Carmela: "...singing all night. Its scales were greenish-blue like this one."   Click the details that match what she saw.'
   stampText: MERMAN
-  stampSound: {fileID: 0}
-  stampVolume: 1
   realisation: '!!! Carmela saw a Merman! We''ve got a Merman in this room!'
   doubts:
   - ("{0}"... and "{1}"? No. Both of those could be true.)
@@ -53553,8 +53566,6 @@ MonoBehaviour:
   title: Something doesn't add up
   howTo: Click a detail to pin the string to it, then click the detail in the other statement that can't also be true.
   stampText: CONTRADICTION
-  stampSound: {fileID: 0}
-  stampVolume: 1
   realisation: (Sirens have silver scales. The one she saw was greenish-blue...)
   doubts:
   - ("{0}"... and "{1}"? No. Both of those could be true.)
@@ -53670,7 +53681,7 @@ MonoBehaviour:
   loop: 0
   loopPause: 8
   holdSpeakers: 1
-  hop: 0
+  hop: 1
   hopHeight: 0.12
   soundVolume: 1
   eventsOnce: 0
@@ -60492,7 +60503,7 @@ MonoBehaviour:
   loop: 1
   loopPause: 1
   holdSpeakers: 1
-  hop: 0
+  hop: 1
   hopHeight: 0.12
   soundVolume: 1
   eventsOnce: 0
@@ -64630,7 +64641,7 @@ MonoBehaviour:
   loop: 0
   loopPause: 8
   holdSpeakers: 1
-  hop: 0
+  hop: 1
   hopHeight: 0.12
   soundVolume: 1
   eventsOnce: 0
@@ -64756,49 +64767,7 @@ MonoBehaviour:
   itemName: Contraption With Powder
   itemDescription: The fish scale, ground down into a fine white powder.
   itemPicture: {fileID: 0}
-  combinations:
-  - other: {fileID: 1012264499}
-    result: {fileID: 0}
-    salemThinks: This is the same powder!
-    onCombined:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 183165696}
-          m_TargetAssemblyTypeName: Journal, Assembly-CSharp
-          m_MethodName: AddItem
-          m_Mode: 2
-          m_Arguments:
-            m_ObjectArgument: {fileID: 1798094022}
-            m_ObjectArgumentAssemblyTypeName: Grabbable, Assembly-CSharp
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-        - m_Target: {fileID: 183165696}
-          m_TargetAssemblyTypeName: Journal, Assembly-CSharp
-          m_MethodName: AddItem
-          m_Mode: 2
-          m_Arguments:
-            m_ObjectArgument: {fileID: 1012264499}
-            m_ObjectArgumentAssemblyTypeName: Grabbable, Assembly-CSharp
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-        - m_Target: {fileID: 1299698502}
-          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
-          m_MethodName: UnlockChoice
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: same_powder
-            m_BoolArgument: 0
-          m_CallState: 2
+  combinations: []
   weightFromMass: 1
   customWeight: 0
   holdDistance: 0
@@ -73496,6 +73465,7 @@ MonoBehaviour:
   sprite: {fileID: 0}
   flipSpriteToWalkDirection: 1
   spriteFacesRight: 0
+  faceForwardWhenStopped: 0
   startAtFirstPoint: 1
   acceleration: 4
   arriveDistance: 0.1
@@ -80962,28 +80932,28 @@ MonoBehaviour:
     timeLimit: 0
     timeoutNode: 
   - id: scale_nothing
-    npcText: (hesitant) ...Nothing.
+    npcText: ...Fine. I saw scales like that once, on the sea coast. They belong to a Siren. It was a strange sight, seeing a creature like that, singing all night. Its scales were greenish-blue like this one.
     choices:
-    - text: ...
+    - text: A siren, huh...? Let me look at my notes.
       nextNode: 
       endConversation: 1
       greyAfterChosen: 1
       appearAfter: 0
       unlockId: 
-      salemThinks: So it reacts to fire, and the monster is still in here. Maybe...
+      salemThinks: 
       onChosen:
         m_PersistentCalls:
           m_Calls:
-          - m_Target: {fileID: 2061500260}
-            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
-            m_MethodName: UnlockChoice
-            m_Mode: 5
+          - m_Target: {fileID: 1624568058}
+            m_TargetAssemblyTypeName: Contradiction, Assembly-CSharp
+            m_MethodName: Open
+            m_Mode: 1
             m_Arguments:
               m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: 
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
               m_IntArgument: 0
               m_FloatArgument: 0
-              m_StringArgument: accuse_carmela
+              m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
     thenNode: 
@@ -81170,7 +81140,7 @@ MonoBehaviour:
     greyAfterChosen: 1
     nextNode: 
     endConversation: 0
-    mainReaction: 0
+    mainReaction: 1
     salemThinks: 
     ifCarrying: {fileID: 0}
     ifCarryingNode: 
@@ -81238,59 +81208,6 @@ MonoBehaviour:
           m_Calls: []
     expression: {fileID: 0}
     portraitExpression: {fileID: 2347015127586148663, guid: 6b8a42a8b1fda6c48be73d6394cb020a, type: 3}
-    backText: 
-    greyAfterChosen: 1
-    nextNode: 
-    endConversation: 0
-    mainReaction: 0
-    salemThinks: 
-    ifCarrying: {fileID: 0}
-    ifCarryingNode: 
-    onChosen:
-      m_PersistentCalls:
-        m_Calls: []
-  - unlockId: accuse_carmela
-    showInNode: 
-    text: You definitely know something about this scale, and the monster it comes from. Confess.
-    requiredItem: {fileID: 0}
-    npcReply: ...Fine. I saw scales like that once, on the sea coast. They belong to a Siren. It was a strange sight, seeing a creature like that, singing all night. Its scales were greenish-blue like this one.
-    choices:
-    - text: A siren, huh...? Let me look at my notes.
-      nextNode: 
-      endConversation: 1
-      greyAfterChosen: 1
-      appearAfter: 0
-      unlockId: 
-      salemThinks: 
-      onChosen:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 2061500260}
-            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
-            m_MethodName: LockChoice
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: 
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: accuse_carmela
-              m_BoolArgument: 0
-            m_CallState: 2
-          - m_Target: {fileID: 1624568058}
-            m_TargetAssemblyTypeName: Contradiction, Assembly-CSharp
-            m_MethodName: Open
-            m_Mode: 1
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: 
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: 
-              m_BoolArgument: 0
-            m_CallState: 2
-    expression: {fileID: 0}
-    portraitExpression: {fileID: -6370595759430456996, guid: 410d96952d6b3a642a537185dea8b89a, type: 3}
     backText: 
     greyAfterChosen: 1
     nextNode: 
@@ -81390,6 +81307,7 @@ MonoBehaviour:
   sprite: {fileID: 0}
   flipSpriteToWalkDirection: 1
   spriteFacesRight: 1
+  faceForwardWhenStopped: 1
   startAtFirstPoint: 1
   acceleration: 4
   arriveDistance: 0.1
