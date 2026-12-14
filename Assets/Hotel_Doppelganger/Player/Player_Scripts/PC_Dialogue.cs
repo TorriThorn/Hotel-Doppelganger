@@ -103,11 +103,6 @@ public class PlayerDialogue : MonoBehaviour
     [DisplayAs("Show \"Talk To\" Prompt")]
     [SerializeField] private bool showKeyPrompt = true;
 
-    // Off, Goodbye shows on every screen, so it could cut a story beat short after its line had already greyed out.
-    // On, it only shows on an NPC's first screen, or wherever there'd otherwise be nothing to pick
-    [DisplayAs("Goodbye Only On First Screen")]
-    [SerializeField] private bool goodbyeOnlyOnFirstScreen = true;
-
     [Foldout("Presenting Items")]
     [DisplayAs("Present Option Text")]
     [SerializeField] private string presentOptionText = "Show them something...";
@@ -943,8 +938,7 @@ public class PlayerDialogue : MonoBehaviour
 
         // Only on the first screen, like Ace Attorney's Present
         if (onStartScreen && Journal.Get().HasItems) options.Add(new Option(OptionKind.Present, -1, false));
-        bool goodbyeHere = !goodbyeOnlyOnFirstScreen || onStartScreen || options.Count == 0;
-        if (npc.addGoodbye && goodbyeHere) options.Add(new Option(OptionKind.Goodbye, -1, false));
+        if (npc.addGoodbye) options.Add(new Option(OptionKind.Goodbye, -1, false));
     }
 
     private void Choose(Option option)
