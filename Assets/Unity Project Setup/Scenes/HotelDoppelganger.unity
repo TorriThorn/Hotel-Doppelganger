@@ -1732,18 +1732,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-        - m_Target: {fileID: 75275410}
-          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
-          m_MethodName: LockChoice
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: call_fire
-            m_BoolArgument: 0
-          m_CallState: 2
   - unlockId: accuse_merman
     showInNode: 
     text: You are a merman, hiding in plain sight, and are under arrest for the murder of Geno Jones.
@@ -32411,6 +32399,7 @@ MonoBehaviour:
   blurReach: 2.5
   blurStrength: 0.3
   quietDistance: 0
+  onlyInDark: 0
   loop: 0
   loopPause: 8
   holdSpeakers: 1
@@ -40397,6 +40386,7 @@ MonoBehaviour:
   blurReach: 2.5
   blurStrength: 0.3
   quietDistance: 0
+  onlyInDark: 0
   loop: 1
   loopPause: 2
   holdSpeakers: 1
@@ -49225,6 +49215,7 @@ MonoBehaviour:
   blurReach: 2.5
   blurStrength: 0.3
   quietDistance: 0
+  onlyInDark: 1
   loop: 0
   loopPause: 2
   holdSpeakers: 1
@@ -49579,7 +49570,7 @@ MonoBehaviour:
 
     [Mouse]  Look around
 
-    [Esc] or [F1]  Settings
+    [F1]  Settings
 
 
     # Investigating
@@ -51168,6 +51159,18 @@ MonoBehaviour:
               m_IntArgument: 0
               m_FloatArgument: 0
               m_StringArgument: distract
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 75275410}
+            m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+            m_MethodName: LockChoice
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: call_fire
               m_BoolArgument: 0
             m_CallState: 2
     thenNode: 
@@ -53678,6 +53681,7 @@ MonoBehaviour:
   blurReach: 2.5
   blurStrength: 0.3
   quietDistance: 0
+  onlyInDark: 0
   loop: 0
   loopPause: 8
   holdSpeakers: 1
@@ -60500,6 +60504,7 @@ MonoBehaviour:
   blurReach: 2.5
   blurStrength: 0.3
   quietDistance: 0
+  onlyInDark: 0
   loop: 1
   loopPause: 1
   holdSpeakers: 1
@@ -64638,6 +64643,7 @@ MonoBehaviour:
   blurReach: 2.5
   blurStrength: 0.3
   quietDistance: 0
+  onlyInDark: 0
   loop: 0
   loopPause: 8
   holdSpeakers: 1
@@ -65438,6 +65444,18 @@ MonoBehaviour:
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: call_fire
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 75275410}
+          m_TargetAssemblyTypeName: NPCDialogue, Assembly-CSharp
+          m_MethodName: UnlockChoice
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: call_fire

@@ -335,6 +335,95 @@ public static class FinalSequenceLines
         UnityEditor.EditorUtility.DisplayDialog("Update Yaroslava And Murray Shortcuts", report, "OK");
     }
 
+    // Yaroslava's "Can you come over here for a second?" is the only way into her favour, and it used to vanish the
+    // moment it was asked. If the plan then went wrong, the player could never start it again. Now it stays until
+    // the plan has worked (Murray's lecture ends), losing Murray's quiz never locks the distraction, and the Getting
+    // The Tool chapter in Chapter Skip unlocks the line for everyone
+    [UnityEditor.MenuItem("CONTEXT/NPCDialogue/Fix Yaroslava's Plan Soft Lock")]
+    private static void FixYaroslavaPlan(UnityEditor.MenuCommand command)
+    {
+        const string title = "Fix Yaroslava's Plan Soft Lock";
+        NPCDialogue yaroslava = FindNpc("Yaroslava");
+        NPCDialogue murray = FindNpc("Murray");
+        if (yaroslava == null || murray == null)
+        {
+            UnityEditor.EditorUtility.DisplayDialog(title, "Couldn't find an NPC named " + (yaroslava == null ? "Yaroslava" : "Murray") + ".", "OK");
+            return;
+        }
+
+        UnityEditor.Undo.RecordObject(yaroslava, title);
+        UnityEditor.Undo.RecordObject(murray, title);
+        var report = new List<string>();
+
+        // 1. Her come over line no longer hides itself when asked
+        int unhidden = 0;
+        foreach (NPCDialogue.EventDialogue entry in yaroslava.eventDialogue)
+        {
+            if (entry == null || entry.text != CallLine) continue;
+
+            entry.greyAfterChosen = false;
+            unhidden += RemoveRows(entry.onChosen, yaroslava, nameof(NPCDialogue.LockChoice));
+        }
+        report.Add(unhidden > 0
+            ? "Yaroslava: \"" + CallLine + "\" stays until her plan has worked (" + unhidden + " hiding row(s) removed)."
+            : "Yaroslava: her \"" + CallLine + "\" line had nothing hiding it.");
+
+        // 2. Hidden only once the plan has worked
+        NPCDialogue.Choice lectureOver = FirstChoice(murray.GetNode("lecture_leave"));
+        if (lectureOver == null) report.Add("Murray: no lecture_leave node found, so Yaroslava's line is never hidden. Run Add Final Sequence Lines first.");
+        else if (HasRow(lectureOver.onChosen, yaroslava, nameof(NPCDialogue.LockChoice))) report.Add("Murray: lecture_leave already hides Yaroslava's line.");
+        else
+        {
+            Lock(lectureOver, yaroslava, CallId);
+            report.Add("Murray: when his lecture ends (lecture_leave), Yaroslava's line is hidden.");
+        }
+
+        // 3. A lost quiz can always be tried again
+        NPCDialogue.Choice giveUp = FirstChoice(murray.GetNode("quiz_lose"));
+        int relocks = giveUp != null ? RemoveRows(giveUp.onChosen, murray, nameof(NPCDialogue.LockChoice)) : 0;
+        if (giveUp != null) giveUp.greyAfterChosen = false;
+        report.Add(relocks > 0
+            ? "Murray: losing the quiz no longer locks the distraction (" + relocks + " row(s) removed)."
+            : "Murray: losing the quiz already leaves the distraction open.");
+
+        NPCDialogue.EventDialogue distract = murray.eventDialogue.Find(entry => entry != null && entry.unlockId == DistractId);
+        if (distract != null) distract.greyAfterChosen = false;
+
+        UnityEditor.EditorUtility.SetDirty(yaroslava);
+        UnityEditor.EditorUtility.SetDirty(murray);
+
+        ChapterSkip skip = UnityEngine.Object.FindAnyObjectByType<ChapterSkip>(FindObjectsInactive.Include);
+        report.Add(skip != null ? skip.MakeToolChapterUnlockCalls(yaroslava, CallId) : "Chapter Skip: none in this scene.");
+
+        UnityEditor.EditorUtility.DisplayDialog(title, string.Join("\n\n", report), "OK");
+    }
+
+    // Removes every row calling that method on that object, e.g. every LockChoice on Yaroslava
+    private static int RemoveRows(UnityEvent rows, UnityEngine.Object target, string method)
+    {
+        if (rows == null) return 0;
+
+        int removed = 0;
+        for (int i = rows.GetPersistentEventCount() - 1; i >= 0; i--)
+        {
+            if (rows.GetPersistentTarget(i) != target || rows.GetPersistentMethodName(i) != method) continue;
+
+            UnityEditor.Events.UnityEventTools.RemovePersistentListener(rows, i);
+            removed++;
+        }
+        return removed;
+    }
+
+    private static bool HasRow(UnityEvent rows, UnityEngine.Object target, string method)
+    {
+        if (rows == null) return false;
+        for (int i = 0; i < rows.GetPersistentEventCount(); i++)
+        {
+            if (rows.GetPersistentTarget(i) == target && rows.GetPersistentMethodName(i) == method) return true;
+        }
+        return false;
+    }
+
     // Takes out the old "once everyone's been asked, Yaroslava walks up" trigger so her favour can't play twice
     private static int StopWaitingForEveryone(NPCDialogue yaroslava)
     {

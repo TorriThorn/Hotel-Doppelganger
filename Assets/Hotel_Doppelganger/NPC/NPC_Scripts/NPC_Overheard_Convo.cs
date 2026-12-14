@@ -83,6 +83,11 @@ public class OverheardConversation : MonoBehaviour
     [DisplayAs("Go Quiet If Player Within (meters, 0 = never)", Min = 0f)]
     [SerializeField] private float quietDistance;
 
+    // For a conversation in the dark, e.g. James and Zain during the blackout. It won't start with the lights on, and
+    // stops as soon as they come back
+    [DisplayAs("Only While The Lights Are Out")]
+    [SerializeField] private bool onlyInDark;
+
     [DisplayAs("Loop")]
     [SerializeField] private bool loop;
 
@@ -229,6 +234,12 @@ public class OverheardConversation : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (onlyInDark && IsPlaying && !LightFlicker.AnyDim)
+        {
+            Stop();
+            return;
+        }
+
         if (hopping != null) hopping.localPosition = hopRest + Vector3.up * (Mathf.Abs(Mathf.Sin(Time.time * HopSpeed)) * hopHeight);
 
         noticed = IsPlaying && PlayerNoticed();
@@ -321,6 +332,7 @@ public class OverheardConversation : MonoBehaviour
     public void Play()
     {
         if (playing != null || lines.Count == 0 || !isActiveAndEnabled) return;
+        if (onlyInDark && !LightFlicker.AnyDim) return;
         playing = StartCoroutine(PlayRoutine());
     }
 

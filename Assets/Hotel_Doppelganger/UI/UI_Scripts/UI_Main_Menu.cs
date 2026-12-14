@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -11,7 +12,7 @@ using Text = UnityEngine.UI.Text;
 
 // Title screen with Start, How To Play, Settings and Credits. Settings are grouped into sections, each on its own page:
 // Controls, Display, Audio, Gameplay, and Experimental (Chapter Skip, when the scene has one). They're saved between
-// sessions, and Settings can also be opened mid-game with Esc or F1. The old Playtest tuning pages (walk speed, grab
+// sessions, and Settings can also be opened mid-game with its key (` by default). The old Playtest tuning pages (walk speed, grab
 // reach, NPC timings and so on) are still there for testing, hidden unless Show Tuning Pages is on.
 // Builds its own UI at runtime
 [AddComponentMenu("Game/UI/Main Menu")]
@@ -107,7 +108,7 @@ public class MainMenu : MonoBehaviour
         "[WASD]  Walk\n" +
         "[Shift]  Sprint\n" +
         "[Mouse]  Look around\n" +
-        "[Esc] or [F1]  Settings\n" +
+        "[`]  Settings\n" +
         "\n" +
         "# Investigating\n" +
         "[Left Click]  Pick up, open or use things\n" +
@@ -220,8 +221,12 @@ public class MainMenu : MonoBehaviour
     [DisplayAs("Settings Button Text", ShowIf = nameof(showPlaytestButton))]
     [SerializeField] private string playtestButtonText = NewName;
 
-    [DisplayAs("Open With Esc Or F1 During Play")]
+    [DisplayAs("Open During Play")]
     [SerializeField] private bool allowInGamePlaytest = true;
+
+    // Not Esc: browsers use it to leave fullscreen, e.g. on itch.io, so it would open Settings at the same time
+    [DisplayAs("Open And Close Key", ShowIf = nameof(allowInGamePlaytest))]
+    [SerializeField] private Key settingsKey = Key.Backquote;
 
     [DisplayAs("Settings Page Title")]
     [SerializeField] private string playtestTitle = NewName;
@@ -251,7 +256,7 @@ public class MainMenu : MonoBehaviour
     [DisplayAs("Darken Image", Min = 0f, Max = 1f)]
     [SerializeField] private float imageDarken = 0.35f;
 
-    [DisplayAs("Background Tint (no image, or F1 in game)")]
+    [DisplayAs("Background Tint (no image, or opened in game)")]
     [SerializeField] private Color backgroundColor = new Color(0.02f, 0.02f, 0.02f, 0.85f);
 
     [DisplayAs("Title Color")]
@@ -340,6 +345,7 @@ public class MainMenu : MonoBehaviour
     private readonly List<Shadow> textShadows = new List<Shadow>();
     private readonly HashSet<MenuSetting> notSaved = new HashSet<MenuSetting>();
 
+    private bool settingsLoaded;
     private MenuList mainList;
     private MenuList tutorialList;
     private MenuList creditsList;
@@ -413,6 +419,7 @@ public class MainMenu : MonoBehaviour
     {
         BuildSettings();
         LoadSettings();
+        settingsLoaded = true;
         BuildUI();
         ShowMenu();
     }
@@ -436,15 +443,15 @@ public class MainMenu : MonoBehaviour
 
         if (!IsOpen)
         {
-            bool pressed = keyboard.f1Key.wasPressedThisFrame || keyboard.escapeKey.wasPressedThisFrame;
+            bool pressed = settingsKey != Key.None && keyboard[settingsKey].wasPressedThisFrame;
             if (pressed && CanOpenSettingsInGame()) OpenSettingsInGame();
             return;
         }
 
         HoldGameplay();
-        if (mouse == null || StartupNotice.IsShowing) return;
+        if (mouse == null || StartupNotice.IsShowing || ChapterSkip.IsAsking) return;
 
-        if (keyboard.f1Key.wasPressedThisFrame && openedInGame)
+        if (openedInGame && settingsKey != Key.None && keyboard[settingsKey].wasPressedThisFrame)
         {
             Close();
             return;
@@ -518,6 +525,22 @@ public class MainMenu : MonoBehaviour
     }
 
     // Saved under the section and row names, e.g. "Settings/Audio/Master Volume"
+    // Turning it on in the menu asks first, with a warning. Loading a saved choice at start doesn't
+    private void SetChapterSkip(ChapterSkip skip, SettingsSection section, bool on)
+    {
+        if (!on || skip.KeysOn || !settingsLoaded)
+        {
+            skip.KeysOn = on;
+            return;
+        }
+
+        skip.AskToTurnOn(() =>
+        {
+            section.List?.MarkDirty();
+            SaveSettings();
+        });
+    }
+
     private void LoadSettings()
     {
         if (!saveSettings) return;
@@ -559,6 +582,30 @@ public class MainMenu : MonoBehaviour
         {
             tutorialText = NewTutorialText;
             howToPlayVersion = HowToPlayVersion;
+        }
+
+        // The Settings line always shows the current key, and any other edits made to the text are kept
+        if (tutorialText != null)
+            tutorialText = Regex.Replace(tutorialText, @"^\[[^\]\n]*\]( or \[[^\]\n]*\])?  Settings$", "[" + KeyLabel(settingsKey) + "]  Settings", RegexOptions.Multiline);
+    }
+
+    // As it's printed on the key, for How To Play
+    private static string KeyLabel(Key key)
+    {
+        switch (key)
+        {
+            case Key.Backquote: return "`";
+            case Key.Quote: return "'";
+            case Key.Semicolon: return ";";
+            case Key.Comma: return ",";
+            case Key.Period: return ".";
+            case Key.Slash: return "/";
+            case Key.Backslash: return "\\";
+            case Key.Minus: return "-";
+            case Key.Equals: return "=";
+            case Key.LeftBracket: return "[";
+            case Key.RightBracket: return "]";
+            default: return key.ToString();
         }
     }
 
@@ -688,7 +735,8 @@ public class MainMenu : MonoBehaviour
         if (skip != null)
         {
             section = AddSection("Experimental", true);
-            section.Settings.Add(MenuSetting.Toggle("Chapter Skip (keys " + skip.KeyHint + ")", () => skip.KeysOn, v => skip.KeysOn = v));
+            SettingsSection experimental = section;
+            section.Settings.Add(MenuSetting.Toggle("Chapter Skip (keys " + skip.KeyHint + ")", () => skip.KeysOn, v => SetChapterSkip(skip, experimental, v)));
         }
 
         if (showTuning) BuildTuning(p, g, d);

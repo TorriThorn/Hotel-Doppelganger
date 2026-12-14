@@ -102,11 +102,24 @@ public class ChapterSkip : MonoBehaviour
     private MenuList buttons;
     private Canvas confirmCanvas;
     private Text confirmText;
-    private int asking = -1;
+    private Text confirmNote;
+    private int asking = NotAsking;
+    private Action afterTurnOn;
     private float previousTimeScale = 1f;
     private PlayerDialogue dialogue;
 
     public static bool IsSkipping { get; private set; }
+
+    // The question box is up, so menus underneath leave the mouse alone
+    public static bool IsAsking { get; private set; }
+
+    private const int NotAsking = -1;
+    private const int AskingToTurnOn = -2;
+    private const string WarningTitle = "Turn on Chapter Skip?";
+    private const string WarningNote = "Chapter Skip is an experimental testing tool. Jumping between chapters can leave the story " +
+        "half set up, with missing conversation options or no way forward. Only turn it on if you're happy to restart the game " +
+        "if something breaks.";
+    private const string SkipNote = "The scene restarts and everything up to this chapter is set up. Progress since then is lost.";
 
     // Turned on and off by the Settings menu's Experimental page
     public bool KeysOn { get; set; }
@@ -120,6 +133,7 @@ public class ChapterSkip : MonoBehaviour
     {
         pendingChapter = -1;
         IsSkipping = false;
+        IsAsking = false;
         fadeCanvas = null;
         fadeImage = null;
     }
@@ -149,13 +163,14 @@ public class ChapterSkip : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (asking >= 0) Time.timeScale = previousTimeScale;
+        if (asking != NotAsking) Time.timeScale = previousTimeScale;
+        IsAsking = false;
         if (confirmCanvas != null) Destroy(confirmCanvas.gameObject);
     }
 
     private void Update()
     {
-        if (asking >= 0)
+        if (asking != NotAsking)
         {
             UpdateConfirm();
             return;
@@ -183,15 +198,29 @@ public class ChapterSkip : MonoBehaviour
         StartCoroutine(FadeOutAndLoad(chapter));
     }
 
+    // For the Settings menu: warns that skipping can break the story before the keys are turned on
+    public void AskToTurnOn(Action turnedOn)
+    {
+        afterTurnOn = turnedOn;
+        ShowQuestion(AskingToTurnOn, WarningTitle, WarningNote);
+    }
+
     // Pauses the game and asks first, so a stray key press doesn't throw away a playthrough
     private void Ask(int chapter)
     {
+        ShowQuestion(chapter, "Skip to chapter " + (chapter + 1) + ": " + chapters[chapter].name + "?", SkipNote);
+    }
+
+    private void ShowQuestion(int question, string title, string note)
+    {
         if (confirmCanvas == null) BuildConfirm();
 
-        asking = chapter;
+        asking = question;
+        IsAsking = true;
         previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
-        confirmText.text = "Skip to chapter " + (chapter + 1) + ": " + chapters[chapter].name + "?";
+        confirmText.text = title;
+        confirmNote.text = note;
         confirmCanvas.gameObject.SetActive(true);
 
         Mouse mouse = Mouse.current;
@@ -209,21 +238,37 @@ public class ChapterSkip : MonoBehaviour
         if (mouse == null) return;
 
         buttons.HandleInput(mouse);
-        if (asking >= 0) buttons.Refresh();
+        if (asking != NotAsking) buttons.Refresh();
     }
 
     private void Confirm()
     {
         int chapter = asking;
         CloseConfirm(false);
-        JumpTo(chapter);
+
+        if (chapter != AskingToTurnOn)
+        {
+            JumpTo(chapter);
+            return;
+        }
+
+        KeysOn = true;
+        afterTurnOn?.Invoke();
+        afterTurnOn = null;
     }
 
-    private void Cancel() => CloseConfirm(true);
+    // Turning it on is asked from the Settings menu, which stays open behind
+    private void Cancel()
+    {
+        bool fromMenu = asking == AskingToTurnOn;
+        afterTurnOn = null;
+        CloseConfirm(!fromMenu);
+    }
 
     private void CloseConfirm(bool backToGame)
     {
-        asking = -1;
+        asking = NotAsking;
+        IsAsking = false;
         confirmCanvas.gameObject.SetActive(false);
         Time.timeScale = previousTimeScale;
         if (!backToGame) return;
@@ -360,10 +405,9 @@ public class ChapterSkip : MonoBehaviour
 
         confirmText = RuntimeUI.CreateText("Question", box.transform, null, 30, new Color(0.85f, 0.83f, 0.78f),
             TextAnchor.MiddleCenter, style.Shadow, out _);
-        Text note = RuntimeUI.CreateText("Note", box.transform, null, 22, style.Text, TextAnchor.MiddleCenter, style.Shadow, out _);
-        note.text = "The scene restarts and everything up to this chapter is set up. Progress since then is lost.";
+        confirmNote = RuntimeUI.CreateText("Note", box.transform, null, 22, style.Text, TextAnchor.MiddleCenter, style.Shadow, out _);
 
-        buttons.AddButton(box.transform, () => "Skip", Confirm);
+        buttons.AddButton(box.transform, () => asking == AskingToTurnOn ? "Turn On" : "Skip", Confirm);
         buttons.AddButton(box.transform, () => "Cancel", Cancel);
         confirmCanvas.gameObject.SetActive(false);
     }
@@ -443,6 +487,44 @@ public class ChapterSkip : MonoBehaviour
         }
 
         UnityEditor.EditorUtility.SetDirty(this);
+    }
+
+    // For NPC Dialogue's Fix Yaroslava's Plan Soft Lock: the Getting The Tool chapter unlocks everyone's "come over"
+    // line, and nothing before it hides Yaroslava's. Says what it did
+    public string MakeToolChapterUnlockCalls(NPCDialogue yaroslava, string callId)
+    {
+        int tool = chapters.FindIndex(chapter => chapter != null && chapter.name != null && chapter.name.IndexOf("Tool", StringComparison.OrdinalIgnoreCase) >= 0);
+        if (tool < 0) return "Chapter Skip: no chapter with \"Tool\" in its name, so nothing changed there.";
+
+        UnityEditor.Undo.RecordObject(this, "Fix Yaroslava's Plan Soft Lock");
+        if (chapters[tool].onReached == null) chapters[tool].onReached = new UnityEvent();
+
+        string report = "Chapter Skip (chapter " + (tool + 1) + ", " + chapters[tool].name + "): ";
+        if (HasRow(chapters[tool].onReached, yaroslava, nameof(NPCDialogue.UnlockChoice))) report += "already unlocks Yaroslava's line.";
+        else
+        {
+            UnityEditor.Events.UnityEventTools.AddStringPersistentListener(chapters[tool].onReached, yaroslava.UnlockChoice, callId);
+            report += "now unlocks Yaroslava's line.";
+        }
+
+        int hiding = 0;
+        for (int i = 0; i <= tool; i++)
+        {
+            foreach (UnityEvent rows in new[] { chapters[i].onReached, chapters[i].onSettled })
+            {
+                if (rows == null) continue;
+                for (int row = 0; row < rows.GetPersistentEventCount(); row++)
+                {
+                    UnityEngine.Object target = rows.GetPersistentTarget(row);
+                    string method = rows.GetPersistentMethodName(row);
+                    if ((target == yaroslava && method == nameof(NPCDialogue.LockChoice)) || method == nameof(NPCDialogue.LockForEveryone)) hiding++;
+                }
+            }
+        }
+        if (hiding > 0) report += " Check " + hiding + " Lock row(s) in chapters 1 to " + (tool + 1) + ": if one locks call_fire, delete it.";
+
+        UnityEditor.EditorUtility.SetDirty(this);
+        return report;
     }
 
     private static bool HasRow(UnityEvent rows, UnityEngine.Object target, string method)
