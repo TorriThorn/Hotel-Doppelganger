@@ -40,7 +40,7 @@ These 3D models are from [Sketchfab](https://sketchfab.com) and used under the [
 | WASD | Walk |
 | Shift | Sprint |
 | Mouse | Look around |
-| F1 | Settings |
+| ` | Settings |
 | Left click | Pick up, open or use things. |
 | Left click while holding| Put item in inventory
 | Hold right mouse while holding | Turn the object |
